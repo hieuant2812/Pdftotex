@@ -18,7 +18,12 @@ DATABASE_ADMIN_URL=postgres://mathexam_owner:owner_dev_pw@localhost:5432/mathexa
 | `npm test` | Cả hai. |
 | `npm run test:e2e` | Chromium thật qua Playwright; cần web (`npm run build && npm start`) và worker đang chạy, đặt `E2E_BASE_URL`. Ảnh chụp lưu ở `test-results/e2e`. |
 
-## Kết quả lần chạy gần nhất (28/11/2026, Phase 4)
+## Kết quả lần chạy gần nhất (28/11/2026, Phase 5–8)
+- Unit + tích hợp: 172/172 đạt (23 file). End-to-end: 33/33 bước đạt: ngân hàng và duyệt câu, LaTeX Studio (biên dịch thật, lỗi đúng dòng, bản cuối bị chặn khi thiếu đáp án, xuất .zip), Exam Builder (2 mã đề, đáp án CSV, biên dịch), Math Toolkit, AI Math Assistant (chép-dán, SymPy xác nhận/bác), hình nón, đổi mật khẩu, tải dữ liệu, chặn trang quản trị.
+- Test mới: `tests/integration/latex.test.ts` (biên dịch thật cả gói trondethi khi có file `.sty`), `bank.test.ts`, `exam-builder.test.ts`, `assistant.test.ts`, `account.test.ts`; `tests/unit/exam-builder.test.ts`, `stats.test.ts`, `revolution.test.ts`, `geometry-prompt.test.ts`.
+- Sao lưu và khôi phục đã chạy thử thủ công vào database mới.
+
+## Kết quả Phase 4 (28/11/2026)
 - Unit + tích hợp: 138/138 đạt. End-to-end: 27/27 bước đạt (biên dịch XeLaTeX thật).
 
 ## Kết quả Phase 3 (28/11/2026)

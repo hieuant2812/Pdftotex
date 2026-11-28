@@ -73,6 +73,13 @@ Quy ước giáo viên chốt ngày 28/11/2026: `T<lớp>-C<chương>-B<bài>-D<
 ## Index chính
 `exams(owner_id, created_at)`, `exam_pages(exam_id, page_number)`, `document_regions(page_id)`, `questions(grade, difficulty, question_type)`, GIN trigram trên `questions.content` và `math_problem_types.name`, `ai_jobs(priority, run_after) WHERE status='queued'`.
 
+## Migration 008–011 (Phase 5–8)
+- `008_latex_studio`: `latex_templates` thêm `kind` (builtin/trondethi/custom), `description`; bảng `latex_template_files` (file mẫu trong storage, sha256), `latex_documents` (mã nguồn, trạng thái biên dịch, lỗi, PDF), `latex_document_versions`; `exports` thêm `document_id`, `filename`, `size_bytes`, `sha256`, `checks`, `verified`.
+- `009_question_bank`: extension `unaccent`, hàm `app_unaccent()` + GIN trigram trên nội dung không dấu; `questions.review_note`; index cho duyệt và bộ sưu tập.
+- `010_exam_builder`: `exam_sets` (cấu hình ma trận, câu đã chọn, ô thiếu, tài liệu LaTeX), `exam_set_versions` (bản chụp câu và đáp án từng mã đề).
+- `011_qualified_rls_functions`: viết rõ schema `public.` trong hàm RLS để `pg_dump/pg_restore` (search_path rỗng) chạy được.
+- Mọi bảng mới bật `FORCE ROW LEVEL SECURITY` theo chủ sở hữu (bảng con theo bảng cha).
+
 ## Dự kiến bổ sung
-- Phase 6: `CREATE EXTENSION vector`; cột `questions.embedding vector(…)` + HNSW index cho tìm kiếm ngữ nghĩa và phát hiện trùng.
+- Tìm kiếm ngữ nghĩa: `CREATE EXTENSION vector`; cột `questions.embedding` + HNSW (cần model embedding; hiện dùng trigram).
 - Tên chương/bài cho `math_problem_types` khi giáo viên cung cấp; danh mục THCS 6–9.
