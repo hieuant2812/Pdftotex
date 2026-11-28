@@ -69,3 +69,17 @@ Metadata đề:
 | PATCH | `/api/questions/:qid` | Body `{ latex, difficulty: "NB"|"TH"|"VD"|null }`. `latex` là đúng một lệnh `\cauTN/\cauDS/\cauTLN` (khóa `dung`, `cau`, `hinh` được phép). 400 kèm `issues` nếu còn lỗi cấu trúc. Tạo phiên bản mới. |
 | DELETE | `/api/questions/:qid` | Xóa mềm câu hỏi. |
 | GET | `/api/exams/:id/export` | Tải file `.tex` cho gói trondethi. Header `X-Exported-Count`, `X-Total-Count`. |
+
+## TikZ Studio (Phase 4)
+Mọi route cần đăng nhập; dữ liệu cách ly theo giáo viên (RLS). Biên dịch giới hạn 60 lần / 10 phút, dựng hình 120 lần / 10 phút.
+
+| Route | Mô tả |
+|---|---|
+| `POST /api/tikz/build` `{spec}` | Dựng mã TikZ từ dữ liệu (mô hình hình học, biểu thức, bảng, số liệu). Chưa biên dịch, chưa lưu. Trả `{ok, tikz, checks, geometry?, table?}`. |
+| `POST /api/tikz/check` `{tikz, spec?}` | Biên dịch thật bằng XeLaTeX + kiểm tra; trả `{status, checks, log, widthCm, heightCm, png}` (png là data URL). |
+| `GET /api/tikz?questionId=&examId=` | Danh sách hình. |
+| `POST /api/tikz` `{title, spec?, tikz, questionId?}` | Lưu hình mới (biên dịch + kiểm tra trước khi lưu), phiên bản 1. |
+| `GET/PATCH/DELETE /api/tikz/:id` | Xem, sửa (tạo phiên bản mới, mất duyệt; `origin: "restore"` khi khôi phục), xóa mềm. |
+| `POST /api/tikz/:id/approve` | Giáo viên duyệt; 409 khi lỗi biên dịch hoặc còn bước kiểm tra lỗi. |
+| `GET /api/tikz/:id/versions` | Lịch sử phiên bản. |
+| `GET /api/tikz/:id/image` | Ảnh PNG bản biên dịch gần nhất. |

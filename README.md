@@ -30,7 +30,7 @@ Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ản
 | Đọc đề bằng AI (Gemini miễn phí hoặc nhà cung cấp khác), dự phòng nhiều model, xử lý hết lượt miễn phí | Hoàn thành | tích hợp với máy chủ Gemini giả lập; **chưa thử key thật** |
 | Chế độ chép-dán qua chat AI miễn phí: chép ảnh, chép lời nhắc, xem trước lỗi trước khi lưu | Hoàn thành | e2e với một trang đề Toán 11 thật |
 | Danh sách câu: hiển thị công thức (KaTeX), sửa bằng mã, chốt mức NB/TH/VD, lịch sử phiên bản | Hoàn thành | tích hợp + e2e |
-| Xuất file `.tex` cho gói trondethi (đáp án đúng đặt đầu; câu chưa có đáp án để dạng chú thích) | Hoàn thành | tích hợp + e2e; **chưa biên dịch thử** (máy chủ chưa có XeLaTeX) |
+| Xuất file `.tex` cho gói trondethi (đáp án đúng đặt đầu; câu chưa có đáp án để dạng chú thích) | Hoàn thành | tích hợp + e2e; máy chủ đã có XeLaTeX: file ngân hàng mẫu biên dịch được với trondethi.sty; file xuất từ đề thật chưa biên dịch thử |
 
 ## Phase 3 có gì (giải, phân loại, kiểm tra đáp án, miễn phí)
 
@@ -41,9 +41,18 @@ Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ản
 | Kiểm tra đáp án độc lập bằng SymPy (PT, BPT, giá trị, đồng nhất thức, tập hợp, đếm số nguyên); đáp án bị bác không được nhận, không được xuất | Hoàn thành | unit (chạy SymPy thật) + tích hợp + e2e |
 | Nhận đề xuất dạng/mức một lần bấm (cấp mã) | Hoàn thành | e2e |
 
+## Phase 4 có gì (TikZ Studio)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Bộ máy hình học: chiếu xiên, nét thấy/khuất tính theo mặt của khối và tia nhìn (không do AI gán); mẫu chóp, lăng trụ, hộp, lập phương, tứ diện, tam giác, tiếp tuyến; điểm trung điểm, tỉ số, chân đường vuông góc, giao điểm; thiết diện, giao tuyến | Hoàn thành | unit + tích hợp + e2e |
+| Bảng biến thiên, bảng xét dấu (SymPy tính hoặc nhập tay có kiểm tra), đồ thị PGFPlots có tiệm cận, biểu đồ thống kê | Hoàn thành | unit + tích hợp (biên dịch thật) + e2e |
+| Trình soạn mã, biên dịch XeLaTeX an toàn, xem trước, kiểm tra hình (đủ cạnh, đúng nét khuất, kích thước) | Hoàn thành | tích hợp + e2e |
+| Lưu, phiên bản, khôi phục, gắn vào câu hỏi, giáo viên duyệt; xuất file `.tex` dùng hình đã duyệt | Hoàn thành | tích hợp + e2e |
+
 ## Cài đặt nhanh (máy phát triển)
 
-Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`), Python 3 (bộ kiểm tra SymPy: `npm run mathcheck:setup`).
+Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`), Python 3 (bộ kiểm tra SymPy: `npm run mathcheck:setup`), TeX Live có XeLaTeX cho TikZ Studio (xem docs/DEPLOYMENT.md).
 
 ```bash
 npm install

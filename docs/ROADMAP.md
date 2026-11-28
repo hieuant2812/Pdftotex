@@ -5,7 +5,7 @@
 | 1 – Foundation | Kiến trúc, xác thực, database + RLS, Dashboard, upload, trình xem tài liệu, storage, job nền, AI Provider Manager, khung mức độ + danh mục dạng toán | **Hoàn thành** (28/11/2026) |
 | 2 – OCR & tách câu | Đọc trang bằng AI miễn phí (Gemini) hoặc chép-dán qua chat miễn phí, ra mã trondethi; kiểm tra cấu trúc; sửa câu; xuất .tex. Còn lại: bbox từng câu, ghép câu qua trang | **Phần chính xong** (28/11/2026) |
 | 3 – AI Toán | Giải + đề xuất dạng và mức (Gemini miễn phí hoặc chép-dán), kiểm tra đáp án độc lập bằng SymPy, mã câu theo quy ước giáo viên, nhận đề xuất một lần bấm. Còn lại: thử với key Gemini thật, kiểm tra hình học/xác suất (SymPy chưa mô tả được) | **Phần chính xong** (28/11/2026) |
-| 4 – TikZ Studio | Geometry Engine, cạnh thấy/khuất, bảng biến thiên, bảng xét dấu, PGFPlots, editor, preview, kiểm tra | |
+| 4 – TikZ Studio | Geometry Engine (chiếu xiên, cạnh thấy/khuất tính bằng mặt và tia nhìn), bảng biến thiên, bảng xét dấu (SymPy), PGFPlots, biểu đồ, editor, biên dịch XeLaTeX thật, kiểm tra hình, phiên bản, giáo viên duyệt, gắn vào câu và xuất file. Còn lại: AI dựng mô hình hình học từ đề (chưa làm), hình tròn xoay (nón, trụ, cầu), phép chiếu song song khác | **Phần chính xong** (28/11/2026) |
 | 5 – LaTeX Studio | Template Manager (mẫu của giáo viên), editor, sandbox biên dịch, báo lỗi, xuất .tex/.zip/.json/PDF | |
 | 6 – Kiểm duyệt & Ngân hàng | Màn hình duyệt 3 khu vực, phiên bản, autosave, tìm kiếm ngữ nghĩa, phát hiện trùng, collections | |
 | 7 – Exam Builder | Tạo đề theo ma trận (mặc định 4:3:3), nhiều mã đề, đáp án, hướng dẫn chấm, đặc tả | |

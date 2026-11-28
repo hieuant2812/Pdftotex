@@ -5,7 +5,8 @@
 2. **Web**: `npm run build && npm start` (Node 20+), sau reverse proxy HTTPS.
 3. **Worker**: `npm run worker` – ít nhất một tiến trình; có thể chạy nhiều để xử lý song song.
 4. **Poppler** (`poppler-utils`) và **Python 3 + SymPy** trên máy chạy web và worker: `npm run mathcheck:setup` tạo `.venv-mathcheck`; hoặc đặt `MATHCHECK_PYTHON` trỏ tới Python có `sympy==1.14.0`. Ảnh Docker đã cài sẵn.
-5. **Storage**: thư mục bền vững (`STORAGE_LOCAL_DIR`, gắn volume) hoặc Supabase Storage (bucket **private**).
+5. **TeX Live** cho TikZ Studio trên máy chạy web: `apt-get install texlive-xetex texlive-pictures texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern` (cần `xelatex`, `pdftocairo`, `pdfinfo`). Biên dịch chạy với `-no-shell-escape`, `openin_any=p`, `openout_any=p`, thư mục tạm riêng, giới hạn 40 giây, tối đa 2 lần song song. Ảnh Docker đã cài sẵn.
+6. **Storage**: thư mục bền vững (`STORAGE_LOCAL_DIR`, gắn volume) hoặc Supabase Storage (bucket **private**).
 
 ## Docker (chưa kiểm thử trong môi trường phát triển)
 ```bash

@@ -18,7 +18,10 @@ DATABASE_ADMIN_URL=postgres://mathexam_owner:owner_dev_pw@localhost:5432/mathexa
 | `npm test` | Cả hai. |
 | `npm run test:e2e` | Chromium thật qua Playwright; cần web (`npm run build && npm start`) và worker đang chạy, đặt `E2E_BASE_URL`. Ảnh chụp lưu ở `test-results/e2e`. |
 
-## Kết quả lần chạy gần nhất (28/11/2026, Phase 3)
+## Kết quả lần chạy gần nhất (28/11/2026, Phase 4)
+- Unit + tích hợp: 138/138 đạt. End-to-end: 27/27 bước đạt (biên dịch XeLaTeX thật).
+
+## Kết quả Phase 3 (28/11/2026)
 - Unit + tích hợp: 96/96 đạt. End-to-end: 24/24 bước đạt.
 
 ## Kết quả Phase 2 (28/11/2026)
@@ -49,10 +52,19 @@ Chuẩn bị bộ kiểm tra: `npm run mathcheck:setup` (venv `.venv-mathcheck` 
 
 **End-to-end** – mở Giải bằng chép-dán, lời nhắc có danh mục và không lộ đáp án, dán 2 câu (1 đúng, 1 sai cố ý), nhãn "✓ SymPy khớp" / "✗ SymPy không khớp", câu sai không nhận đáp án, bấm "Chấp nhận đề xuất" cấp mã T12-…
 
+## Phase 4 (TikZ Studio)
+Cần TeX Live (`texlive-xetex texlive-pictures texlive-latex-extra texlive-fonts-recommended lmodern`) và `poppler-utils`; thiếu thì test biên dịch thất bại, không bỏ qua.
+
+**Unit (20)** – nét khuất do máy tính: chóp tứ giác đều (khuất DC, AD, DS, SO), chóp tam giác SA ⊥ đáy (khuất AC), lăng trụ tam giác (AC, BC, CC'), hình hộp (AD, CD, DD'), lập phương có đường chéo (7 đoạn khuất), thiết diện (A'BD), giao tuyến (O = AC ∩ BD), đoạn khuất một phần; mặt không phẳng, điểm định nghĩa sai bị báo; đối chiếu mã sửa tay (thiếu cạnh, sai nét); BBT có điểm gián đoạn, mũi tên sai chiều; bảng xét dấu sai quy tắc tích; số liệu biểu đồ.
+
+**Tích hợp (22)** – 14 trường hợp bắt buộc dựng và biên dịch thật bằng XeLaTeX ra PNG (tam giác có đường cao, trung tuyến, đường tròn có tiếp tuyến, chóp tam giác, chóp tứ giác, lăng trụ, hình hộp, nhiều cạnh khuất, thiết diện, giao tuyến, đồ thị, bảng biến thiên, bảng xét dấu, biểu đồ); SymPy tính cực trị, tiệm cận, hàm lượng giác cần miền; chặn `\input`, `\csname`, `\write18`, `^^`; lỗi biên dịch có thông báo; lưu gắn câu → chờ duyệt, duyệt, xuất file thay dòng mô tả hình bằng TikZ; sửa sai nét khuất → cần xem lại, mất duyệt, không duyệt được; hình lỗi biên dịch không duyệt được; RLS giữa hai giáo viên.
+
+**End-to-end** – dựng chóp tứ giác đều, danh sách cạnh khuất, biên dịch thật có ảnh, lưu, duyệt; sửa tay nét SD thành liền bị phát hiện, phiên bản 2, nút duyệt bị khóa; đồ thị phân thức và BBT do SymPy tính, biên dịch thật; mã chứa `\input{/etc/passwd}` bị chặn.
+
 ## Chưa kiểm thử được
 - Giải bằng Gemini thật (chưa có key); chất lượng đặc tả `kiemtra` do model thật viết chưa đo được.
 - Kết nối nhà cung cấp AI với API key hợp lệ, gồm cả đọc đề bằng Gemini thật (chưa có key).
-- Biên dịch file .tex xuất ra với trondethi.sty (máy chủ phát triển chưa có XeLaTeX/LuaLaTeX).
+- Dockerfile mới có TeX Live chưa build thử (không có Docker daemon); kích thước ảnh tăng khoảng 1 GB.
 - Supabase Storage (chưa có dự án Supabase).
 - Dockerfile / docker-compose (môi trường phát triển hiện tại không chạy được Docker daemon).
 - PDF scan thật của giáo viên (mới dùng PDF/ảnh tạo bằng code). Nên chạy thử với vài đề thật trước khi dùng rộng.

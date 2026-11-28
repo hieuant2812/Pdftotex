@@ -1,4 +1,19 @@
-# TikZ Engine (thiết kế cho Phase 4)
+# TikZ Engine
+
+## Trạng thái Phase 4 (đã làm)
+- Mã nguồn: `src/lib/tikz/geometry.ts` (bộ máy hình học), `presets.ts` (mẫu hình), `tables.ts` (BBT, bảng xét dấu), `plots.ts` (đồ thị, biểu đồ), `figure.ts` (loại hình, kiểm tra), `src/server/tikz/compile.ts` (biên dịch an toàn), `build.ts` (dựng + kiểm tra), `tools/mathcheck/check.py` (phân tích hàm bằng SymPy).
+- Phép chiếu xiên: P(x,y,z) = (x + k·y·cos α, z + k·y·sin α), mặc định α = 40°, k = 0,5. Hướng nhìn v = (−k cos α, 1, −k sin α) chuẩn hóa.
+- Cạnh của khối lồi: thấy khi thuộc ít nhất một mặt có pháp tuyến ngoài · v < 0. Đoạn khác (đường phụ, thiết diện, giao tuyến) được cắt tại giao điểm 2D với các cạnh, mỗi đoạn con bắn tia từ trung điểm về phía người nhìn để biết thấy hay khuất. Trường hợp suy biến (khối không lồi, mặt nhìn nghiêng, mặt không phẳng) gắn cờ cần giáo viên xem.
+- Điểm: tọa độ, trung điểm, tỉ số, trọng tâm, chân đường vuông góc (lên đường/mặt), giao điểm (đường–đường, đường–mặt), tịnh tiến, điểm trên đường tròn, tiếp điểm, tâm ngoại tiếp, tâm nội tiếp.
+- BBT/bảng xét dấu: SymPy tính tập xác định, nghiệm đạo hàm, điểm không xác định, giới hạn, dấu; bảng nhập tay được kiểm tra (x tăng, dấu khớp mũi tên, hàng cuối là tích, có `||` tại điểm không xác định).
+- Đồ thị: PGFPlots, tách nhánh tại tiệm cận đứng, vẽ tiệm cận nét đứt, điểm đặc biệt; khung nhìn tự chọn quanh tiệm cận.
+- Biên dịch: XeLaTeX `-no-shell-escape`, `openin_any=p`, `openout_any=p`, thư mục tạm, 40 giây, tối đa 2 song song; chặn trước `\input`, `\include`, `\write`, `\csname`, `\catcode`, `^^`...; ảnh PNG qua `pdftocairo`.
+- Trạng thái hình: `compiled` / `compile_failed` / `needs_teacher`, chỉ thành `teacher_approved` khi giáo viên bấm duyệt; không duyệt được khi lỗi biên dịch hay còn bước kiểm tra lỗi; sửa thì mất duyệt.
+- Xuất file đề: hình đã duyệt thay dòng `\textit{[Hình: ...]}` trong câu (bọc `center`), đầu file ghi gói cần nạp và các câu có hình chưa duyệt.
+- Chưa làm: AI dựng mô hình từ đề bài, hình tròn xoay, phép chiếu khác ngoài chiếu xiên.
+
+---
+Phần dưới là thiết kế ban đầu (Phase 1).
 
 Phase 1 mới chuẩn bị nền: bảng `tikz_diagrams` (có `geometry_model` JSON), `tikz_versions`, loại hình khi giáo viên đánh dấu vùng hình vẽ (11 loại), và file mẫu của giáo viên `docs/reference/latex/TOAN12_C2_BAI6.tex` để học quy ước vẽ.
 

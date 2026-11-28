@@ -346,6 +346,260 @@ def check(spec_text):
     raise SpecError(f"loai={kind!r} chưa hỗ trợ")
 
 
+# ---------------------------------------------------------------------------------------------- phân tích hàm số
+# Dùng cho TikZ Studio (Phase 4): bảng biến thiên, bảng xét dấu, đồ thị. Mọi số liệu do SymPy tính, không do AI.
+
+def tex(v):
+    if v == sp.oo:
+        return "+\\infty"
+    if v == -sp.oo:
+        return "-\\infty"
+    return sp.latex(sp.nsimplify(v) if v.is_number and not v.is_Rational and abs(float(v) - round(float(v), 9)) < 1e-12 else v)
+
+
+def num(v):
+    if v == sp.oo:
+        return 1e308
+    if v == -sp.oo:
+        return -1e308
+    try:
+        return float(sp.N(v, 15))
+    except (TypeError, ValueError):
+        return None
+
+
+PGF_FUNCS = {sp.exp: "exp", sp.sin: "sin", sp.cos: "cos", sp.tan: "tan", sp.Abs: "abs"}
+
+
+def pgf(e):
+    """Biểu thức SymPy → cú pháp pgfplots (lượng giác theo radian: trig format plots=rad)."""
+    if e.is_Symbol:
+        return "(\\x)"
+    if e == sp.pi:
+        return "pi"
+    if e == sp.E:
+        return "e"
+    if e.is_Integer:
+        return f"({int(e)})"
+    if e.is_Rational:
+        return f"({e.p}/{e.q})"
+    if e.is_Float:
+        return f"({float(e)})"
+    if e.is_Add:
+        return "(" + "+".join(pgf(a) for a in e.args) + ")"
+    if e.is_Mul:
+        return "(" + "*".join(pgf(a) for a in e.args) + ")"
+    if e.is_Pow:
+        b, x = e.args
+        if x == sp.Rational(1, 2):
+            return f"sqrt({pgf(b)})"
+        if x == -1:
+            return f"(1/{pgf(b)})"
+        if x.is_Rational and x.q == 3:
+            # căn bậc ba của số âm: pgf không tính được (-8)^(1/3)
+            return f"(sign({pgf(b)})*abs({pgf(b)})^({x.p}/3))"
+        return f"({pgf(b)}^{pgf(x)})"
+    if isinstance(e, sp.log):
+        if len(e.args) == 1:
+            return f"ln({pgf(e.args[0])})"
+    for f, name in PGF_FUNCS.items():
+        if isinstance(e, f):
+            return f"{name}({pgf(e.args[0])})"
+    raise SpecError(f"chưa vẽ được hàm {type(e).__name__}")
+
+
+def sign_at(expr, x, v):
+    try:
+        val = complex(sp.N(expr.subs(x, v), 20))
+    except (TypeError, ValueError):
+        return None
+    if abs(val.imag) > 1e-9:
+        return None
+    if abs(val.real) < 1e-12:
+        return "0"
+    return "+" if val.real > 0 else "-"
+
+
+def mid_points(pts, lo_inf, hi_inf):
+    """Điểm thử giữa các điểm đặc biệt (kể cả hai đầu vô cực)."""
+    out = []
+    nums = [num(p) for p in pts]
+    for i in range(len(pts) - 1):
+        a, b = nums[i], nums[i + 1]
+        if a <= -1e300:
+            out.append(sp.nsimplify(b - 1) if b < 1e300 else sp.Integer(0))
+        elif b >= 1e300:
+            out.append(sp.nsimplify(a + 1))
+        else:
+            out.append(sp.nsimplify((a + b) / 2))
+    return out
+
+
+def real_points(sol_set, dom=None):
+    if isinstance(sol_set, sp.ConditionSet):
+        raise SpecError("SymPy không giải được để tìm điểm đặc biệt")
+    if sol_set.is_empty:
+        return []
+    if isinstance(sol_set, sp.FiniteSet):
+        pts = [p for p in sol_set if p.is_real]
+    elif isinstance(sol_set, sp.Union) and all(isinstance(a, sp.FiniteSet) for a in sol_set.args):
+        pts = [p for a in sol_set.args for p in a if p.is_real]
+    else:
+        raise SpecError("tập điểm đặc biệt vô hạn (ví dụ hàm lượng giác): hãy giới hạn miền vẽ")
+    if dom is not None:
+        pts = [p for p in pts if dom.contains(p) == sp.true]
+    return sorted(set(pts), key=lambda p: num(p))
+
+
+def analyze_function(a):
+    x = sp.Symbol(a.get("var", "x"), real=True)
+    f = num_expr(a["expr"]).subs(sp.Symbol("x", real=True), x)
+    if f.free_symbols - {x}:
+        raise SpecError("biểu thức chỉ được có một biến")
+    lo = num_expr(a["xmin"]) if a.get("xmin") not in (None, "") else -sp.oo
+    hi = num_expr(a["xmax"]) if a.get("xmax") not in (None, "") else sp.oo
+    window = sp.Interval(lo, hi)
+    dom = sp.calculus.util.continuous_domain(f, x, sp.S.Reals).intersect(window)
+    # Bảng chỉ hỗ trợ miền là một khoảng hoặc ℝ bỏ đi hữu hạn điểm
+    pieces = list(dom.args) if isinstance(dom, sp.Union) else [dom]
+    if not pieces or any(not isinstance(p, sp.Interval) for p in pieces):
+        raise SpecError(f"miền xác định {dom} chưa hỗ trợ")
+    for i in range(len(pieces) - 1):
+        if pieces[i].end != pieces[i + 1].start:
+            raise SpecError("miền xác định có khoảng trống (ví dụ căn bậc hai): giáo viên nhập bảng thủ công")
+    d = sp.simplify(sp.diff(f, x))
+    inner = sp.Union(*[sp.Interval.open(p.start, p.end) for p in pieces])
+    crit = real_points(sp.solveset(sp.Eq(sp.numer(sp.together(d)), 0), x, inner), inner)
+    # f' không xác định nhưng f xác định (|x|, căn bậc ba)
+    dcrit = [p for p in real_points(sp.solveset(sp.Eq(sp.denom(sp.together(d)), 0), x, window), dom) if dom.contains(p) == sp.true]
+    bounds = sorted({p for pc in pieces for p in (pc.start, pc.end) if p.is_finite}, key=num)
+    pts = sorted(set(crit) | set(dcrit) | set(bounds), key=num)
+    left_inf = pieces[0].start == -sp.oo
+    right_inf = pieces[-1].end == sp.oo
+    xs = ([-sp.oo] if left_inf else []) + pts + ([sp.oo] if right_inf else [])
+    if len(xs) > 12:
+        raise SpecError("quá nhiều điểm đặc biệt (trên 12): thu hẹp miền")
+    tests = mid_points(xs, left_inf, right_inf)
+    signs = []
+    for t in tests:
+        sg = sign_at(d, x, t)
+        if sg in (None, "0"):
+            raise SpecError("không xác định được dấu đạo hàm trên một khoảng")
+        signs.append(sg)
+    cols = []
+    for i, p in enumerate(xs):
+        c = {"x": tex(p), "xn": num(p)}
+        if p in (sp.oo, -sp.oo):
+            lim = sp.limit(f, x, p)
+            c.update(kind="end", value=tex(lim), valuen=num(lim))
+        elif dom.contains(p) == sp.true:
+            v = sp.simplify(f.subs(x, p))
+            c.update(kind="point", value=tex(v), valuen=num(v), dmark="0" if p in crit else "||" if p in dcrit else "")
+        else:
+            c["kind"] = "bar"
+            if i > 0:
+                l = sp.limit(f, x, p, "-")
+                c.update(left=tex(l), leftn=num(l))
+            if i < len(xs) - 1:
+                r = sp.limit(f, x, p, "+")
+                c.update(right=tex(r), rightn=num(r))
+        cols.append(c)
+    # Tiệm cận
+    vert = [tex(c_) for c_, col in zip(xs, cols) if col["kind"] == "bar" and (abs(col.get("leftn") or 0) >= 1e300 or abs(col.get("rightn") or 0) >= 1e300)]
+    vertn = [num(c_) for c_, col in zip(xs, cols) if col["kind"] == "bar" and (abs(col.get("leftn") or 0) >= 1e300 or abs(col.get("rightn") or 0) >= 1e300)]
+    horiz, oblique = [], []
+    for inf in ([sp.oo] if right_inf else []) + ([-sp.oo] if left_inf else []):
+        L = sp.limit(f, x, inf)
+        if L.is_finite:
+            if tex(L) not in [h["y"] for h in horiz]:
+                horiz.append({"y": tex(L), "yn": num(L)})
+        else:
+            k = sp.limit(f / x, x, inf)
+            if k.is_finite and k != 0:
+                b = sp.limit(f - k * x, x, inf)
+                if b.is_finite:
+                    item = {"k": tex(k), "b": tex(b), "kn": num(k), "bn": num(b), "latex": sp.latex(k * x + b)}
+                    if item not in oblique:
+                        oblique.append(item)
+    # Điểm đặc biệt để vẽ
+    special = []
+    for p in crit:
+        v = sp.simplify(f.subs(x, p))
+        special.append({"x": tex(p), "y": tex(v), "xn": num(p), "yn": num(v), "kind": "cuc_tri"})
+    if dom.contains(0) == sp.true:
+        v = sp.simplify(f.subs(x, 0))
+        special.append({"x": "0", "y": tex(v), "xn": 0.0, "yn": num(v), "kind": "giao_Oy"})
+    try:
+        for p in real_points(sp.solveset(sp.Eq(f, 0), x, dom), dom)[:6]:
+            special.append({"x": tex(p), "y": "0", "xn": num(p), "yn": 0.0, "kind": "giao_Ox"})
+    except SpecError:
+        pass
+    return {
+        "expr": sp.latex(f), "derivative": sp.latex(d), "domain": sp.latex(dom),
+        "cols": cols, "signs": signs, "asymptotes": {"vertical": vert, "verticaln": vertn, "horizontal": horiz, "oblique": oblique},
+        "pgf": pgf(f), "special": special,
+    }
+
+
+def analyze_sign(a):
+    x = sp.Symbol("x", real=True)
+    g = num_expr(a["expr"])
+    if g.free_symbols - {x}:
+        raise SpecError("biểu thức chỉ được có biến x")
+    g = sp.together(g)
+    numer, denom = sp.numer(g), sp.denom(g)
+    zeros = real_points(sp.solveset(sp.Eq(numer, 0), x, sp.S.Reals))
+    poles = real_points(sp.solveset(sp.Eq(denom, 0), x, sp.S.Reals))
+    dom = sp.calculus.util.continuous_domain(g, x, sp.S.Reals)
+    if isinstance(dom, sp.Union) and any(not isinstance(p, sp.Interval) for p in dom.args):
+        raise SpecError("miền xác định chưa hỗ trợ")
+    pts = sorted(set(zeros) | set(poles), key=num)
+    if len(pts) > 10:
+        raise SpecError("quá nhiều điểm (trên 10)")
+    xs = [-sp.oo] + pts + [sp.oo]
+    tests = mid_points(xs, True, True)
+
+    def row(expr, label):
+        at = []
+        for p in xs:
+            if p in (sp.oo, -sp.oo):
+                at.append("")
+            elif p in poles and sp.simplify(sp.denom(sp.together(expr)).subs(x, p)) == 0:
+                at.append("||")
+            elif sp.simplify(sp.numer(sp.together(expr)).subs(x, p)) == 0:
+                at.append("0")
+            else:
+                at.append("")
+        between = []
+        for t in tests:
+            sg = sign_at(expr, x, t)
+            if sg in (None, "0"):
+                raise SpecError(f"không xác định được dấu của {label}")
+            between.append(sg)
+        return {"label": label, "at": at, "between": between}
+
+    rows = []
+    factors = [f for f, _ in sp.factor_list(numer)[1]] + [f for f, _ in sp.factor_list(denom)[1]]
+    nonconst = [f for f in factors if f.has(x)]
+    if a.get("factors") and 1 < len(nonconst) <= 4:
+        fl = sp.factor_list(numer)[1] + [(f, -e) for f, e in sp.factor_list(denom)[1]]
+        for f, e in fl:
+            if f.has(x):
+                expr = f ** abs(e) if e > 0 else 1 / f ** abs(e)
+                rows.append(row(expr, sp.latex(f ** abs(e))))
+    rows.append(row(g, "f(x)"))
+    return {"expr": sp.latex(g), "cols": [{"x": tex(p), "xn": num(p)} for p in xs], "rows": rows}
+
+
+def analyze(a):
+    t = a.get("task")
+    if t == "function":
+        return analyze_function(a)
+    if t == "sign":
+        return analyze_sign(a)
+    raise SpecError("task phải là function hoặc sign")
+
+
 class Timeout(Exception):
     pass
 
@@ -361,15 +615,25 @@ def main():
     for it in items[:500]:
         res = {"id": it.get("id"), "status": "inconclusive", "computed": "", "expected": "", "message": ""}
         spec = str(it.get("spec", ""))[:2000]
-        signal.alarm(5)
+        is_analysis = isinstance(it.get("analyze"), dict)
+        signal.alarm(15 if is_analysis else 5)
         try:
-            st, comp, exp, msg = check(spec)
-            res.update(status=st, computed=comp[:500], expected=exp[:500], message=msg)
+            if is_analysis:
+                a = {k: str(v)[:500] if isinstance(v, str) else v for k, v in it["analyze"].items()}
+                res = {"id": it.get("id"), "status": "ok", "result": analyze(a), "message": ""}
+            else:
+                st, comp, exp, msg = check(spec)
+                res.update(status=st, computed=comp[:500], expected=exp[:500], message=msg)
         except Timeout:
-            res["message"] = "quá thời gian 5 giây"
+            res["status"] = "error" if is_analysis else "inconclusive"
+            res["message"] = "quá thời gian"
         except (SpecError, KeyError, ValueError, TypeError, ZeroDivisionError, NotImplementedError) as e:
+            if is_analysis:
+                res["status"] = "error"
             res["message"] = f"không đọc được đặc tả: {e}"
         except Exception as e:  # SymPy có thể ném nhiều loại lỗi khác
+            if is_analysis:
+                res["status"] = "error"
             res["message"] = f"lỗi SymPy: {type(e).__name__}"
         finally:
             signal.alarm(0)
