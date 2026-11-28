@@ -22,6 +22,16 @@ Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ản
 | Khung mức độ NB–TH–VD (VD gộp VDC cũ), mẫu ma trận 4:3:3, danh mục 686 dạng toán lớp 10–12 | Dữ liệu + schema | tích hợp |
 | Lưu trữ Supabase Storage | Đã viết adapter | **Chưa thử** (chưa có dự án Supabase) |
 
+## Phase 2 có gì (đọc đề thành câu hỏi, miễn phí)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Bộ đọc/ghi mã trondethi (`\cauTN`, `\cauDS`, `\cauTLN`), kiểm tra cấu trúc, khóa lạ, ID trùng, lời giải mâu thuẫn đáp án | Hoàn thành | unit (đọc đủ 100 câu file mẫu của giáo viên) |
+| Đọc đề bằng AI (Gemini miễn phí hoặc nhà cung cấp khác), dự phòng nhiều model, xử lý hết lượt miễn phí | Hoàn thành | tích hợp với máy chủ Gemini giả lập; **chưa thử key thật** |
+| Chế độ chép-dán qua chat AI miễn phí: chép ảnh, chép lời nhắc, xem trước lỗi trước khi lưu | Hoàn thành | e2e với một trang đề Toán 11 thật |
+| Danh sách câu: hiển thị công thức (KaTeX), sửa bằng mã, chốt mức NB/TH/VD, lịch sử phiên bản | Hoàn thành | tích hợp + e2e |
+| Xuất file `.tex` cho gói trondethi (đáp án đúng đặt đầu; câu chưa có đáp án để dạng chú thích) | Hoàn thành | tích hợp + e2e; **chưa biên dịch thử** (máy chủ chưa có XeLaTeX) |
+
 ## Cài đặt nhanh (máy phát triển)
 
 Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`).
@@ -51,7 +61,7 @@ npm run test:e2e         # trình duyệt thật, cần web + worker đang chạ
 npm run typecheck
 ```
 
-Kết quả gần nhất: 54/54 test unit + tích hợp, 18/18 bước e2e.
+Kết quả gần nhất: 76/76 test unit + tích hợp, 22/22 bước e2e.
 
 ## Tài liệu
 

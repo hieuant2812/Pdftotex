@@ -58,6 +58,11 @@ Nguồn chuẩn: `db/migrations/*.sql` (chạy bằng `npm run db:migrate`, ghi 
 - Dữ liệu tham chiếu (`cognitive_levels`, `math_problem_types`, template hệ thống): ai cũng đọc, chỉ `system` sửa.
 - `FORCE ROW LEVEL SECURITY` để cả role sở hữu bảng cũng bị áp chính sách. Role ứng dụng `mathexam_app` phải là `NOSUPERUSER NOBYPASSRLS` (test tích hợp kiểm tra điều này).
 
+## Bổ sung Phase 2 (004_extraction.sql)
+- `page_extractions`: mỗi lần đọc một trang (nguồn `ai`/`manual`, model, phiên bản lời nhắc, **nguyên văn kết quả**, trạng thái `parsed/parse_failed/empty/superseded`, số câu, số lỗi, báo cáo). RLS theo `owner_id`.
+- `exam_pages.extraction_status` (`not_started/queued/done/needs_manual/failed`) + `extraction_message`.
+- `questions.extraction_id`, `sort_index`, `has_figure`, `issues` (danh sách lỗi/cảnh báo của bộ kiểm tra).
+
 ## Index chính
 `exams(owner_id, created_at)`, `exam_pages(exam_id, page_number)`, `document_regions(page_id)`, `questions(grade, difficulty, question_type)`, GIN trigram trên `questions.content` và `math_problem_types.name`, `ai_jobs(priority, run_after) WHERE status='queued'`.
 

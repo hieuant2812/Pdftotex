@@ -1,0 +1,289 @@
+import { z } from "zod";
+import { EXTRACTION_PROMPT_VERSION, NO_QUESTION_MARK, cleanModelOutput } from "@/lib/extraction-prompt";
+import { generateUniqueId, questionId } from "@/lib/ids";
+import {
+  type Issue, type ParsedQuestion, type QKind, type SerializeInput, hasErrors, isAnswerComplete, parseTrondethi, serializeQuestion,
+} from "@/lib/trondethi";
+import type { Tx } from "../db";
+import { writeAudit } from "./audit";
+
+const TYPE_OF: Record<QKind, string> = { TN: "multiple_choice", DS: "true_false", TLN: "short_answer" };
+const KIND_OF: Record<string, QKind> = { multiple_choice: "TN", true_false: "DS", short_answer: "TLN" };
+
+interface ExamCtx {
+  id: string;
+  owner_id: string;
+  grade: number | null;
+  school_level: "THCS" | "THPT" | null;
+  academic_year: string | null;
+  subject: string;
+}
+
+async function loadExam(tx: Tx, examId: string): Promise<ExamCtx | null> {
+  const { rows } = await tx.query<ExamCtx>(
+    "SELECT id, owner_id, grade, school_level, academic_year, subject FROM exams WHERE id = $1 AND deleted_at IS NULL",
+    [examId],
+  );
+  return rows[0] ?? null;
+}
+
+function correctAnswerText(q: Pick<ParsedQuestion, "kind" | "correctIndex" | "items" | "answer">): string | null {
+  if (!isAnswerComplete(q)) return null;
+  if (q.kind === "TN") return "ABCD"[q.correctIndex!];
+  if (q.kind === "DS") return q.items.map((i) => (i.value ? "Đ" : "S")).join("");
+  return q.answer;
+}
+
+async function insertParsedQuestion(
+  tx: Tx, exam: ExamCtx, q: ParsedQuestion, ctx: { pageId: string; extractionId: string; sortIndex: number; source: "ai" | "manual"; actorId: string | null },
+) {
+  const year = exam.academic_year ? Number(exam.academic_year.slice(5)) : new Date().getFullYear();
+  const publicId = await generateUniqueId(
+    () => questionId({ schoolLevel: exam.school_level, grade: exam.grade, year, subject: exam.subject }),
+    async (id) => ((await tx.query("SELECT 1 FROM questions WHERE public_id = $1", [id])).rowCount ?? 0) > 0,
+  );
+  const latex = serializeQuestion(toInput(q), "extract");
+  const { rows } = await tx.query<{ id: string }>(
+    `INSERT INTO questions (public_id, owner_id, source_exam_id, source_page_id, source_question_number, school_level, grade,
+        academic_year, question_type, difficulty_ai, ocr_content, content, correct_answer, latex_source, status, extraction_id,
+        sort_index, has_figure, issues)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,'question_extracted',$15,$16,$17,$18) RETURNING id`,
+    [publicId, exam.owner_id, exam.id, ctx.pageId, q.sourceNumber, exam.school_level, exam.grade, exam.academic_year, TYPE_OF[q.kind],
+      q.level, q.source, q.stem, correctAnswerText(q), latex, ctx.extractionId, ctx.sortIndex, q.hasFigure, JSON.stringify(q.issues)],
+  );
+  const qid = rows[0].id;
+  await writeChildren(tx, qid, q, ctx.source === "ai" ? "ai" : "imported");
+  await tx.query(
+    "INSERT INTO question_versions (question_id, version, origin, snapshot, created_by) VALUES ($1, 1, 'ocr', $2, $3)",
+    [qid, JSON.stringify({ latex, source: ctx.source }), ctx.actorId],
+  );
+  return qid;
+}
+
+async function writeChildren(tx: Tx, qid: string, q: ParsedQuestion, solutionSource: "ai" | "imported" | "teacher") {
+  await tx.query("DELETE FROM question_options WHERE question_id = $1", [qid]);
+  if (q.kind === "TN") {
+    for (let j = 0; j < q.options.length; j++) {
+      await tx.query("INSERT INTO question_options (question_id, label, content, is_correct, sort_order) VALUES ($1,$2,$3,$4,$5)", [
+        qid, "ABCD"[j], q.options[j], q.correctIndex === null ? null : q.correctIndex === j, j,
+      ]);
+    }
+  } else if (q.kind === "DS") {
+    for (let j = 0; j < q.items.length && j < 4; j++) {
+      await tx.query("INSERT INTO question_options (question_id, label, content, is_correct, sort_order) VALUES ($1,$2,$3,$4,$5)", [
+        qid, "abcd"[j], q.items[j].text, q.items[j].value, j,
+      ]);
+    }
+  }
+  await tx.query("DELETE FROM question_solutions WHERE question_id = $1 AND is_primary", [qid]);
+  if (q.solution) {
+    await tx.query("INSERT INTO question_solutions (question_id, content, source, is_primary) VALUES ($1, $2, $3, true)", [qid, q.solution, solutionSource]);
+  }
+}
+
+const toInput = (q: ParsedQuestion): SerializeInput => ({
+  kind: q.kind, level: q.level, stem: q.stem, options: q.options, correctIndex: q.correctIndex, items: q.items, answer: q.answer,
+  solution: q.solution, cot: q.keys.cot ?? null, sourceNumber: q.sourceNumber, hasFigure: q.hasFigure,
+});
+
+export interface SaveExtractionInput {
+  examId: string;
+  pageId: string;
+  source: "ai" | "manual";
+  rawOutput: string;
+  provider?: string | null;
+  model?: string | null;
+  jobId?: string | null;
+  truncated?: boolean;
+  actorId: string | null;
+}
+
+export interface SaveExtractionResult {
+  extractionId: string;
+  status: "parsed" | "parse_failed" | "empty";
+  questionCount: number;
+  errorCount: number;
+  warningCount: number;
+  issues: Issue[];
+  replacedCount: number;
+  keptEditedCount: number;
+}
+
+/**
+ * Lưu một lần đọc trang (AI hoặc chép-dán) và tạo câu hỏi từ đó.
+ * Đọc lại trang: các câu của lần trước CHƯA được giáo viên sửa sẽ được thay; câu đã sửa được giữ nguyên.
+ * Câu có lỗi cấu trúc vẫn được lưu (kèm danh sách lỗi) để giáo viên sửa, không bị âm thầm bỏ đi.
+ */
+export async function saveExtraction(tx: Tx, input: SaveExtractionInput): Promise<SaveExtractionResult> {
+  const exam = await loadExam(tx, input.examId);
+  if (!exam) throw new Error("Không tìm thấy đề thi");
+  const page = await tx.query("SELECT 1 FROM exam_pages WHERE id = $1 AND exam_id = $2", [input.pageId, input.examId]);
+  if (!page.rowCount) throw new Error("Không tìm thấy trang");
+
+  const code = cleanModelOutput(input.rawOutput);
+  const isEmpty = code.includes(NO_QUESTION_MARK) && !/\\cau(TN|DS|TLN)/.test(code);
+  const parsed = isEmpty ? { questions: [], issues: [] as Issue[] } : parseTrondethi(code, "extract");
+  const issues: Issue[] = [...parsed.issues];
+  if (input.truncated) issues.unshift({ severity: "warning", message: "Model dừng vì hết giới hạn độ dài, có thể thiếu câu cuối trang" });
+  if (/%\s*TIEP-TRANG-SAU/.test(code)) issues.push({ severity: "info", message: "Có câu tiếp tục ở trang sau: cần ghép lại khi duyệt" });
+  const status: SaveExtractionResult["status"] = isEmpty ? "empty" : parsed.questions.length ? "parsed" : "parse_failed";
+  const errorCount = parsed.questions.filter(hasErrors).length + parsed.issues.filter((i) => i.severity === "error").length;
+  const warningCount = parsed.questions.reduce((n, q) => n + q.issues.filter((i) => i.severity === "warning").length, 0);
+
+  // Thay câu cũ của trang (chỉ câu chưa sửa, chưa duyệt).
+  const old = await tx.query<{ id: string; current_version: number; teacher_review_status: string }>(
+    `SELECT q.id, q.current_version, q.teacher_review_status FROM questions q
+       WHERE q.source_page_id = $1 AND q.deleted_at IS NULL AND q.extraction_id IS NOT NULL`,
+    [input.pageId],
+  );
+  const replaceable = status === "parse_failed" ? [] : old.rows.filter((r) => r.current_version === 1 && r.teacher_review_status === "pending");
+  if (replaceable.length) await tx.query("UPDATE questions SET deleted_at = now() WHERE id = ANY($1)", [replaceable.map((r) => r.id)]);
+  if (status !== "parse_failed") {
+    await tx.query("UPDATE page_extractions SET status = 'superseded' WHERE page_id = $1 AND status <> 'superseded'", [input.pageId]);
+  }
+
+  const { rows } = await tx.query<{ id: string }>(
+    `INSERT INTO page_extractions (owner_id, exam_id, page_id, job_id, source, provider, model, prompt_version, raw_output, status,
+        question_count, error_count, warning_count, report, truncated)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+    [exam.owner_id, exam.id, input.pageId, input.jobId ?? null, input.source, input.provider ?? null, input.model ?? null,
+      EXTRACTION_PROMPT_VERSION, input.rawOutput, status, parsed.questions.length, errorCount, warningCount,
+      JSON.stringify({ issues }), input.truncated ?? false],
+  );
+  const extractionId = rows[0].id;
+  let idx = 0;
+  for (const q of parsed.questions) {
+    await insertParsedQuestion(tx, exam, q, { pageId: input.pageId, extractionId, sortIndex: idx++, source: input.source, actorId: input.actorId });
+  }
+  await tx.query("UPDATE exam_pages SET extraction_status = $2, extraction_message = $3 WHERE id = $1", [
+    input.pageId,
+    status === "parse_failed" ? "failed" : "done",
+    status === "parse_failed" ? "Kết quả không có lệnh \\cauTN/\\cauDS/\\cauTLN đọc được" : null,
+  ]);
+  return {
+    extractionId, status, questionCount: parsed.questions.length, errorCount, warningCount, issues,
+    replacedCount: replaceable.length, keptEditedCount: old.rows.length - replaceable.length,
+  };
+}
+
+export interface QuestionView {
+  id: string;
+  public_id: string;
+  kind: QKind;
+  page_id: string | null;
+  page_number: number | null;
+  source_question_number: string | null;
+  sort_index: number | null;
+  content: string;
+  latex_source: string | null;
+  difficulty: string | null;
+  difficulty_ai: string | null;
+  correct_answer: string | null;
+  has_figure: boolean;
+  issues: Issue[];
+  teacher_review_status: string;
+  current_version: number;
+  extraction_source: string | null;
+  updated_at: Date;
+}
+
+export async function listExamQuestions(tx: Tx, examId: string): Promise<QuestionView[]> {
+  const { rows } = await tx.query(
+    `SELECT q.id, q.public_id, q.question_type, q.source_page_id AS page_id, p.page_number, q.source_question_number, q.sort_index,
+            q.content, q.latex_source, q.difficulty, q.difficulty_ai, q.correct_answer, q.has_figure, q.issues,
+            q.teacher_review_status, q.current_version, e.source AS extraction_source, q.updated_at
+       FROM questions q
+       LEFT JOIN exam_pages p ON p.id = q.source_page_id
+       LEFT JOIN page_extractions e ON e.id = q.extraction_id
+      WHERE q.source_exam_id = $1 AND q.deleted_at IS NULL AND q.parent_id IS NULL
+      ORDER BY p.page_number NULLS LAST, q.sort_index NULLS LAST, q.created_at`,
+    [examId],
+  );
+  return rows.map(({ question_type, ...r }) => ({ ...r, kind: KIND_OF[question_type] ?? "TN" })) as QuestionView[];
+}
+
+export const questionEditSchema = z.object({
+  latex: z.string().min(1).max(50_000),
+  /** Mức do giáo viên chốt; null = chưa chốt. */
+  difficulty: z.enum(["NB", "TH", "VD"]).nullable(),
+});
+
+/** Sửa một câu bằng mã trondethi (kiểu đọc đề). Lưu phiên bản mới, không ghi đè lịch sử. */
+export async function updateQuestionLatex(tx: Tx, user: { id: string }, questionId: string, input: z.infer<typeof questionEditSchema>) {
+  const cur = await tx.query<{ id: string; current_version: number; owner_id: string }>(
+    "SELECT id, current_version, owner_id FROM questions WHERE id = $1 AND deleted_at IS NULL FOR UPDATE",
+    [questionId],
+  );
+  if (!cur.rows[0]) return { ok: false as const, status: 404, issues: [{ severity: "error", message: "Không tìm thấy câu hỏi" }] as Issue[] };
+  const parsed = parseTrondethi(input.latex, "extract");
+  if (parsed.questions.length !== 1) {
+    return { ok: false as const, status: 400, issues: [{ severity: "error", message: `Cần đúng một lệnh \\cau..., đọc được ${parsed.questions.length}` }, ...parsed.issues] as Issue[] };
+  }
+  const q = parsed.questions[0];
+  const blocking = q.issues.filter((i) => i.severity === "error");
+  if (blocking.length) return { ok: false as const, status: 400, issues: q.issues };
+  const version = cur.rows[0].current_version + 1;
+  const latex = serializeQuestion({ ...toInput(q), level: q.level }, "extract");
+  await tx.query(
+    `UPDATE questions SET question_type = $2, content = $3, correct_answer = $4, latex_source = $5, difficulty = $6,
+        difficulty_ai = COALESCE(difficulty_ai, $7), source_question_number = $8, has_figure = $9, issues = $10, current_version = $11
+      WHERE id = $1`,
+    [questionId, TYPE_OF[q.kind], q.stem, correctAnswerText(q), latex, input.difficulty, q.level, q.sourceNumber, q.hasFigure,
+      JSON.stringify(q.issues), version],
+  );
+  await writeChildren(tx, questionId, q, "teacher");
+  await tx.query("INSERT INTO question_versions (question_id, version, origin, snapshot, created_by) VALUES ($1,$2,'teacher_edit',$3,$4)", [
+    questionId, version, JSON.stringify({ latex, difficulty: input.difficulty }), user.id,
+  ]);
+  await writeAudit(tx, { actorId: user.id, ownerId: cur.rows[0].owner_id, action: "question.update", entityType: "question", entityId: questionId, details: { version } });
+  return { ok: true as const, version, issues: q.issues };
+}
+
+export async function softDeleteQuestion(tx: Tx, user: { id: string }, questionId: string) {
+  const { rows } = await tx.query<{ owner_id: string }>(
+    "UPDATE questions SET deleted_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING owner_id",
+    [questionId],
+  );
+  if (rows[0]) await writeAudit(tx, { actorId: user.id, ownerId: rows[0].owner_id, action: "question.delete", entityType: "question", entityId: questionId });
+  return rows.length > 0;
+}
+
+/**
+ * Xuất file ngân hàng trondethi cho đề: phương án đúng đặt đầu, chỉ dùng khóa của gói.
+ * Câu chưa đủ đáp án hoặc còn lỗi được xuất dưới dạng CHÚ THÍCH để không sinh đáp án sai.
+ */
+export async function exportExamTrondethi(tx: Tx, examId: string) {
+  const { rows: examRows } = await tx.query<{ title: string; grade: number | null }>("SELECT title, grade FROM exams WHERE id = $1 AND deleted_at IS NULL", [examId]);
+  if (!examRows[0]) return null;
+  const qs = await listExamQuestions(tx, examId);
+  const out: string[] = [];
+  let exported = 0;
+  const skipped: string[] = [];
+  for (const q of qs) {
+    const parsed = q.latex_source ? parseTrondethi(q.latex_source, "extract").questions[0] : undefined;
+    const label = `${q.public_id}${q.source_question_number ? ` (câu ${q.source_question_number} trang ${q.page_number})` : ""}`;
+    if (!parsed) {
+      skipped.push(`${label}: không có mã`);
+      continue;
+    }
+    const level = q.difficulty ?? parsed.level;
+    const code = hasErrors(parsed) ? null : serializeQuestion({ ...toInput(parsed), id: q.public_id, level }, "bank");
+    if (code) {
+      out.push(code);
+      exported++;
+    } else {
+      const why = hasErrors(parsed) ? "còn lỗi cấu trúc" : "chưa có đáp án";
+      skipped.push(`${label}: ${why}`);
+      const raw = serializeQuestion({ ...toInput(parsed), id: q.public_id, level }, "extract") ?? q.latex_source ?? "";
+      out.push(`% CHƯA XUẤT (${why}):\n${raw.split("\n").map((l) => `% ${l}`).join("\n")}`);
+    }
+  }
+  const header = [
+    `% ${examRows[0].title}`,
+    `% Xuất từ MathExam AI ${new Date().toISOString().slice(0, 10)}: ${exported}/${qs.length} câu dùng được với gói trondethi.`,
+    "% Quy ước: phương án ĐẦU TIÊN trong \\cauTN là đáp án đúng (gói tự đảo). Cần XeLaTeX hoặc LuaLaTeX.",
+    ...(skipped.length ? ["% Câu chưa xuất (đang để dạng chú thích bên dưới):", ...skipped.map((s) => `%   - ${s}`)] : []),
+    "",
+  ];
+  return { tex: header.join("\n") + out.join("\n\n") + "\n", exported, total: qs.length, skipped };
+}

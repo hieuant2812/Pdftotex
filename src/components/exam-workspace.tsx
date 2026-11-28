@@ -589,6 +589,9 @@ function ExamActions({ exam, job, onChanged }: { exam: Exam; job?: Job; onChange
         <button className="btn-secondary" disabled={busy} onClick={() => run(() => api(`/api/jobs/${job.id}/retry`, { method: "POST" }))}>Thử lại</button>
       )}
       {job && <span className={`badge ${JOB_STATUS[job.status]?.cls}`}>Tác vụ: {JOB_STATUS[job.status]?.label}</span>}
+      {exam.status === "pages_ready" && (
+        <Link href={`/exams/${exam.id}/questions`} className="btn-primary" data-testid="open-questions">Tách câu hỏi →</Link>
+      )}
       {!confirm ? (
         <button className="btn-danger" onClick={() => setConfirm(true)}>Xóa đề</button>
       ) : (

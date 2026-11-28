@@ -42,6 +42,7 @@ export const JOB_STATUS: Record<string, { label: string; cls: string }> = {
 
 export const JOB_TYPES: Record<string, string> = {
   "document.ingest": "Tách trang & phân tích ảnh",
+  "questions.extract": "Đọc đề bằng AI",
 };
 
 export function formatDateTime(d: Date | string) {

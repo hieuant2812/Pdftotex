@@ -1,4 +1,5 @@
 import os from "node:os";
+import { EXTRACT_JOB, onExtractFinalFailure, runExtractJob } from "./extract";
 import { INGEST_JOB, JobCancelled, PermanentJobError, onIngestFinalFailure, runIngestJob } from "./ingest";
 import { claimJob, completeJob, failJob, logJob, markCancelled, recoverStaleJobs, type JobRow } from "./queue";
 
@@ -10,6 +11,7 @@ interface Handler {
 /** Đăng ký handler theo loại job. Phase 2+ bổ sung ocr.page, question.extract... */
 export const handlers: Record<string, Handler> = {
   [INGEST_JOB]: { run: runIngestJob, onFinalFailure: onIngestFinalFailure },
+  [EXTRACT_JOB]: { run: runExtractJob, onFinalFailure: onExtractFinalFailure },
 };
 
 export const workerId = () => `${os.hostname()}:${process.pid}`;

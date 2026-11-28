@@ -64,4 +64,9 @@ export const ACTION_LABELS: Record<string, string> = {
   "ai_route.save": "Cấu hình model cho tác vụ",
   "job.retry": "Chạy lại tác vụ",
   "job.cancel": "Hủy tác vụ",
+  "exam.extract": "Đọc đề bằng AI",
+  "page.extraction_manual": "Dán kết quả đọc trang",
+  "question.update": "Sửa câu hỏi",
+  "question.delete": "Xóa câu hỏi",
+  "exam.export": "Xuất file trondethi",
 };
