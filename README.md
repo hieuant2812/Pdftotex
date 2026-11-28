@@ -1,1 +1,68 @@
-# Pdftotex
+# MathExam AI Professional
+
+Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ảnh thành câu hỏi chuẩn hóa: có ID, mức độ NB–TH–VD, đáp án, lời giải, hình TikZ và mã LaTeX biên dịch được, qua bước giáo viên kiểm duyệt.
+
+> **Trạng thái: Phase 1 – Foundation đã hoàn thành.** Các module Phase 2–8 hiển thị trung thực là "chưa triển khai" trong giao diện. Xem [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Phase 1 có gì
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Đăng ký / đăng nhập / đăng xuất, phiên an toàn, giới hạn tần suất | Hoàn thành | unit + tích hợp + e2e |
+| Database PostgreSQL 27 bảng, migration, Row Level Security | Hoàn thành | tích hợp (RLS thật với role thường) |
+| Upload PDF/JPG/PNG/WEBP: kéo thả, nhiều file, gộp một đề hoặc mỗi file một đề | Hoàn thành | unit + e2e |
+| Kiểm tra file bằng magic bytes, chặn PDF có JavaScript/nhúng file, chặn file mã hóa | Hoàn thành | unit + e2e |
+| Tách trang PDF thành ảnh (Poppler), thumbnail, lưu object storage | Hoàn thành | tích hợp + e2e |
+| Phân tích chất lượng ảnh: mờ, tương phản thấp, ảnh chụp nghiêng; chế độ tăng tương phản | Hoàn thành | unit + e2e |
+| Trình xem tài liệu: thumbnail, zoom (cả Ctrl+cuộn), pan, xoay, chọn trang xử lý, đánh dấu vùng câu hỏi / hình vẽ (11 loại hình) / vùng OCR, bấm vùng → nhảy tới trang và vị trí | Hoàn thành | e2e |
+| Hàng đợi job bền vững trên PostgreSQL + worker riêng: retry, hủy, tiếp tục từ trang dở, tự thu hồi job kẹt | Hoàn thành | tích hợp |
+| Dashboard số liệu thật, biểu đồ theo tháng và theo lớp, hoạt động gần đây | Hoàn thành | tích hợp + e2e |
+| History: tác vụ nền + nhật ký hoạt động (audit log) | Hoàn thành | e2e |
+| AI Provider Manager: Anthropic / OpenAI / Gemini / máy chủ tương thích OpenAI, API key mã hóa AES-256-GCM, model riêng cho 7 tác vụ, fallback, đơn giá | Hoàn thành phần cấu hình | Kiểm tra kết nối thật **chưa thử với API key hợp lệ** |
+| Khung mức độ NB–TH–VD (VD gộp VDC cũ), mẫu ma trận 4:3:3, danh mục 686 dạng toán lớp 10–12 | Dữ liệu + schema | tích hợp |
+| Lưu trữ Supabase Storage | Đã viết adapter | **Chưa thử** (chưa có dự án Supabase) |
+
+## Cài đặt nhanh (máy phát triển)
+
+Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`).
+
+```bash
+npm install
+cp .env.example .env              # sửa DATABASE_URL, APP_ENCRYPTION_KEY...
+
+# Tạo database và role (chạy bằng tài khoản quản trị PostgreSQL)
+psql -c "CREATE ROLE mathexam_owner LOGIN PASSWORD '...';"
+psql -f scripts/create-db-role.sql           # tạo role ứng dụng mathexam_app (không BYPASSRLS)
+psql -c "CREATE DATABASE mathexam OWNER mathexam_owner;"
+psql -d mathexam -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS pg_trgm;"
+
+npm run db:migrate                # dùng DATABASE_ADMIN_URL, nạp luôn danh mục dạng toán
+npm run dev                       # web: http://localhost:3000
+npm run worker                    # tiến trình worker (terminal khác)
+```
+
+Người đăng ký đầu tiên trở thành quản trị viên. Đặt `ALLOW_REGISTRATION=false` để đóng đăng ký sau đó.
+
+## Kiểm thử
+
+```bash
+npm test                 # unit + tích hợp (cần PostgreSQL test, xem docs/TESTING.md)
+npm run test:e2e         # trình duyệt thật, cần web + worker đang chạy (E2E_BASE_URL)
+npm run typecheck
+```
+
+Kết quả gần nhất: 54/54 test unit + tích hợp, 18/18 bước e2e.
+
+## Tài liệu
+
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md): kiến trúc, module, luồng dữ liệu
+- [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md): bảng, quan hệ, RLS
+- [API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md): REST API
+- [AI_PIPELINE.md](docs/AI_PIPELINE.md): pipeline AI có trạng thái, provider manager
+- [TIKZ_ENGINE.md](docs/TIKZ_ENGINE.md): thiết kế TikZ Engine (Phase 4)
+- [LATEX_EXPORT.md](docs/LATEX_EXPORT.md): template theo mẫu của giáo viên, sandbox biên dịch (Phase 5)
+- [SECURITY.md](docs/SECURITY.md): bảo mật
+- [TESTING.md](docs/TESTING.md): kiểm thử
+- [DEPLOYMENT.md](docs/DEPLOYMENT.md): triển khai, quản trị, sao lưu
+- [ROADMAP.md](docs/ROADMAP.md): lộ trình 8 phase
+- [docs/reference/](docs/reference/): tài liệu chuyên môn do giáo viên cung cấp
