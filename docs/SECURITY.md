@@ -12,7 +12,10 @@
 | Xử lý PDF | `pdfinfo`/`pdftoppm` gọi bằng `execFile` (không shell), timeout, `SIGKILL`, thư mục tạm riêng xóa ngay; giới hạn kích thước ảnh 4000px và `limitInputPixels` của sharp. |
 | File | Không có URL công khai; ảnh trang chỉ phục vụ qua API sau khi kiểm tra quyền; `Cache-Control: private`. |
 | API key AI | AES-256-GCM với `APP_ENCRYPTION_KEY` phía server; không bao giờ trả về client (chỉ 4 ký tự cuối); kiểm tra Base URL (HTTPS, chặn mạng nội bộ khi production). |
-| Header | CSP chặt (chỉ `self`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`; tắt `X-Powered-By`. |
+| Header | CSP chặt (chỉ `self`, `object-src 'none'`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; HSTS khi `ENABLE_HSTS=1`; tắt `X-Powered-By`. |
+| Biên dịch LaTeX/TikZ | Hộp cát mức tiến trình: thư mục tạm, `ulimit` CPU/bộ nhớ/file, không shell-escape, `openin/openout_any=p`, lọc lệnh nguy hiểm trước khi chạy, tối đa 2 lần song song. Chưa tách mạng bằng container. |
+| SymPy | Bộ đọc biểu thức riêng (không `eval`/`sympify`), giới hạn thời gian mỗi câu, giới hạn bộ nhớ 1 GB cho tiến trình Python. |
+| Tài khoản | Đổi mật khẩu thu hồi các phiên khác; admin khóa tài khoản thu hồi mọi phiên; không thể tự khóa, luôn còn ít nhất một admin. |
 | Lỗi | Không trả stack trace; lỗi nội bộ chỉ ghi log server. |
 | Audit | `audit_logs` ghi đăng nhập (kể cả thất bại), upload, sửa, xóa, cấu hình AI; role ứng dụng không có quyền UPDATE/DELETE bảng này. |
 
@@ -25,5 +28,6 @@
 ## Kế hoạch (các phase sau)
 - LaTeX/TikZ sandbox: xem LATEX_EXPORT.md (không mạng, không shell-escape, giới hạn tài nguyên, lọc lệnh nguy hiểm).
 - Quét virus file tải lên (ClamAV) và render PDF trong container cách ly.
-- Rate limit dùng chung (Redis), 2FA cho admin, quản lý phiên đang mở, token API cho tích hợp.
-- Sao lưu định kỳ DB (pg_dump/PITR) và storage; diễn tập khôi phục.
+- Container biên dịch không mạng (`--network none`) cho LaTeX/TikZ khi triển khai thật.
+- Rate limit dùng chung (Redis), 2FA cho admin, token API cho tích hợp.
+- Đã làm: quản lý phiên đang mở (Settings), sao lưu/khôi phục (`scripts/backup.sh`, `scripts/restore.sh`).

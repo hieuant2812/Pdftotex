@@ -2,7 +2,7 @@
 
 Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ảnh thành câu hỏi chuẩn hóa: có ID, mức độ NB–TH–VD, đáp án, lời giải, hình TikZ và mã LaTeX biên dịch được, qua bước giáo viên kiểm duyệt.
 
-> **Trạng thái: Phase 1 – Foundation đã hoàn thành.** Các module Phase 2–8 hiển thị trung thực là "chưa triển khai" trong giao diện. Xem [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Trạng thái: đủ 8 phase, mọi module trong menu đều chạy thật.** Phần chưa kiểm thử được (key AI thật, Docker, Supabase) ghi rõ ở cuối trang và trong [docs/TESTING.md](docs/TESTING.md). Xem [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Phase 1 có gì
 
@@ -50,6 +50,50 @@ Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ản
 | Trình soạn mã, biên dịch XeLaTeX an toàn, xem trước, kiểm tra hình (đủ cạnh, đúng nét khuất, kích thước) | Hoàn thành | tích hợp + e2e |
 | Lưu, phiên bản, khôi phục, gắn vào câu hỏi, giáo viên duyệt; xuất file `.tex` dùng hình đã duyệt | Hoàn thành | tích hợp + e2e |
 
+## Phase 5 có gì (LaTeX Studio)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Quản lý mẫu: mẫu dựng sẵn, mẫu gói `trondethi` của giáo viên (tải `.sty`), mẫu riêng; nhận diện gói/lệnh/môi trường/style TikZ | Hoàn thành | tích hợp + e2e |
+| Sinh tài liệu từ đề hoặc từ câu chọn trong ngân hàng (bản ngân hàng hoặc bản đề), soạn tay, tự lưu, phiên bản, khôi phục | Hoàn thành | tích hợp + e2e |
+| Biên dịch XeLaTeX thật trong hộp cát tiến trình (chặn lệnh nguy hiểm, giới hạn CPU/bộ nhớ/thời gian), xem trước từng trang, lỗi chỉ đúng dòng | Hoàn thành | tích hợp + e2e |
+| Xuất `.pdf`, `.zip` (mở lại kiểm tra CRC từng file), `.tex`, `.json`; bản cuối bị chặn khi còn lỗi biên dịch hoặc lỗi câu hỏi | Hoàn thành | tích hợp + e2e |
+
+## Phase 6 có gì (Ngân hàng câu hỏi)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Tìm theo mã (kể cả mã cũ), tìm nội dung không dấu và gần đúng (trigram), lọc lớp/loại/mức/dạng/trạng thái/bộ sưu tập/thẻ/hình/đáp án | Hoàn thành | tích hợp + e2e |
+| Phát hiện câu gần trùng (độ tương tự trigram, **không phải tìm kiếm ngữ nghĩa bằng AI**), đánh dấu bản trùng | Hoàn thành | tích hợp |
+| Màn hình duyệt 3 khu vực (ảnh trang gốc, xem trước, mã LaTeX), bản nháp tự lưu, phím tắt, duyệt/yêu cầu sửa/từ chối có ghi chú | Hoàn thành | tích hợp + e2e |
+| Bộ sưu tập, thẻ, tạo tài liệu LaTeX từ câu đã chọn | Hoàn thành | tích hợp |
+
+## Phase 7 có gì (Exam Builder)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Ma trận loại câu × mức (mặc định THPT 2025: 12 TN, 4 Đ/S, 6 TLN; tỉ lệ 4:3:3, tự chỉnh từng ô), xem trước số câu có trong ngân hàng, báo ô thiếu | Hoàn thành | unit + tích hợp + e2e |
+| Chọn câu xoay vòng theo dạng toán, chỉ câu đã duyệt (tùy chọn), bỏ câu trùng và câu thiếu đáp án, tránh câu đã dùng ở đề khác, ghim câu, đổi từng câu | Hoàn thành | tích hợp + e2e |
+| Nhiều mã đề trộn theo seed (tái lập được), đáp án tính lại theo phương án đã trộn, hướng dẫn chấm, bảng đặc tả, đáp án CSV; hoặc xuất bằng gói `trondethi` (`\dethi`) | Hoàn thành | tích hợp (biên dịch thật) + e2e |
+
+## Công cụ khác
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Math Toolkit: giải PT/BPT, đạo hàm, nguyên hàm, tích phân, giới hạn, rút gọn/phân tích, tổ hợp (SymPy, bộ đọc biểu thức riêng, không eval); thống kê mẫu số liệu theo SGK Toán 10 | Hoàn thành | unit + tích hợp + e2e |
+| AI Math Assistant: giải một câu bằng model đã cấu hình hoặc chép-dán prompt sang AI miễn phí, kiểm tra lại bằng SymPy | Hoàn thành | tích hợp + e2e chép-dán; **chưa thử key thật** |
+| TikZ: hình nón/trụ/nón cụt/cầu (đường sinh biên tiếp xúc đúng elip đáy); dựng mô hình hình học từ đề bài bằng AI chép-dán (AI chỉ mô tả điểm, máy tính nét thấy/khuất) | Hoàn thành | unit + e2e |
+
+## Phase 8 có gì (vận hành)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Tài khoản: sửa hồ sơ, đổi mật khẩu (đăng xuất các phiên khác), xem/đăng xuất phiên, tải toàn bộ dữ liệu của mình (.zip) | Hoàn thành | tích hợp + e2e |
+| Trang quản trị: khóa/mở tài khoản (thu hồi phiên), cấp/bỏ quyền admin (luôn còn ít nhất 1 admin), hàng đợi job, job kẹt, lượt gọi AI, biên dịch, dung lượng | Hoàn thành | tích hợp + e2e (chặn giáo viên thường) |
+| Dọn dẹp định kỳ trong worker (phiên hết hạn, log job cũ, file xuất cũ), `npm run cleanup` | Hoàn thành | tích hợp |
+| Sao lưu/khôi phục `npm run backup`, `scripts/restore.sh` (kiểm tra checksum) | Hoàn thành | đã chạy thử sao lưu và khôi phục vào database mới, số liệu khớp |
+| Header bảo mật (CSP, `object-src 'none'`, COOP, HSTS khi đặt `ENABLE_HSTS=1`) | Hoàn thành | kiểm tra header thật |
+
 ## Cài đặt nhanh (máy phát triển)
 
 Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`), Python 3 (bộ kiểm tra SymPy: `npm run mathcheck:setup`), TeX Live có XeLaTeX cho TikZ Studio (xem docs/DEPLOYMENT.md).
@@ -62,7 +106,7 @@ cp .env.example .env              # sửa DATABASE_URL, APP_ENCRYPTION_KEY...
 psql -c "CREATE ROLE mathexam_owner LOGIN PASSWORD '...';"
 psql -f scripts/create-db-role.sql           # tạo role ứng dụng mathexam_app (không BYPASSRLS)
 psql -c "CREATE DATABASE mathexam OWNER mathexam_owner;"
-psql -d mathexam -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS pg_trgm;"
+psql -d mathexam -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS unaccent;"
 
 npm run db:migrate                # dùng DATABASE_ADMIN_URL, nạp luôn danh mục dạng toán
 npm run dev                       # web: http://localhost:3000
@@ -79,7 +123,9 @@ npm run test:e2e         # trình duyệt thật, cần web + worker đang chạ
 npm run typecheck
 ```
 
-Kết quả gần nhất: 96/96 test unit + tích hợp, 24/24 bước e2e.
+Kết quả gần nhất: 172/172 test unit + tích hợp, 33/33 bước e2e (biên dịch XeLaTeX và SymPy thật).
+
+**Chưa kiểm thử được:** gọi Gemini/AI bằng key thật (chỉ thử với máy chủ giả lập và key sai), ảnh Docker, Supabase Storage. Hộp cát biên dịch là giới hạn ở mức tiến trình, chưa phải container tách mạng (xem docs/SECURITY.md).
 
 ## Tài liệu
 
@@ -88,7 +134,7 @@ Kết quả gần nhất: 96/96 test unit + tích hợp, 24/24 bước e2e.
 - [API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md): REST API
 - [AI_PIPELINE.md](docs/AI_PIPELINE.md): pipeline AI có trạng thái, provider manager
 - [TIKZ_ENGINE.md](docs/TIKZ_ENGINE.md): thiết kế TikZ Engine (Phase 4)
-- [LATEX_EXPORT.md](docs/LATEX_EXPORT.md): template theo mẫu của giáo viên, sandbox biên dịch (Phase 5)
+- [LATEX_EXPORT.md](docs/LATEX_EXPORT.md): LaTeX Studio, mẫu, hộp cát biên dịch, xuất bản, Exam Builder
 - [SECURITY.md](docs/SECURITY.md): bảo mật
 - [TESTING.md](docs/TESTING.md): kiểm thử
 - [DEPLOYMENT.md](docs/DEPLOYMENT.md): triển khai, quản trị, sao lưu

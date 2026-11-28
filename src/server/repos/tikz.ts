@@ -202,3 +202,16 @@ export async function questionBrief(tx: Tx, questionId: string) {
   );
   return rows[0] ?? null;
 }
+
+/** Hình đã duyệt của một danh sách câu hỏi. */
+export async function approvedDiagramsFor(tx: Tx, questionIds: string[]) {
+  if (!questionIds.length) return new Map<string, { question_id: string; tikz_source: string; public_id: string }>();
+  const { rows } = await tx.query<{ question_id: string; tikz_source: string; public_id: string }>(
+    `SELECT DISTINCT ON (d.question_id) d.question_id, d.tikz_source, d.public_id
+       FROM tikz_diagrams d
+      WHERE d.question_id = ANY($1::uuid[]) AND d.deleted_at IS NULL AND d.validation_status = 'teacher_approved'
+      ORDER BY d.question_id, d.approved_at DESC`,
+    [questionIds],
+  );
+  return new Map(rows.map((r) => [r.question_id, r]));
+}

@@ -32,7 +32,8 @@ export async function resetDb() {
     await c.query("SELECT set_config('app.user_role', 'system', false)");
     await c.query(`TRUNCATE sessions, exams, exam_files, exam_pages, document_regions, questions, question_options, question_solutions,
       question_metadata, question_versions, question_tags, question_collections, question_collection_items, tikz_diagrams, tikz_versions,
-      ai_jobs, ai_job_logs, validation_reports, exports, audit_logs, ai_provider_configs, ai_task_routes, ai_usage_records, page_extractions, question_code_aliases, solve_runs RESTART IDENTITY`);
+      ai_jobs, ai_job_logs, validation_reports, exports, audit_logs, ai_provider_configs, ai_task_routes, ai_usage_records, page_extractions, question_code_aliases, solve_runs,
+      latex_template_files, latex_documents, latex_document_versions, exam_sets, exam_set_versions RESTART IDENTITY`);
     await c.query("DELETE FROM matrix_templates WHERE owner_id IS NOT NULL");
     await c.query("DELETE FROM latex_templates WHERE owner_id IS NOT NULL");
     await c.query("DELETE FROM math_problem_types WHERE owner_id IS NOT NULL");

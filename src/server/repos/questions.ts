@@ -9,8 +9,8 @@ import { writeAudit } from "./audit";
 import { syncCodeLevel } from "./question-codes";
 import { approvedDiagramsForExam } from "./tikz";
 
-const TYPE_OF: Record<QKind, string> = { TN: "multiple_choice", DS: "true_false", TLN: "short_answer" };
-const KIND_OF: Record<string, QKind> = { multiple_choice: "TN", true_false: "DS", short_answer: "TLN" };
+export const TYPE_OF: Record<QKind, string> = { TN: "multiple_choice", DS: "true_false", TLN: "short_answer" };
+export const KIND_OF: Record<string, QKind> = { multiple_choice: "TN", true_false: "DS", short_answer: "TLN" };
 
 interface ExamCtx {
   id: string;
@@ -284,13 +284,15 @@ export async function updateQuestionLatex(tx: Tx, user: { id: string }, question
     `UPDATE questions SET question_type = $2, content = $3, correct_answer = $4, latex_source = $5, difficulty = $6,
         answer_source = CASE WHEN $4::text IS NULL THEN NULL WHEN $4::text IS DISTINCT FROM correct_answer THEN 'teacher' ELSE answer_source END,
         math_validation_status = CASE WHEN $4::text IS DISTINCT FROM correct_answer THEN 'not_checked' ELSE math_validation_status END,
-        difficulty_ai = COALESCE(difficulty_ai, $7), source_question_number = $8, has_figure = $9, issues = $10, current_version = $11
+        difficulty_ai = COALESCE(difficulty_ai, $7), source_question_number = $8, has_figure = $9, issues = $10, current_version = $11,
+        teacher_review_status = CASE WHEN teacher_review_status = 'approved' THEN 'pending' ELSE teacher_review_status END
       WHERE id = $1`,
     [questionId, TYPE_OF[q.kind], q.stem, correctAnswerText(q), latex, input.difficulty, q.level, q.sourceNumber, q.hasFigure,
       JSON.stringify(q.issues), version],
   );
   await writeChildren(tx, questionId, q, "teacher");
   await syncCodeLevel(tx, user, questionId, input.difficulty);
+  await tx.query("DELETE FROM question_metadata WHERE question_id = $1 AND key = 'draft'", [questionId]);
   await tx.query("INSERT INTO question_versions (question_id, version, origin, snapshot, created_by) VALUES ($1,$2,'teacher_edit',$3,$4)", [
     questionId, version, JSON.stringify({ latex, difficulty: input.difficulty }), user.id,
   ]);

@@ -1,7 +1,7 @@
-import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { acquire, release, run } from "../latex/sandbox";
 
 /**
  * Biên dịch mã TikZ/PGFPlots trong "hộp cát":
@@ -29,10 +29,6 @@ const FORBIDDEN = [
 ];
 const MAX_CODE = 60_000;
 const TIMEOUT_MS = 40_000;
-let running = 0;
-const waiters: (() => void)[] = [];
-const MAX_PARALLEL = 2;
-
 export interface CompileResult {
   ok: boolean;
   errors: string[];
@@ -55,56 +51,6 @@ export function screenTikz(code: string): string[] {
   }
   if (/\^\^/.test(noComments)) errs.push("Không cho phép ký hiệu ^^ (mã hóa ký tự) trong mã hình");
   return errs;
-}
-
-async function acquire() {
-  if (running < MAX_PARALLEL) {
-    running++;
-    return;
-  }
-  await new Promise<void>((r) => waiters.push(r));
-  running++;
-}
-function release() {
-  running--;
-  waiters.shift()?.();
-}
-
-function run(cmd: string, args: string[], cwd: string, timeoutMs: number): Promise<{ code: number | null; out: string; timedOut: boolean }> {
-  return new Promise((resolve) => {
-    const child = spawn(cmd, args, {
-      cwd,
-      stdio: ["ignore", "pipe", "pipe"],
-      env: {
-        PATH: process.env.PATH ?? "/usr/bin:/bin",
-        HOME: cwd,
-        TEXMFOUTPUT: cwd,
-        TEXMFVAR: path.join(cwd, ".texmf-var"),
-        openin_any: "p",
-        openout_any: "p",
-        shell_escape: "f",
-      } as unknown as NodeJS.ProcessEnv,
-    });
-    let out = "";
-    let timedOut = false;
-    const cap = (d: Buffer) => {
-      if (out.length < 200_000) out += d.toString("utf8");
-    };
-    child.stdout.on("data", cap);
-    child.stderr.on("data", cap);
-    const timer = setTimeout(() => {
-      timedOut = true;
-      child.kill("SIGKILL");
-    }, timeoutMs);
-    child.on("error", (e) => {
-      clearTimeout(timer);
-      resolve({ code: -1, out: `${out}\n${e.message}`, timedOut });
-    });
-    child.on("close", (code) => {
-      clearTimeout(timer);
-      resolve({ code, out, timedOut });
-    });
-  });
 }
 
 /** Lấy các dòng lỗi "! ..." kèm số dòng trong phần mã của giáo viên. */

@@ -83,3 +83,46 @@ Mọi route cần đăng nhập; dữ liệu cách ly theo giáo viên (RLS). Bi
 | `POST /api/tikz/:id/approve` | Giáo viên duyệt; 409 khi lỗi biên dịch hoặc còn bước kiểm tra lỗi. |
 | `GET /api/tikz/:id/versions` | Lịch sử phiên bản. |
 | `GET /api/tikz/:id/image` | Ảnh PNG bản biên dịch gần nhất. |
+
+
+## LaTeX Studio
+| Endpoint | Mô tả |
+|---|---|
+| `GET/POST /api/latex/templates` | Danh sách mẫu; tạo mẫu (multipart, kèm file `.sty/.cls/.tex/...` ≤ 2 MB). |
+| `GET/PATCH/DELETE /api/latex/templates/:id`, `POST/DELETE /api/latex/templates/:id/files` | Sửa mẫu, thêm/bỏ file (`?name=`). |
+| `GET/POST /api/latex/documents` | Danh sách; tạo tài liệu `kind: blank | exam` từ `examId`, `questionIds` hoặc `collectionId`. |
+| `GET/PATCH/DELETE /api/latex/documents/:id` | Xem, lưu (`origin: edit|autosave|restore`), xóa. |
+| `POST /api/latex/documents/:id/compile`, `GET .../pdf`, `GET .../page?n=`, `GET .../versions` | Biên dịch thật, PDF, ảnh từng trang, phiên bản. |
+| `GET/POST /api/latex/documents/:id/export` `{format: tex|zip|json|pdf, final}` | Lịch sử xuất; xuất (bản cuối bị chặn khi còn lỗi). `GET /api/exports/:id` tải file. |
+
+## Ngân hàng câu hỏi
+| Endpoint | Mô tả |
+|---|---|
+| `GET /api/questions?q=&grade=&kind=&level=&type=&review=&collection=&exam=&tag=&figure=&answer=&duplicates=` | Tìm kiếm (mã hoặc nội dung không dấu/gần đúng). |
+| `GET /api/questions/duplicates`, `POST /api/questions/:id/duplicate {of}` | Cặp gần trùng; đánh dấu bản trùng. |
+| `GET /api/questions/:id/similar`, `PUT /api/questions/:id/tags`, `PUT/DELETE /api/questions/:id/draft` | Câu tương tự, thẻ, bản nháp. |
+| `POST /api/questions/:id/review {status, note}`, `GET /api/questions/review-queue` | Duyệt / yêu cầu sửa / từ chối. |
+| `GET/POST /api/collections`, `PATCH/DELETE /api/collections/:id`, `POST/DELETE /api/collections/:id/items` | Bộ sưu tập. |
+
+## Exam Builder
+| Endpoint | Mô tả |
+|---|---|
+| `POST /api/exam-sets/plan {config}` | Xem trước ma trận: số câu cần/có, ô thiếu, tỉ lệ điểm. Không ghi. |
+| `GET/POST /api/exam-sets`, `GET/PATCH/DELETE /api/exam-sets/:id` | Danh sách, tạo, xem chi tiết (câu, mã đề, đáp án), sửa cấu hình, xóa. |
+| `POST /api/exam-sets/:id/generate {keepSelection?, allowShortage?}` | Chọn câu và sinh mã đề; 409 kèm `details.shortages` khi thiếu câu. |
+| `POST /api/exam-sets/:id/swap {from, to?}` | Đổi một câu lấy câu cùng loại, cùng mức. |
+| `GET /api/exam-sets/:id/answers` | Đáp án các mã đề (CSV UTF-8). |
+
+## Toán
+| Endpoint | Mô tả |
+|---|---|
+| `POST /api/math/toolkit {op, expr, var?, order?, a?, b?, at?, side?, mode?}` | SymPy: `solve`, `diff`, `integrate`, `limit`, `simplify`, `evaluate`. 422 kèm lý do khi không tính được. |
+| `POST /api/math/assistant/prompt|check|solve` | Prompt chép-dán; đọc và kiểm tra kết quả dán; giải bằng model đã cấu hình. |
+
+## Tài khoản và quản trị
+| Endpoint | Mô tả |
+|---|---|
+| `PUT /api/account/password`, `PATCH /api/account/profile` | Đổi mật khẩu (thu hồi phiên khác), sửa hồ sơ. |
+| `GET/DELETE /api/account/sessions` | Phiên đang mở; đăng xuất một phiên (`?id=`). |
+| `GET /api/account/export` | Tải dữ liệu của mình (.zip). |
+| `GET /api/admin/users`, `PATCH /api/admin/users/:id {isActive?, role?}`, `GET /api/admin/metrics`, `POST /api/admin/cleanup` | Chỉ admin (403 với giáo viên). |

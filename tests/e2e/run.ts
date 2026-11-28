@@ -390,10 +390,134 @@ async function main() {
     await page.getByTestId("tikz-checks").getByText(/Không cho phép/).waitFor({ timeout: 30_000 });
   });
 
-  await step("Module chưa triển khai hiển thị trung thực giai đoạn, không có nút giả", async () => {
+  await step("Ngân hàng: tìm theo mã, mở màn hình duyệt, duyệt câu đủ đáp án", async () => {
+    await page.goto(`${BASE}/question-bank`);
+    await page.getByTestId("bank-search").fill("T12-C");
+    await page.getByTestId("bank-item").first().waitFor({ timeout: 15_000 });
+    const item = page.getByTestId("bank-item").filter({ hasText: /-TH-001/ }).first();
+    await item.getByRole("checkbox").check();
+    await page.getByTestId("bank-review-selected").click();
+    await page.waitForURL(/\/question-bank\/review/);
+    await page.getByTestId("review-latex").waitFor();
+    await page.getByTestId("review-approve").click();
+    await page.getByTestId("review-status").getByText("Đã duyệt").waitFor({ timeout: 15_000 });
+    await shot(page, "19-review");
+    await page.goto(`${BASE}/question-bank`);
+    await page.getByTestId("bank-search").fill("khong co cau nay xyz");
+    await page.getByTestId("bank-total").getByText(/^0/).waitFor({ timeout: 15_000 });
+  });
+
+  await step("LaTeX Studio: sinh tài liệu từ đề, biên dịch thật, lỗi chỉ đúng dòng, xuất .zip đã kiểm tra", async () => {
+    const examId = examUrl.split("/").pop()!;
     await page.goto(`${BASE}/latex-editor`);
-    await page.getByText("Chưa triển khai · Phase 5").waitFor();
-    assert((await page.locator("main button").count()) === 0, "có nút bấm trên trang chưa triển khai");
+    await page.getByTestId("latex-new-exam").selectOption(examId);
+    await page.getByTestId("latex-create").click();
+    await page.getByTestId("latex-source").waitFor({ timeout: 30_000 });
+    await page.getByTestId("latex-compile").click();
+    await page.getByTestId("latex-compile-status").getByText(/Biên dịch được · \d+ trang/).waitFor({ timeout: 120_000 });
+    await page.getByTestId("latex-preview").waitFor();
+    await shot(page, "20-latex");
+    const src = await page.getByTestId("latex-source").inputValue();
+    const lines = src.split("\n");
+    const at = lines.findIndex((l) => l.startsWith("\\begin{document}")) + 2;
+    await page.getByTestId("latex-source").fill([...lines.slice(0, at), "\\lenhkhongco", ...lines.slice(at)].join("\n"));
+    await page.getByTestId("latex-compile").click();
+    await page.getByTestId("latex-errors").getByText(`dòng ${at + 1}`).waitFor({ timeout: 120_000 });
+    await page.getByTestId("latex-source").fill(src);
+    await page.getByTestId("latex-compile").click();
+    await page.getByTestId("latex-compile-status").getByText(/Biên dịch được/).waitFor({ timeout: 120_000 });
+    // Bản cuối bị chặn khi đề còn câu chưa có đáp án; bản nháp xuất được.
+    await page.getByTestId("latex-export-zip").click();
+    await page.getByTestId("latex-export-result").getByText(/Chưa xuất được/).waitFor({ timeout: 120_000 });
+    await page.getByTestId("latex-export-result").getByText(/Chưa có đáp án đúng/).first().waitFor();
+    await page.getByTestId("latex-final").uncheck();
+    await page.getByTestId("latex-export-zip").click();
+    await page.getByTestId("latex-export-result").getByText(/đã mở lại gói và kiểm tra từng file/).waitFor({ timeout: 120_000 });
+    const href = await page.getByTestId("latex-download").getAttribute("href");
+    const dl = await page.request.get(`${BASE}${href}`);
+    assert(dl.status() === 200 && (await dl.body()).subarray(0, 2).toString() === "PK", "file zip tải về không hợp lệ");
+  });
+
+  await step("Exam Builder: ma trận, thiếu câu báo đỏ, sinh 2 mã đề có đáp án, mở trong LaTeX Studio", async () => {
+    await page.goto(`${BASE}/exam-builder`);
+    await page.getByTestId("eb-new").click();
+    await page.getByTestId("eb-name").fill("Đề e2e");
+    await page.getByTestId("eb-approved").uncheck();
+    await page.getByTestId("eb-shortage").waitFor({ timeout: 15_000 }); // mặc định 12/4/6 câu: ngân hàng e2e không đủ
+    await page.getByTestId("eb-manual-cells").check();
+    for (const k of ["TN", "DS", "TLN"]) for (const l of ["NB", "TH", "VD"]) await page.getByTestId(`eb-cell-${k}-${l}`).fill("0");
+    await page.getByTestId("eb-cell-TN-TH").fill("1");
+    await page.getByTestId("eb-versions").fill("2");
+    await page.getByTestId("eb-plan").getByText("Tổng 1 câu").waitFor();
+    await page.getByTestId("eb-generate").click();
+    await page.getByTestId("eb-result").waitFor({ timeout: 30_000 });
+    await page.getByTestId("eb-key").getByText("101").waitFor();
+    await page.getByTestId("eb-key").getByText("102").waitFor();
+    await shot(page, "21-exam-builder");
+    const csv = await page.request.get(`${BASE}${await page.getByTestId("eb-csv").getAttribute("href")}`);
+    assert(csv.status() === 200 && (await csv.text()).includes("Mã đề,I.1"), "không tải được đáp án CSV");
+    await page.getByTestId("eb-open-doc").click();
+    await page.waitForURL(/\/latex-editor\?doc=/);
+    await page.getByTestId("latex-compile").click();
+    await page.getByTestId("latex-compile-status").getByText(/Biên dịch được/).waitFor({ timeout: 120_000 });
+  });
+
+  await step("Math Toolkit: giải phương trình bằng SymPy, thống kê theo SGK", async () => {
+    await page.goto(`${BASE}/math-toolkit`);
+    await page.getByTestId("tk-expr").fill("x^2-5*x+6=0");
+    await page.getByTestId("tk-run").click();
+    await page.getByTestId("tk-result").getByText("Giá trị gần đúng: 2, 3").waitFor({ timeout: 30_000 });
+    await page.getByTestId("tk-expr").fill("x^2+1=0+import");
+    await page.getByTestId("tk-run").click();
+    await page.getByTestId("tk-error").waitFor({ timeout: 30_000 });
+    await page.getByTestId("tk-tab-stats").click();
+    await page.getByTestId("tk-stats-data").fill("1 2 3 4 5 6 7 8");
+    await page.getByTestId("tk-stats-result").getByText("2,5 ; 6,5").waitFor();
+    await shot(page, "22-toolkit");
+  });
+
+  await step("AI Math Assistant: chép-dán, SymPy xác nhận đáp án đúng và bác đáp án sai", async () => {
+    await page.goto(`${BASE}/ai-assistant`);
+    await page.getByTestId("as-stem").fill("Nghiệm của phương trình $10^{1-5x}=10^6$ là");
+    for (const [i, o] of ["$x=1$", "$x=-2$", "$x=-1$", "$x=2$"].entries()) await page.getByTestId(`as-opt-${i}`).fill(o);
+    await page.getByTestId("as-solve").click();
+    // Tài khoản e2e chỉ có key sai: báo lỗi thật từ nhà cung cấp, không tạo lời giải giả.
+    await page.getByTestId("as-error").getByText(/Không gọi được model nào/).waitFor({ timeout: 60_000 });
+    assert((await page.getByTestId("as-result").count()) === 0, "có kết quả dù gọi AI lỗi");
+    await page.getByTestId("as-output").fill("\\giai[id=Q1,dapan=C,muc=TH,kiemtra={loai=nghiem; pt=10^(1-5*x)=1000000; bien=x; dapan=-1}]{Ta có $1-5x=6$ nên $x=-1$. Chọn C.}");
+    await page.getByTestId("as-check").click();
+    await page.getByTestId("as-verdict").getByText("SymPy xác nhận đáp án").waitFor({ timeout: 30_000 });
+    await page.getByTestId("as-answer").getByText("C").waitFor();
+    await shot(page, "23-assistant");
+    await page.getByTestId("as-output").fill("\\giai[id=Q1,dapan=A,muc=TH,kiemtra={loai=nghiem; pt=10^(1-5*x)=1000000; bien=x; dapan=1}]{Chọn A.}");
+    await page.getByTestId("as-check").click();
+    await page.getByTestId("as-verdict").getByText("SymPy tính ra KHÁC đáp án AI").waitFor({ timeout: 30_000 });
+  });
+
+  await step("TikZ Studio: hình nón với đường sinh tiếp xúc elip đáy, biên dịch thật", async () => {
+    await page.goto(`${BASE}/tikz-studio`);
+    await page.getByTestId("tikz-mode-revolution").click();
+    await page.getByTestId("tikz-rev-solid").selectOption("cone");
+    await page.getByTestId("tikz-build").click();
+    await page.getByTestId("tikz-build-checks").getByText(/tiếp xúc elip đáy/).waitFor({ timeout: 30_000 });
+    await page.getByTestId("tikz-compile").click();
+    await page.getByTestId("tikz-check-status").getByText("Biên dịch được, chờ duyệt").waitFor({ timeout: 60_000 });
+    await shot(page, "24-tikz-cone");
+  });
+
+  await step("Tài khoản: đổi mật khẩu, tải dữ liệu; giáo viên thường không vào được trang quản trị", async () => {
+    await page.goto(`${BASE}/settings`);
+    await page.getByTestId("acc-cur").fill("MatKhau2026");
+    await page.getByTestId("acc-new").fill("MatKhauMoi2027");
+    await page.getByTestId("acc-new2").fill("MatKhauMoi2027");
+    await page.getByTestId("acc-change").click();
+    await page.getByTestId("acc-msg").getByText("Đã đổi mật khẩu.").waitFor({ timeout: 15_000 });
+    const zip = await page.request.get(`${BASE}/api/account/export`);
+    assert(zip.status() === 200 && (await zip.body()).subarray(0, 2).toString() === "PK", "tải dữ liệu không ra file zip");
+    const admin = await page.request.get(`${BASE}/api/admin/users`);
+    assert(admin.status() === 403, `API quản trị mong đợi 403, nhận ${admin.status()}`);
+    await page.goto(`${BASE}/admin`);
+    await page.waitForURL(/\/dashboard/);
   });
 
   await step("Giáo viên khác không mở được đề, không tải được ảnh trang", async () => {

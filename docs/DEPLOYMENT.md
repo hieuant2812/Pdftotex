@@ -27,8 +27,14 @@ docker compose exec web npm run db:migrate
 - Job kẹt tự trả về hàng đợi sau 10 phút; job lỗi có nút "Thử lại".
 - Cập nhật danh mục dạng toán: sửa `db/seeds/math_problem_types.csv` rồi chạy `npm run db:migrate` (upsert; dạng bị bỏ chuyển `is_active=false`).
 
+- Trang **Admin** (chỉ quản trị viên): khóa/mở tài khoản, cấp quyền admin, hàng đợi job và job kẹt, lượt gọi AI 30 ngày, nút "Dọn dẹp ngay".
+- Cấp quyền admin bằng dòng lệnh cho tài khoản đã đăng ký: `npm run db:seed-admin -- email@truong.edu.vn`.
+- Worker tự dọn dữ liệu tạm mỗi 6 giờ (phiên hết hạn > 30 ngày, log job xong > 90 ngày, bản xuất bị chặn > 30 ngày, file xuất > 90 ngày); chạy tay: `npm run cleanup`.
+- Đặt `ENABLE_HSTS=1` khi đã chạy sau HTTPS.
+
 ## Sao lưu
-- DB: `pg_dump -Fc` hằng ngày + giữ 30 bản; với Supabase bật PITR.
-- Storage: đồng bộ thư mục/bucket sang nơi lưu thứ hai hằng ngày.
+- `DATABASE_ADMIN_URL=... npm run backup -- ./backups`: `pg_dump -Fc` (chạy trong ngữ cảnh RLS `system` để lấy đủ dữ liệu), kiểm tra đọc lại được, nén thư mục storage local, ghi checksum SHA-256. Đặt lịch hằng ngày (cron) và giữ 30 bản; với Supabase bật thêm PITR.
+- Khôi phục: `DATABASE_ADMIN_URL=... sh scripts/restore.sh ./backups <mốc>` (kiểm tra checksum, hỏi xác nhận, ghi đè). Đã chạy thử khôi phục vào database mới: số câu, người dùng, migration khớp bản gốc.
+- Storage Supabase: sao lưu bucket bằng công cụ của Supabase.
 - `APP_ENCRYPTION_KEY`: lưu trong trình quản lý bí mật, tách khỏi bản sao lưu DB.
 - Diễn tập khôi phục định kỳ.

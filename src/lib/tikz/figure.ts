@@ -3,8 +3,9 @@
  */
 import { z } from "zod";
 import { type EdgeResult, type GeometryResult, coordName } from "./geometry";
+import { revolutionSchema } from "./revolution";
 
-export const FIGURE_TYPES = ["geometry", "variation", "variation_manual", "sign", "sign_manual", "graph", "chart"] as const;
+export const FIGURE_TYPES = ["geometry", "variation", "variation_manual", "sign", "sign_manual", "graph", "chart", "revolution"] as const;
 export type FigureType = (typeof FIGURE_TYPES)[number];
 
 const markSchema = z.enum(["", "0", "||"]);
@@ -31,6 +32,7 @@ export const figureSpecSchema = z.discriminatedUnion("type", [
     type: z.literal("graph"), expr: exprStr, xmin: z.number().optional(), xmax: z.number().optional(), ymin: z.number().optional(), ymax: z.number().optional(),
     showAsymptotes: z.boolean().optional(), showSpecial: z.boolean().optional(),
   }),
+  z.object({ type: z.literal("revolution"), solid: revolutionSchema }),
   z.object({
     type: z.literal("chart"),
     chart: z.object({ kind: z.enum(["bar", "histogram", "line"]), labels: z.array(z.string().max(30)).max(30), values: z.array(z.number()).max(30), xlabel: z.string().max(60).optional(), ylabel: z.string().max(60).optional() }),
@@ -40,7 +42,7 @@ export type FigureSpec = z.infer<typeof figureSpecSchema>;
 
 export const FIGURE_KIND_OF: Record<FigureType, string> = {
   geometry: "solid_geometry", variation: "variation_table", variation_manual: "variation_table", sign: "sign_table", sign_manual: "sign_table",
-  graph: "function_graph", chart: "chart",
+  graph: "function_graph", chart: "chart", revolution: "solid_geometry",
 };
 
 export interface FigureCheck {
