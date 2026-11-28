@@ -4,6 +4,7 @@ import { chartToTikz, graphToTikz, validateChart } from "@/lib/tikz/plots";
 import {
   type FunctionAnalysis, type SignAnalysis, type TableSpec, signFromAnalysis, tableToTikz, validateTable, variationFromAnalysis,
 } from "@/lib/tikz/tables";
+import { revolutionToTikz } from "@/lib/tikz/revolution";
 import { runAnalysis } from "../math/check";
 import { type CompileResult, compileTikz } from "./compile";
 
@@ -36,6 +37,18 @@ export async function buildFigure(spec: FigureSpec): Promise<BuildResult> {
       if (!a.ok) return fail("variation_table", a.message);
       const t = variationFromAnalysis(a.result, { deriv: spec.derivLabel || "y'", func: spec.funcLabel || "y" });
       return tableResult("variation_table", t, a.result, `SymPy: $y'=${a.result.derivative}$, tập xác định $${a.result.domain}$`);
+    }
+    case "revolution": {
+      const r = revolutionToTikz(spec.solid);
+      if (!r.ok) return fail("solid_geometry", r.issues.join("; "));
+      const name = { cone: "Hình nón", cylinder: "Hình trụ", frustum: "Hình nón cụt", sphere: "Mặt cầu" }[spec.solid.solid];
+      return {
+        ok: true, figureKind: "solid_geometry", tikz: r.tikz,
+        checks: [
+          { id: "revolution", label: "Nét thấy/khuất của đáy", status: "passed", message: r.tangency ? `${name}: đường sinh biên tiếp xúc elip đáy tại (±${Math.abs(r.tangency[0].x).toFixed(3)}; ${r.tangency[0].y.toFixed(3)}), cung sau nét đứt` : `${name}: nửa elip sau nét đứt, nửa trước nét liền` },
+          ...r.issues.map((m) => ({ id: "note", label: "Lưu ý", status: "warning" as const, message: m })),
+        ],
+      };
     }
     case "variation_manual":
       return tableResult("variation_table", spec.table, undefined, "Bảng nhập tay: đã kiểm tra dấu và chiều biến thiên");

@@ -43,9 +43,10 @@ interface Version { version: number; origin: string; tikz_source: string; spec: 
 interface BuildResult { ok: boolean; figureKind: string; tikz: string; checks: FigureCheck[]; geometry?: { edges: EdgeResult[]; needsTeacher: boolean }; table?: TableSpec }
 interface CheckResult { status: "compiled" | "compile_failed" | "needs_teacher"; checks: FigureCheck[]; log: string; widthCm: number | null; heightCm: number | null; png: string | null }
 
-type Mode = "geometry" | "variation" | "variation_manual" | "sign" | "sign_manual" | "graph" | "chart" | "code";
+type Mode = "geometry" | "revolution" | "variation" | "variation_manual" | "sign" | "sign_manual" | "graph" | "chart" | "code";
 const MODES: { id: Mode; label: string }[] = [
   { id: "geometry", label: "Hình học" },
+  { id: "revolution", label: "Nón, trụ, cầu" },
   { id: "variation", label: "Bảng biến thiên" },
   { id: "sign", label: "Bảng xét dấu" },
   { id: "graph", label: "Đồ thị" },
@@ -133,6 +134,7 @@ export function TikzStudio({ question, openId }: { question: QuestionBrief | nul
   const [chartValues, setChartValues] = useState("32, 28, 35");
   const [chartX, setChartX] = useState("");
   const [chartY, setChartY] = useState("Số học sinh");
+  const [rev, setRev] = useState<{ solid: "cone" | "cylinder" | "frustum" | "sphere"; r: string; h: string; r2: string; mh: string; mr: string; ml: string }>({ solid: "cone", r: "2", h: "4", r2: "1", mh: "h", mr: "r", ml: "" });
 
   const [spec, setSpec] = useState<FigureSpec | null>(null);
   const [code, setCode] = useState("");
@@ -184,6 +186,9 @@ export function TikzStudio({ question, openId }: { question: QuestionBrief | nul
       case "graph": setExpr(s.expr); setXmin(s.xmin !== undefined ? String(s.xmin) : ""); setXmax(s.xmax !== undefined ? String(s.xmax) : ""); break;
       case "variation_manual": setTableText(JSON.stringify(s.table, null, 2)); break;
       case "sign_manual": setSignText(JSON.stringify(s.table, null, 2)); break;
+      case "revolution":
+        setRev({ solid: s.solid.solid, r: String(s.solid.r), h: s.solid.h !== undefined ? String(s.solid.h) : "", r2: s.solid.r2 !== undefined ? String(s.solid.r2) : "", mh: s.solid.marks?.h ?? "", mr: s.solid.marks?.r ?? "", ml: s.solid.marks?.l ?? "" });
+        break;
       case "chart":
         setChartKind(s.chart.kind); setChartLabels(s.chart.labels.join(", ")); setChartValues(s.chart.values.join(", "));
         setChartX(s.chart.xlabel ?? ""); setChartY(s.chart.ylabel ?? ""); break;
@@ -222,6 +227,20 @@ export function TikzStudio({ question, openId }: { question: QuestionBrief | nul
         });
         const labels = chartLabels.split(chartKind === "histogram" ? /[;,]/ : /,/).map((x) => x.trim()).filter(Boolean);
         return { type: "chart", chart: { kind: chartKind, labels, values, xlabel: chartX || undefined, ylabel: chartY || undefined } };
+      }
+      case "revolution": {
+        const r = num(rev.r, "Bán kính r");
+        if (!r || r <= 0) throw new Error("Bán kính r phải là số dương");
+        const h = rev.solid === "sphere" ? undefined : num(rev.h, "Chiều cao h");
+        if (rev.solid !== "sphere" && (!h || h <= 0)) throw new Error("Chiều cao h phải là số dương");
+        return {
+          type: "revolution",
+          solid: {
+            solid: rev.solid, r, h, r2: rev.solid === "frustum" ? num(rev.r2, "Bán kính đáy trên") : undefined, k: 0.3,
+            labels: { center: "O", top: rev.solid === "cone" ? "S" : rev.solid === "sphere" ? "" : "O'", edge: "A" }, showHeight: true, showRadius: true,
+            marks: { h: rev.mh || undefined, r: rev.mr || undefined, l: rev.ml || undefined },
+          },
+        };
       }
       case "code": return null;
     }
@@ -465,6 +484,27 @@ export function TikzStudio({ question, openId }: { question: QuestionBrief | nul
             )}
             {mode === "sign_manual" && (
               <ManualTable text={signText} onChange={setSignText} hint="rows: mỗi hàng một biểu thức; at: '' | '0' | '||' tại mỗi x; between: dấu trên từng khoảng. Hàng cuối phải bằng tích các hàng trên." />
+            )}
+
+            {mode === "revolution" && (
+              <div className="space-y-2 text-sm">
+                <label><span className="label">Khối</span>
+                  <select className="input w-56" value={rev.solid} onChange={(e) => setRev({ ...rev, solid: e.target.value as typeof rev.solid })} data-testid="tikz-rev-solid">
+                    <option value="cone">Hình nón</option><option value="cylinder">Hình trụ</option><option value="frustum">Hình nón cụt</option><option value="sphere">Mặt cầu</option>
+                  </select>
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <label><span className="label">Bán kính r (đơn vị vẽ)</span><input className="input w-28" value={rev.r} onChange={(e) => setRev({ ...rev, r: e.target.value })} /></label>
+                  {rev.solid !== "sphere" && <label><span className="label">Chiều cao h</span><input className="input w-28" value={rev.h} onChange={(e) => setRev({ ...rev, h: e.target.value })} /></label>}
+                  {rev.solid === "frustum" && <label><span className="label">Bán kính đáy trên</span><input className="input w-28" value={rev.r2} onChange={(e) => setRev({ ...rev, r2: e.target.value })} /></label>}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {rev.solid !== "sphere" && <label><span className="label">Ghi trên chiều cao</span><input className="input w-28" value={rev.mh} onChange={(e) => setRev({ ...rev, mh: e.target.value })} /></label>}
+                  <label><span className="label">Ghi trên bán kính</span><input className="input w-28" value={rev.mr} onChange={(e) => setRev({ ...rev, mr: e.target.value })} /></label>
+                  {rev.solid === "cone" && <label><span className="label">Ghi trên đường sinh</span><input className="input w-28" value={rev.ml} onChange={(e) => setRev({ ...rev, ml: e.target.value })} /></label>}
+                </div>
+                <p className="text-xs text-slate-500">Đáy vẽ bằng elip; nửa sau nét đứt. Với hình nón, đường sinh biên được nối tới đúng điểm tiếp xúc với elip đáy.</p>
+              </div>
             )}
 
             {mode === "chart" && (
