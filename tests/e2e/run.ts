@@ -257,11 +257,30 @@ async function main() {
     assert((await card.getByText("Chưa có đáp án", { exact: true }).count()) === 0, "vẫn báo chưa có đáp án sau khi sửa");
   });
 
+  await step("Chọn dạng trong danh mục + mức → cấp mã theo quy ước; đổi mức chỉ đổi phần mức", async () => {
+    const card = page.getByTestId("question-card").first();
+    await card.getByTestId("open-code").click();
+    await card.getByTestId("type-filter").fill("cực trị");
+    const value = await card.locator("[data-testid=type-select] option").nth(1).getAttribute("value");
+    assert(value, "danh mục dạng lớp 12 không có dạng chứa 'cực trị'");
+    await card.getByTestId("type-select").selectOption(value!);
+    await card.getByTestId("code-level").selectOption("NB");
+    await card.getByTestId("assign-code").click();
+    const code = await card.getByTestId("question-code").innerText();
+    assert(/^T12-C\d+-B\d+-D\d{3}-NB-001$/.test(code), `mã sai mẫu: ${code}`);
+    await card.getByTestId("open-code").click();
+    await card.getByTestId("code-level").selectOption("TH");
+    await card.getByTestId("assign-code").click();
+    await card.getByTestId("question-code").getByText(code.replace("-NB-", "-TH-")).waitFor();
+    await card.getByText("(mã cũ: 1)").waitFor();
+    await shot(page, "12-question-code");
+  });
+
   await step("Xuất file trondethi: câu đủ đáp án xuất được, câu thiếu đáp án để chú thích", async () => {
     const res = await page.request.get(`${examUrl.replace("/exams/", "/api/exams/")}/export`);
     assert(res.status() === 200, `xuất file lỗi ${res.status()}`);
     const tex = await res.text();
-    assert(/^\\cauTN\[id=MATH-THPT-12-\d{4}-TOAN-[0-9A-F]{6},muc=NB/m.test(tex), "thiếu câu TN đã có đáp án với ID và mức");
+    assert(/^\\cauTN\[id=T12-C\d+-B\d+-D\d{3}-TH-001,muc=TH/m.test(tex), "thiếu câu TN đã có đáp án với mã theo quy ước và mức");
     assert(!/^\\cau[A-Z]+\[[^\n]*(cau=|dung=|hinh=)/m.test(tex), "file xuất còn khóa nội bộ, gói trondethi sẽ báo lỗi");
     assert(res.headers()["content-disposition"]?.includes(".tex"), "không tải về dạng file .tex");
   });

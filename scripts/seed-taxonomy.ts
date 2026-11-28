@@ -47,7 +47,7 @@ export async function seedTaxonomy(client: pg.Client, log = console.log) {
         [r[idx.key], r[idx.subject], Number(r[idx.grade]), r[idx.dkey], Number(r[idx.chapter_no]), Number(r[idx.lesson_no]), Number(r[idx.type_no]), r[idx.name]],
       );
     }
-    const res = await client.query("UPDATE math_problem_types SET is_active = false WHERE is_active AND NOT (key = ANY($1))", [rows.map((r) => r[idx.key])]);
+    const res = await client.query("UPDATE math_problem_types SET is_active = false WHERE is_active AND owner_id IS NULL AND NOT (key = ANY($1))", [rows.map((r) => r[idx.key])]);
     await client.query("COMMIT");
     log(`Danh mục dạng toán: ${rows.length} dạng${res.rowCount ? `, ${res.rowCount} dạng ngừng dùng` : ""}.`);
   } catch (e) {

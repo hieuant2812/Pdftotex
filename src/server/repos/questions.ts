@@ -6,6 +6,7 @@ import {
 } from "@/lib/trondethi";
 import type { Tx } from "../db";
 import { writeAudit } from "./audit";
+import { syncCodeLevel } from "./question-codes";
 
 const TYPE_OF: Record<QKind, string> = { TN: "multiple_choice", DS: "true_false", TLN: "short_answer" };
 const KIND_OF: Record<string, QKind> = { multiple_choice: "TN", true_false: "DS", short_answer: "TLN" };
@@ -169,6 +170,13 @@ export async function saveExtraction(tx: Tx, input: SaveExtractionInput): Promis
 export interface QuestionView {
   id: string;
   public_id: string;
+  /** Mã theo quy ước giáo viên (T10-C1-B2-D124-TH-007), null khi chưa chọn dạng. */
+  code: string | null;
+  code_aliases: string[];
+  problem_type_id: string | null;
+  problem_type_dkey: string | null;
+  problem_type_name: string | null;
+  grade: number | null;
   kind: QKind;
   page_id: string | null;
   page_number: number | null;
@@ -189,12 +197,15 @@ export interface QuestionView {
 
 export async function listExamQuestions(tx: Tx, examId: string): Promise<QuestionView[]> {
   const { rows } = await tx.query(
-    `SELECT q.id, q.public_id, q.question_type, q.source_page_id AS page_id, p.page_number, q.source_question_number, q.sort_index,
+    `SELECT q.id, q.public_id, q.code, q.problem_type_id, t.dkey AS problem_type_dkey, t.name AS problem_type_name, q.grade,
+            COALESCE((SELECT array_agg(a.code ORDER BY a.created_at) FROM question_code_aliases a WHERE a.question_id = q.id), '{}') AS code_aliases,
+            q.question_type, q.source_page_id AS page_id, p.page_number, q.source_question_number, q.sort_index,
             q.content, q.latex_source, q.difficulty, q.difficulty_ai, q.correct_answer, q.has_figure, q.issues,
             q.teacher_review_status, q.current_version, e.source AS extraction_source, q.updated_at
        FROM questions q
        LEFT JOIN exam_pages p ON p.id = q.source_page_id
        LEFT JOIN page_extractions e ON e.id = q.extraction_id
+       LEFT JOIN math_problem_types t ON t.id = q.problem_type_id
       WHERE q.source_exam_id = $1 AND q.deleted_at IS NULL AND q.parent_id IS NULL
       ORDER BY p.page_number NULLS LAST, q.sort_index NULLS LAST, q.created_at`,
     [examId],
@@ -210,11 +221,14 @@ export const questionEditSchema = z.object({
 
 /** Sửa một câu bằng mã trondethi (kiểu đọc đề). Lưu phiên bản mới, không ghi đè lịch sử. */
 export async function updateQuestionLatex(tx: Tx, user: { id: string }, questionId: string, input: z.infer<typeof questionEditSchema>) {
-  const cur = await tx.query<{ id: string; current_version: number; owner_id: string }>(
-    "SELECT id, current_version, owner_id FROM questions WHERE id = $1 AND deleted_at IS NULL FOR UPDATE",
+  const cur = await tx.query<{ id: string; current_version: number; owner_id: string; code: string | null }>(
+    "SELECT id, current_version, owner_id, code FROM questions WHERE id = $1 AND deleted_at IS NULL FOR UPDATE",
     [questionId],
   );
   if (!cur.rows[0]) return { ok: false as const, status: 404, issues: [{ severity: "error", message: "Không tìm thấy câu hỏi" }] as Issue[] };
+  if (cur.rows[0].code && !input.difficulty) {
+    return { ok: false as const, status: 400, issues: [{ severity: "error", message: "Câu đã có mã nên phải có mức NB, TH hoặc VD." }] as Issue[] };
+  }
   const parsed = parseTrondethi(input.latex, "extract");
   if (parsed.questions.length !== 1) {
     return { ok: false as const, status: 400, issues: [{ severity: "error", message: `Cần đúng một lệnh \\cau..., đọc được ${parsed.questions.length}` }, ...parsed.issues] as Issue[] };
@@ -232,6 +246,7 @@ export async function updateQuestionLatex(tx: Tx, user: { id: string }, question
       JSON.stringify(q.issues), version],
   );
   await writeChildren(tx, questionId, q, "teacher");
+  await syncCodeLevel(tx, user, questionId, input.difficulty);
   await tx.query("INSERT INTO question_versions (question_id, version, origin, snapshot, created_by) VALUES ($1,$2,'teacher_edit',$3,$4)", [
     questionId, version, JSON.stringify({ latex, difficulty: input.difficulty }), user.id,
   ]);
@@ -261,20 +276,21 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
   const skipped: string[] = [];
   for (const q of qs) {
     const parsed = q.latex_source ? parseTrondethi(q.latex_source, "extract").questions[0] : undefined;
-    const label = `${q.public_id}${q.source_question_number ? ` (câu ${q.source_question_number} trang ${q.page_number})` : ""}`;
+    const label = `${q.code ?? q.public_id}${q.source_question_number ? ` (câu ${q.source_question_number} trang ${q.page_number})` : ""}`;
     if (!parsed) {
       skipped.push(`${label}: không có mã`);
       continue;
     }
     const level = q.difficulty ?? parsed.level;
-    const code = hasErrors(parsed) ? null : serializeQuestion({ ...toInput(parsed), id: q.public_id, level }, "bank");
+    const id = q.code ?? q.public_id;
+    const code = hasErrors(parsed) ? null : serializeQuestion({ ...toInput(parsed), id, level }, "bank");
     if (code) {
       out.push(code);
       exported++;
     } else {
       const why = hasErrors(parsed) ? "còn lỗi cấu trúc" : "chưa có đáp án";
       skipped.push(`${label}: ${why}`);
-      const raw = serializeQuestion({ ...toInput(parsed), id: q.public_id, level }, "extract") ?? q.latex_source ?? "";
+      const raw = serializeQuestion({ ...toInput(parsed), id, level }, "extract") ?? q.latex_source ?? "";
       out.push(`% CHƯA XUẤT (${why}):\n${raw.split("\n").map((l) => `% ${l}`).join("\n")}`);
     }
   }
@@ -282,6 +298,7 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
     `% ${examRows[0].title}`,
     `% Xuất từ MathExam AI ${new Date().toISOString().slice(0, 10)}: ${exported}/${qs.length} câu dùng được với gói trondethi.`,
     "% Quy ước: phương án ĐẦU TIÊN trong \\cauTN là đáp án đúng (gói tự đảo). Cần XeLaTeX hoặc LuaLaTeX.",
+    ...(qs.some((q) => !q.code) ? [`% ${qs.filter((q) => !q.code).length} câu chưa chọn dạng nên còn dùng mã nội bộ MATH-...; chọn dạng để cấp mã T..-C..-B..-D..-mức-số.`] : []),
     ...(skipped.length ? ["% Câu chưa xuất (đang để dạng chú thích bên dưới):", ...skipped.map((s) => `%   - ${s}`)] : []),
     "",
   ];

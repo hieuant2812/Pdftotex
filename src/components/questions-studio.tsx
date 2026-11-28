@@ -3,13 +3,30 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { extractionPrompt } from "@/lib/extraction-prompt";
+import { codePrefix } from "@/lib/question-code";
 import { api } from "@/lib/client-api";
 import { type Issue, type ParsedQuestion, parseTrondethi } from "@/lib/trondethi";
 import { MathText } from "./math-text";
 
+interface ProblemType {
+  id: string;
+  grade: number;
+  chapter_no: number;
+  lesson_no: number;
+  type_no: number;
+  dkey: string;
+  name: string;
+  is_custom: boolean;
+}
 interface QuestionView {
   id: string;
   public_id: string;
+  code: string | null;
+  code_aliases: string[];
+  problem_type_id: string | null;
+  problem_type_dkey: string | null;
+  problem_type_name: string | null;
+  grade: number | null;
   kind: "TN" | "DS" | "TLN";
   page_id: string | null;
   page_number: number | null;
@@ -55,6 +72,18 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [manualPage, setManualPage] = useState<string | null>(null);
+  const [types, setTypes] = useState<ProblemType[]>([]);
+  const loadTypes = useCallback(async (grade: number | null) => {
+    if (!grade) return;
+    try {
+      setTypes((await api<{ types: ProblemType[] }>(`/api/problem-types?grade=${grade}`)).types);
+    } catch {
+      /* danh mục không tải được: vẫn dùng được phần khác */
+    }
+  }, []);
+  useEffect(() => {
+    loadTypes(data?.grade ?? null);
+  }, [data?.grade, loadTypes]);
 
   const load = useCallback(async () => {
     try {
@@ -168,7 +197,7 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
         />
       )}
 
-      <QuestionList questions={data.questions} onChanged={load} />
+      <QuestionList questions={data.questions} onChanged={load} types={types} grade={data.grade} onTypesChanged={() => loadTypes(data.grade)} />
     </div>
   );
 }
@@ -302,19 +331,26 @@ function PastePreview({ result }: { result: { questions: ParsedQuestion[]; issue
   );
 }
 
-function QuestionList({ questions, onChanged }: { questions: QuestionView[]; onChanged: () => Promise<void> }) {
+interface TypeProps {
+  types: ProblemType[];
+  grade: number | null;
+  onTypesChanged: () => Promise<void> | void;
+}
+
+function QuestionList({ questions, onChanged, ...tp }: { questions: QuestionView[]; onChanged: () => Promise<void> } & TypeProps) {
   if (!questions.length) {
     return <div className="card p-6 text-center text-sm text-slate-500">Chưa có câu hỏi nào. Đọc bằng AI hoặc chép-dán từng trang để bắt đầu.</div>;
   }
   return (
     <div className="space-y-3" data-testid="question-list">
-      {questions.map((q) => <QuestionCard key={q.id} q={q} onChanged={onChanged} />)}
+      {questions.map((q) => <QuestionCard key={q.id} q={q} onChanged={onChanged} {...tp} />)}
     </div>
   );
 }
 
-function QuestionCard({ q, onChanged }: { q: QuestionView; onChanged: () => Promise<void> }) {
+function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () => Promise<void> } & TypeProps) {
   const [editing, setEditing] = useState(false);
+  const [coding, setCoding] = useState(false);
   const [latex, setLatex] = useState(q.latex_source ?? "");
   const [level, setLevel] = useState<string>(q.difficulty ?? "");
   const [err, setErr] = useState<string | null>(null);
@@ -345,16 +381,28 @@ function QuestionCard({ q, onChanged }: { q: QuestionView; onChanged: () => Prom
         <span className="font-semibold text-slate-800">{q.source_question_number ? `Câu ${q.source_question_number}` : "Câu"}</span>
         <span className="badge bg-slate-100 text-slate-700">{KIND_LABEL[q.kind]}</span>
         {q.page_number && <span>trang {q.page_number}</span>}
-        <span className="font-mono">{q.public_id}</span>
+        {q.code ? (
+          <span className="font-mono font-semibold text-slate-800" data-testid="question-code" title={q.code_aliases.length ? `Mã cũ: ${q.code_aliases.join(", ")}` : undefined}>
+            {q.code}
+          </span>
+        ) : (
+          <span className="font-mono" title="Mã nội bộ; chọn dạng để cấp mã theo quy ước">{q.public_id}</span>
+        )}
+        {q.code_aliases.length > 0 && <span title={q.code_aliases.join(", ")}>(mã cũ: {q.code_aliases.length})</span>}
         {q.difficulty ? <span className="badge bg-brand-50 text-brand-700">Mức {q.difficulty}</span> : q.difficulty_ai && <span className="badge bg-slate-100 text-slate-600" title="Mức do AI đề xuất, chưa được giáo viên chốt">AI đề xuất {q.difficulty_ai}</span>}
         {q.has_figure && <span className="badge bg-violet-50 text-violet-700">Có hình</span>}
         {q.correct_answer === null && <span className="badge bg-amber-50 text-amber-800">Chưa có đáp án</span>}
         {q.current_version > 1 && <span>đã sửa (v{q.current_version})</span>}
         <span className="ml-auto flex gap-1">
+          <button className="btn-ghost px-2 py-1 text-xs" onClick={() => setCoding((v) => !v)} data-testid="open-code">{q.code ? "Đổi dạng/mức" : "Chọn dạng"}</button>
           <button className="btn-ghost px-2 py-1 text-xs" onClick={() => setEditing((v) => !v)}>{editing ? "Thôi" : "Sửa"}</button>
           <button className="btn-ghost px-2 py-1 text-xs text-red-600" onClick={remove}>Xóa</button>
         </span>
       </div>
+      {q.problem_type_name && !coding && (
+        <div className="mb-1 text-xs text-slate-500">Dạng {q.problem_type_dkey}: {q.problem_type_name}</div>
+      )}
+      {coding && <CodePicker q={q} {...tp} onDone={async () => { setCoding(false); await onChanged(); }} />}
       {!editing && parsed && (
         <div className="space-y-2 text-sm leading-relaxed text-slate-800">
           <MathText text={parsed.stem} />
@@ -405,6 +453,86 @@ function QuestionCard({ q, onChanged }: { q: QuestionView; onChanged: () => Prom
         </ul>
       )}
       {err && <div className="mt-2 text-xs text-red-600">{err}</div>}
+    </div>
+  );
+}
+
+function CodePicker({ q, types, grade, onTypesChanged, onDone }: { q: QuestionView; onDone: () => Promise<void> } & TypeProps) {
+  const [filter, setFilter] = useState("");
+  const [typeId, setTypeId] = useState(q.problem_type_id ?? "");
+  const [level, setLevel] = useState(q.difficulty ?? q.difficulty_ai ?? "");
+  const [err, setErr] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [nt, setNt] = useState({ chapter: "", lesson: "", name: "" });
+  const shown = useMemo(() => {
+    const f = filter.trim().toLowerCase();
+    return f ? types.filter((t) => t.name.toLowerCase().includes(f) || t.dkey.toLowerCase().includes(f)) : types;
+  }, [types, filter]);
+  const groups = useMemo(() => {
+    const m = new Map<string, ProblemType[]>();
+    for (const t of shown) {
+      const k = `Chương ${t.chapter_no} – Bài ${t.lesson_no}`;
+      m.set(k, [...(m.get(k) ?? []), t]);
+    }
+    return [...m];
+  }, [shown]);
+  const sel = types.find((t) => t.id === typeId);
+  const preview = sel && level ? `${codePrefix({ grade: sel.grade, chapter: sel.chapter_no, lesson: sel.lesson_no, typeNo: sel.type_no })}-${level}-${q.problem_type_id === sel.id && q.code ? q.code.slice(-3) : "…"}` : null;
+
+  const assign = async () => {
+    setErr(null);
+    try {
+      await api(`/api/questions/${q.id}/code`, { method: "PUT", json: { problemTypeId: typeId, level } });
+      await onDone();
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+  };
+  const addType = async () => {
+    setErr(null);
+    try {
+      const t = await api<ProblemType>("/api/problem-types", { method: "POST", json: { grade, chapter: Number(nt.chapter), lesson: Number(nt.lesson), name: nt.name } });
+      await onTypesChanged();
+      setTypeId(t.id);
+      setAdding(false);
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+  };
+
+  if (!grade) return <div className="mb-2 rounded bg-amber-50 px-3 py-2 text-xs text-amber-800">Đề chưa có lớp. Thầy/Cô nhập lớp ở thông tin đề để chọn dạng.</div>;
+  return (
+    <div className="mb-3 space-y-2 rounded border border-slate-200 bg-slate-50 p-3 text-xs" data-testid="code-picker">
+      <div className="flex flex-wrap gap-2">
+        <input className="input w-56 py-1 text-xs" placeholder="Lọc dạng: giao, D124, đạo hàm..." value={filter} onChange={(e) => setFilter(e.target.value)} data-testid="type-filter" />
+        <select className="input min-w-0 flex-1 py-1 text-xs" value={typeId} onChange={(e) => setTypeId(e.target.value)} data-testid="type-select">
+          <option value="">— Chọn dạng ({shown.length}) —</option>
+          {groups.map(([g, ts]) => (
+            <optgroup key={g} label={g}>
+              {ts.map((t) => <option key={t.id} value={t.id}>D{String(t.type_no).padStart(3, "0")} · {t.name}{t.is_custom ? " (tự thêm)" : ""}</option>)}
+            </optgroup>
+          ))}
+        </select>
+        <select className="input w-auto py-1 text-xs" value={level} onChange={(e) => setLevel(e.target.value)} data-testid="code-level">
+          <option value="">Mức</option>
+          <option value="NB">NB</option>
+          <option value="TH">TH</option>
+          <option value="VD">VD</option>
+        </select>
+        <button className="btn-primary px-3 py-1 text-xs" disabled={!typeId || !level} onClick={assign} data-testid="assign-code">Cấp mã</button>
+      </div>
+      {preview && <div>Mã sẽ là: <span className="font-mono font-semibold">{preview}</span>{q.code && !preview.endsWith("…") ? "" : q.code ? " (đổi dạng: số thứ tự mới, mã cũ giữ làm mã phụ)" : ""}</div>}
+      {!adding ? (
+        <button className="text-brand-600 underline" onClick={() => setAdding(true)}>Không có dạng phù hợp? Thêm dạng mới (số từ D901)</button>
+      ) : (
+        <div className="flex flex-wrap items-center gap-2">
+          <input className="input w-20 py-1 text-xs" placeholder="Chương" value={nt.chapter} onChange={(e) => setNt({ ...nt, chapter: e.target.value })} />
+          <input className="input w-20 py-1 text-xs" placeholder="Bài" value={nt.lesson} onChange={(e) => setNt({ ...nt, lesson: e.target.value })} />
+          <input className="input min-w-0 flex-1 py-1 text-xs" placeholder="Tên dạng mới" value={nt.name} onChange={(e) => setNt({ ...nt, name: e.target.value })} />
+          <button className="btn-secondary px-3 py-1 text-xs" onClick={addType} disabled={!/^\d+$/.test(nt.chapter) || !/^\d+$/.test(nt.lesson) || nt.name.trim().length < 3}>Thêm</button>
+        </div>
+      )}
+      {err && <div className="text-red-600">{err}</div>}
     </div>
   );
 }

@@ -35,7 +35,7 @@ Nguồn: `docs/reference/latex/T10_D06_khoang_doan.tex` (Toán 10, C1-B2, 100 c�
 | Đúng/sai | `\cauDS[id=..,muc=..,loigiai={... a) Đúng. b) Sai. ...}]{đề}{\y{ý a}{d} \y{ý b}{s} \y{ý c}{..} \y{ý d}{..}}` |
 | Trả lời ngắn | `\cauTLN[id=..,muc=..,loigiai={...}]{đề}{đáp án}` – đáp án là đối số cuối, tối đa 4 ký tự |
 
-ID trong file mẫu: `T10-C1-B2-D06-NB-001` (lớp-chương-bài-dạng-mức-số thứ tự). Cách xử lý khi đổi mức độ đang chờ giáo viên quyết định.
+ID trong file mẫu: `T10-C1-B2-D06-NB-001` (lớp-chương-bài-dạng-mức-số thứ tự). Hệ thống dùng đúng mẫu này với số dạng theo danh mục 686 dạng (`D124` thay cho số tự đánh `D06`); xem DATABASE_SCHEMA.md mục Mã câu hỏi. File xuất dùng mã này cho `id=`; câu chưa chọn dạng tạm dùng mã nội bộ.
 
 Kiểm tra tự động trước khi xuất (sẽ đưa vào Phase 5): đúng số đối số, đủ `id/muc/loigiai`, ID đúng mẫu và không trùng, mức trong ID khớp `muc`, đúng 4 ý `\y{..}{d|s}`, kết luận a)–d) trong lời giải khớp cờ d/s, 4 phương án khác nhau, đáp án TLN là số ≤ 4 ký tự; với dạng tập hợp trên R, tính lại phép giao/hợp/hiệu/phần bù và đếm số nguyên để đối chiếu đáp án.
 

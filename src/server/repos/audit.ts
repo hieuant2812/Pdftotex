@@ -69,4 +69,6 @@ export const ACTION_LABELS: Record<string, string> = {
   "question.update": "Sửa câu hỏi",
   "question.delete": "Xóa câu hỏi",
   "exam.export": "Xuất file trondethi",
+  "question.code": "Cấp mã câu hỏi",
+  "problem_type.create": "Thêm dạng toán",
 };
