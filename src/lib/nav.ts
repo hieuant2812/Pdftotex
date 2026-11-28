@@ -16,7 +16,7 @@ export const NAV: NavItem[] = [
   { href: "/ai-assistant", label: "AI Math Assistant", icon: "assistant", phase: 3, description: "Giải toán theo chương trình lớp, nhiều chế độ giải, kiểm tra độc lập bằng SymPy." },
   { href: "/tikz-studio", label: "TikZ Studio", icon: "tikz", phase: null, description: "Tái dựng hình phẳng, hình không gian (nét thấy/khuất), đồ thị, bảng biến thiên, bảng xét dấu bằng TikZ/PGFPlots." },
   { href: "/latex-editor", label: "LaTeX Studio", icon: "latex", phase: null, description: "Soạn LaTeX với preview, biên dịch trong sandbox, quản lý template (hỗ trợ trondethi: \\cauTN, \\cauDS, \\cauTLN)." },
-  { href: "/exam-builder", label: "Exam Builder", icon: "builder", phase: 7, description: "Tạo đề từ ngân hàng theo ma trận NB–TH–VD cấu hình được (mặc định 4:3:3), nhiều mã đề, đáp án, hướng dẫn chấm." },
+  { href: "/exam-builder", label: "Exam Builder", icon: "builder", phase: null, description: "Tạo đề từ ngân hàng theo ma trận NB–TH–VD cấu hình được (mặc định 4:3:3), nhiều mã đề, đáp án, hướng dẫn chấm." },
   { href: "/math-toolkit", label: "Math Toolkit", icon: "toolkit", phase: 4, description: "Giải phương trình, vẽ đồ thị, đạo hàm, tích phân, sinh bảng biến thiên/xét dấu, thư viện công thức." },
   { href: "/history", label: "History", icon: "history", phase: null, description: "Tác vụ xử lý nền và nhật ký hoạt động." },
   { href: "/settings", label: "Settings", icon: "settings", phase: null, description: "Tài khoản và cấu hình nhà cung cấp AI." },
