@@ -94,4 +94,5 @@ export const ACTION_LABELS: Record<string, string> = {
   "user.update": "Cập nhật tài khoản",
   "user.password": "Đổi mật khẩu",
   "data.export": "Tải toàn bộ dữ liệu",
+  "system.cleanup": "Dọn dẹp dữ liệu tạm",
 };

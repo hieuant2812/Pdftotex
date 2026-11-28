@@ -7,6 +7,8 @@ export interface NavItem {
   /** Giai đoạn triển khai theo ROADMAP; null = đã có trong Phase 1. */
   phase: number | null;
   description: string;
+  /** Chỉ hiện với quản trị viên. */
+  adminOnly?: boolean;
 }
 
 export const NAV: NavItem[] = [
@@ -19,5 +21,6 @@ export const NAV: NavItem[] = [
   { href: "/exam-builder", label: "Exam Builder", icon: "builder", phase: null, description: "Tạo đề từ ngân hàng theo ma trận NB–TH–VD cấu hình được (mặc định 4:3:3), nhiều mã đề, đáp án, hướng dẫn chấm." },
   { href: "/math-toolkit", label: "Math Toolkit", icon: "toolkit", phase: null, description: "Giải phương trình, bất phương trình, đạo hàm, nguyên hàm, tích phân, giới hạn, rút gọn bằng SymPy; thống kê mẫu số liệu; bảng biến thiên/xét dấu qua TikZ Studio." },
   { href: "/history", label: "History", icon: "history", phase: null, description: "Tác vụ xử lý nền và nhật ký hoạt động." },
+  { href: "/admin", label: "Admin", icon: "shield", phase: null, adminOnly: true, description: "Quản lý tài khoản giáo viên, hàng đợi xử lý, lượt gọi AI, dọn dẹp." },
   { href: "/settings", label: "Settings", icon: "settings", phase: null, description: "Tài khoản và cấu hình nhà cung cấp AI." },
 ];

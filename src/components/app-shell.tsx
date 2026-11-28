@@ -19,7 +19,7 @@ export function AppShell({ user, children }: { user: { full_name: string; email:
 
   const nav = (
     <nav className="flex flex-1 flex-col gap-0.5 px-3">
-      {NAV.map((item) => {
+      {NAV.filter((item) => !item.adminOnly || user.role === "admin").map((item) => {
         const active = pathname === item.href || pathname.startsWith(item.href + "/");
         return (
           <Link
