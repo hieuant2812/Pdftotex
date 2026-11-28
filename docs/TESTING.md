@@ -18,7 +18,10 @@ DATABASE_ADMIN_URL=postgres://mathexam_owner:owner_dev_pw@localhost:5432/mathexa
 | `npm test` | Cả hai. |
 | `npm run test:e2e` | Chromium thật qua Playwright; cần web (`npm run build && npm start`) và worker đang chạy, đặt `E2E_BASE_URL`. Ảnh chụp lưu ở `test-results/e2e`. |
 
-## Kết quả lần chạy gần nhất (28/11/2026, Phase 2)
+## Kết quả lần chạy gần nhất (28/11/2026, Phase 3)
+- Unit + tích hợp: 96/96 đạt. End-to-end: 24/24 bước đạt.
+
+## Kết quả Phase 2 (28/11/2026)
 - Unit: 53/53 đạt (thêm 15 test bộ đọc trondethi).
 - Tích hợp: 23/23 đạt (thêm 7 test đọc đề với máy chủ Gemini giả lập).
 - End-to-end: 22/22 bước đạt. Bước chép-dán chạy với bản chép trang 1 đề Toán 11 thật (`E2E_PASTE_FILE`); file đề thật KHÔNG đưa vào repository (repository đang công khai).
@@ -37,7 +40,17 @@ DATABASE_ADMIN_URL=postgres://mathexam_owner:owner_dev_pw@localhost:5432/mathexa
 
 **End-to-end** – mở Tách câu hỏi; lời nhắc đúng trang; xem trước báo lỗi khi dán mã thiếu; dán kết quả có khối ```latex; lưu, hiển thị công thức; sửa câu thêm `dung=`, chốt mức, v2; tải file .tex; đọc bằng AI với key sai báo lỗi 401 thật ở từng trang, không tạo câu giả, trang đã chép-dán vẫn giữ "Đã đọc".
 
+## Phase 3
+Chuẩn bị bộ kiểm tra: `npm run mathcheck:setup` (venv `.venv-mathcheck` có sympy 1.14.0).
+
+**Unit** – bộ kiểm tra SymPy chạy thật: nghiệm PT mũ, BPT log, giá trị log, biểu thức có biến (kiểm bằng số), đồng nhất thức với biến dương, giao tập, đếm số nguyên; đáp án sai bị bác; chuỗi chèn mã (`__import__`, `open`) và loại lạ đều "chưa kiểm được"; thiếu Python → "chưa kiểm được". Bộ đọc `\giai` (khối ```, VDC → VD, dạng mới, khóa thiếu), diễn giải đáp án TN/DS/TLN, kết luận DS theo từng ý, so đáp án số.
+
+**Tích hợp** – lời nhắc không lộ đáp án in sẵn, chỉ có danh mục đúng lớp; job Gemini giả lập: nhận đáp án đã kiểm, giữ đáp án in sẵn, đáp án in sẵn sai bị báo lệch, đáp án AI sai bị bác, dạng/mức chỉ là đề xuất, không tự duyệt/tự cấp mã, ghi `validation_reports`/`solve_runs`/lượt dùng; xuất file; chạy lại không gửi lại câu đã giải; sửa câu thì câu đó cần giải lại; đọc lại trang vẫn thay câu chỉ do AI giải; hết lượt → báo số câu còn lại, chép-dán đi cùng bộ kiểm tra; không có Python → không câu nào "khớp".
+
+**End-to-end** – mở Giải bằng chép-dán, lời nhắc có danh mục và không lộ đáp án, dán 2 câu (1 đúng, 1 sai cố ý), nhãn "✓ SymPy khớp" / "✗ SymPy không khớp", câu sai không nhận đáp án, bấm "Chấp nhận đề xuất" cấp mã T12-…
+
 ## Chưa kiểm thử được
+- Giải bằng Gemini thật (chưa có key); chất lượng đặc tả `kiemtra` do model thật viết chưa đo được.
 - Kết nối nhà cung cấp AI với API key hợp lệ, gồm cả đọc đề bằng Gemini thật (chưa có key).
 - Biên dịch file .tex xuất ra với trondethi.sty (máy chủ phát triển chưa có XeLaTeX/LuaLaTeX).
 - Supabase Storage (chưa có dự án Supabase).

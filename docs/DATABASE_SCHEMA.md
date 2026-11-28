@@ -63,6 +63,13 @@ Nguồn chuẩn: `db/migrations/*.sql` (chạy bằng `npm run db:migrate`, ghi 
 - `exam_pages.extraction_status` (`not_started/queued/done/needs_manual/failed`) + `extraction_message`.
 - `questions.extraction_id`, `sort_index`, `has_figure`, `issues` (danh sách lỗi/cảnh báo của bộ kiểm tra).
 
+## Mã câu hỏi (005_question_codes.sql)
+Quy ước giáo viên chốt ngày 28/11/2026: `T<lớp>-C<chương>-B<bài>-D<số dạng 3 chữ số>-<NB|TH|VD>-<số thứ tự 3 chữ số>`, ví dụ `T10-C1-B2-D124-TH-007`.
+- `questions.code`, `code_seq`: duy nhất theo (giáo viên, mã) và (giáo viên, dạng, số thứ tự). Số thứ tự riêng mỗi dạng, không lặp giữa các mức.
+- Đổi mức: giữ số thứ tự, chỉ đổi phần mức. Đổi dạng: số thứ tự mới. Mã cũ lưu ở `question_code_aliases` (tìm theo mã cũ vẫn ra câu) và không bao giờ được cấp lại.
+- Câu chưa chọn dạng chưa có mã, dùng `public_id` nội bộ (MATH-…).
+- `math_problem_types.owner_id`: dạng giáo viên tự thêm, số từ 901 trong mỗi lớp, chỉ người tạo thấy. Danh mục hệ thống có `owner_id` NULL.
+
 ## Index chính
 `exams(owner_id, created_at)`, `exam_pages(exam_id, page_number)`, `document_regions(page_id)`, `questions(grade, difficulty, question_type)`, GIN trigram trên `questions.content` và `math_problem_types.name`, `ai_jobs(priority, run_after) WHERE status='queued'`.
 
