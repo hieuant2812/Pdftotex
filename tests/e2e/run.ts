@@ -1,0 +1,258 @@
+/**
+ * Kiểm thử end-to-end trên trình duyệt thật (Chromium/Playwright) với web server + worker đang chạy.
+ *   E2E_BASE_URL=http://localhost:3100 npm run test:e2e
+ * Ảnh chụp màn hình lưu vào E2E_SHOTS_DIR (mặc định ./test-results/e2e).
+ */
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { chromium, type Page } from "playwright";
+import { makePdf, makeTextImage } from "../helpers/fixtures";
+
+const BASE = process.env.E2E_BASE_URL ?? "http://localhost:3000";
+const SHOTS = process.env.E2E_SHOTS_DIR ?? path.join(process.cwd(), "test-results", "e2e");
+const stamp = Date.now();
+
+let passed = 0;
+const failures: string[] = [];
+async function step(name: string, fn: () => Promise<void>) {
+  try {
+    await fn();
+    passed++;
+    console.log(`  ✓ ${name}`);
+  } catch (e) {
+    failures.push(`${name}: ${(e as Error).message}`);
+    console.log(`  ✗ ${name}\n    ${(e as Error).message.split("\n")[0]}`);
+  }
+}
+function assert(cond: unknown, msg: string): asserts cond {
+  if (!cond) throw new Error(msg);
+}
+const shot = (page: Page, name: string) => page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: false });
+
+async function drag(page: Page, sel: string, from: [number, number], to: [number, number]) {
+  const box = (await page.locator(sel).boundingBox())!;
+  await page.mouse.move(box.x + box.width * from[0], box.y + box.height * from[1]);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * ((from[0] + to[0]) / 2), box.y + box.height * ((from[1] + to[1]) / 2), { steps: 5 });
+  await page.mouse.move(box.x + box.width * to[0], box.y + box.height * to[1], { steps: 5 });
+  await page.mouse.up();
+}
+
+async function main() {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mx-e2e-"));
+  const pdfPath = path.join(tmp, "De kiem tra cuoi ky I Toan 12.pdf");
+  fs.writeFileSync(pdfPath, await makePdf(3));
+  const skewPath = path.join(tmp, "anh-chup-nghieng.png");
+  fs.writeFileSync(skewPath, await makeTextImage({ rotate: 3 }));
+  const fakePath = path.join(tmp, "virus.pdf");
+  fs.writeFileSync(fakePath, Buffer.concat([Buffer.from("MZ"), Buffer.alloc(200)]));
+
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "vi-VN" });
+  const page = await ctx.newPage();
+  const email = `gv${stamp}@truong.edu.vn`;
+  let examUrl = "";
+
+  console.log(`E2E trên ${BASE}`);
+
+  await step("Chưa đăng nhập bị chuyển về trang đăng nhập", async () => {
+    await page.goto(`${BASE}/dashboard`);
+    await page.waitForURL(/\/login/);
+    await shot(page, "01-login");
+  });
+
+  await step("Đăng ký tài khoản giáo viên và vào Dashboard", async () => {
+    await page.goto(`${BASE}/register`);
+    await page.fill("#fullName", "Thầy Kiểm Thử");
+    await page.fill("#school", "THPT Thử Nghiệm");
+    await page.fill("#email", email);
+    await page.fill("#password", "ngan");
+    await page.click("button[type=submit]");
+    await page.getByText(/tối thiểu 10 ký tự/i).first().waitFor();
+    await page.fill("#password", "MatKhau2026");
+    await page.click("button[type=submit]");
+    await page.waitForURL(/\/dashboard/);
+    await page.getByText("Xin chào, Thầy Kiểm Thử").waitFor();
+  });
+
+  await step("Từ chối file độc hại đổi đuôi .pdf", async () => {
+    await page.goto(`${BASE}/exams`);
+    await page.setInputFiles("[data-testid=file-input]", fakePath);
+    await page.getByRole("button", { name: /Tải lên và tách trang/ }).click();
+    await page.getByText(/không phải PDF hoặc ảnh hợp lệ/).waitFor();
+    await page.getByRole("button", { name: "Bỏ file" }).click();
+  });
+
+  await step("Kéo thả/chọn PDF 3 trang, nhập thông tin đề, tải lên và tách trang", async () => {
+    await page.setInputFiles("[data-testid=file-input]", pdfPath);
+    await page.selectOption("#m-grade", "12");
+    await page.selectOption("#m-sem", "HK1");
+    await page.fill("#m-type", "Cuối kỳ");
+    await page.fill("#m-dur", "90");
+    await shot(page, "02-upload");
+    await page.getByRole("button", { name: /Tải lên và tách trang/ }).click();
+    await page.waitForURL(/\/exams\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+    examUrl = page.url();
+    const title = await page.locator("h1").first().innerText();
+    assert(title === "De kiem tra cuoi ky I Toan 12", `tên đề tự điền sai: "${title}"`);
+    await page.getByText("Đã tách trang").first().waitFor({ timeout: 60_000 });
+    await page.getByText("1/3").waitFor();
+    const thumbs = await page.locator("aside img[alt^='Trang ']").count();
+    assert(thumbs === 3, `cần 3 thumbnail, thấy ${thumbs}`);
+    await page.locator("img[alt='Trang 1']").last().evaluate((img: HTMLImageElement) => img.complete || new Promise((r) => (img.onload = r)));
+    await shot(page, "03-viewer");
+  });
+
+  await step("Zoom, chuyển trang, xoay trang (lưu vào DB)", async () => {
+    await page.getByRole("button", { name: "Phóng to" }).click();
+    await page.getByText("125%").waitFor();
+    await page.getByRole("button", { name: "Trang sau" }).click();
+    await page.getByText("2/3").waitFor();
+    const resp = page.waitForResponse((r) => r.url().includes("/pages/") && r.request().method() === "PATCH");
+    await page.getByRole("button", { name: "Xoay phải" }).click();
+    assert((await resp).ok(), "PATCH xoay trang lỗi");
+    await page.getByRole("button", { name: "Xoay trái" }).click();
+    await page.getByRole("button", { name: "Thu nhỏ" }).click();
+    await page.getByRole("button", { name: "Trang trước" }).click();
+    await page.getByText("1/3").waitFor();
+  });
+
+  await step("Bỏ chọn trang 3 khỏi danh sách xử lý", async () => {
+    await page.getByLabel("Chọn trang 3").uncheck();
+    await page.getByText("Chọn 2/3 trang").waitFor();
+  });
+
+  await step("Đánh dấu vùng câu hỏi và vùng hình vẽ (hình không gian)", async () => {
+    await page.getByRole("button", { name: "Vùng câu hỏi" }).click();
+    await drag(page, "[data-testid=region-overlay]", [0.08, 0.06], [0.9, 0.18]);
+    await page.getByTestId("region-list").getByText("Câu 1").waitFor();
+    await page.getByRole("button", { name: "Vùng hình vẽ" }).click();
+    await page.selectOption("select[aria-label='Loại hình']", "solid_geometry");
+    await drag(page, "[data-testid=region-overlay]", [0.55, 0.25], [0.9, 0.4]);
+    await page.getByTestId("region-list").getByText("Hình 1").waitFor();
+    await page.getByTestId("region-list").getByText(/Hình học không gian/).waitFor();
+    await shot(page, "04-regions");
+  });
+
+  await step("Tải lại trang: vùng, góc xoay, lựa chọn trang được giữ nguyên", async () => {
+    await page.reload();
+    await page.getByTestId("region-list").getByText("Câu 1").waitFor();
+    await page.getByText("Chọn 2/3 trang").waitFor();
+    await page.getByTestId("region-list").getByText("Hình 1").click();
+  });
+
+  await step("Bảng chất lượng trang và chế độ tăng tương phản", async () => {
+    await page.getByRole("button", { name: "Chất lượng" }).click();
+    await page.getByText("Độ nét (Laplacian)").waitFor();
+    const resp = page.waitForResponse((r) => r.url().includes("variant=enhanced"));
+    await page.getByTitle("Tăng tương phản").click();
+    assert((await resp).ok(), "ảnh tăng tương phản lỗi");
+    await page.getByTitle("Tăng tương phản").click();
+  });
+
+  await step("Sửa thông tin đề", async () => {
+    await page.getByRole("button", { name: "Thông tin đề" }).click();
+    await page.fill("#m-school", "THPT Thử Nghiệm");
+    await page.selectOption("#m-year", { index: 2 });
+    await page.getByRole("button", { name: "Lưu thông tin" }).click();
+    await page.getByText("Đã lưu thông tin đề.").waitFor();
+  });
+
+  await step("Ảnh chụp nghiêng được phát hiện và cảnh báo", async () => {
+    await page.goto(`${BASE}/exams`);
+    await page.setInputFiles("[data-testid=file-input]", skewPath);
+    await page.getByRole("button", { name: /Tải lên và tách trang/ }).click();
+    await page.waitForURL(/\/exams\/[0-9a-f-]{36}$/);
+    await page.getByText("Đã tách trang").first().waitFor({ timeout: 60_000 });
+    await page.getByRole("button", { name: "Chất lượng" }).click();
+    await page.getByText(/có thể bị nghiêng khoảng/).waitFor();
+    await shot(page, "05-quality");
+    await page.getByRole("button", { name: /Lưu chỉnh nghiêng/ }).click();
+    await page.getByText(/Chỉnh nghiêng đã lưu/).locator("..").getByText(/-3|-2\.9|-3\.1/).waitFor();
+  });
+
+  await step("Dashboard hiển thị số liệu thật", async () => {
+    await page.goto(`${BASE}/dashboard`);
+    const exams = await page.locator("p:text('Đề đã tải') + p").innerText();
+    const pages = await page.locator("p:text('Trang đã xử lý') + p").innerText();
+    assert(exams === "2" && pages === "4", `Dashboard: ${exams} đề, ${pages} trang`);
+    await page.getByText("Đánh dấu vùng").first().waitFor();
+    await shot(page, "06-dashboard");
+  });
+
+  await step("History liệt kê tác vụ hoàn thành và nhật ký", async () => {
+    await page.goto(`${BASE}/history`);
+    assert((await page.getByText("Hoàn thành").count()) >= 2, "thiếu tác vụ hoàn thành");
+    await page.getByText("Tải đề lên").first().waitFor();
+  });
+
+  await step("Settings: lưu nhà cung cấp AI (key không hiển thị lại), kiểm tra kết nối báo kết quả thật", async () => {
+    await page.goto(`${BASE}/settings`);
+    await page.getByText(/lớp 10: 264 dạng/).waitFor();
+    await page.fill("#p-name", "Claude thử");
+    await page.fill("#p-key", "sk-ant-khong-hop-le-WXYZ");
+    await page.getByRole("button", { name: "Thêm nhà cung cấp" }).click();
+    await page.getByText("key …WXYZ").waitFor();
+    assert(!(await page.content()).includes("sk-ant-khong-hop-le"), "API key bị lộ ra trang");
+    await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
+    await page.getByText(/Kết nối thất bại/).first().waitFor({ timeout: 20_000 });
+    await page.getByPlaceholder(/Model/).first().fill("claude-sonnet-5-5");
+    await page.getByRole("button", { name: "Đặt model chính" }).first().click();
+    await page.getByText(/Chính:/).first().waitFor();
+    await shot(page, "07-settings");
+  });
+
+  await step("Module chưa triển khai hiển thị trung thực giai đoạn, không có nút giả", async () => {
+    await page.goto(`${BASE}/tikz-studio`);
+    await page.getByText("Chưa triển khai · Phase 4").waitFor();
+    assert((await page.locator("main button").count()) === 0, "có nút bấm trên trang chưa triển khai");
+  });
+
+  await step("Giáo viên khác không mở được đề, không tải được ảnh trang", async () => {
+    const ctx2 = await browser.newContext();
+    const p2 = await ctx2.newPage();
+    await p2.goto(`${BASE}/register`);
+    await p2.fill("#fullName", "Cô Khác");
+    await p2.fill("#email", `khac${stamp}@truong.edu.vn`);
+    await p2.fill("#password", "MatKhau2026");
+    await p2.click("button[type=submit]");
+    await p2.waitForURL(/\/dashboard/);
+    const res = await p2.goto(examUrl);
+    assert(res?.status() === 404, `mong đợi 404, nhận ${res?.status()}`);
+    const api = await p2.request.get(`${examUrl.replace("/exams/", "/api/exams/")}`);
+    assert(api.status() === 404, `API mong đợi 404, nhận ${api.status()}`);
+    await ctx2.close();
+  });
+
+  await step("Responsive iPad/điện thoại: menu thu gọn", async () => {
+    const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, storageState: await ctx.storageState() });
+    const mp = await m.newPage();
+    await mp.goto(examUrl);
+    await mp.getByRole("button", { name: "Mở menu" }).click();
+    await mp.getByRole("link", { name: /Question Bank/ }).first().waitFor();
+    await mp.screenshot({ path: path.join(SHOTS, "08-mobile.png") });
+    await m.close();
+  });
+
+  await step("Đăng xuất", async () => {
+    await page.goto(`${BASE}/dashboard`);
+    await page.getByRole("button", { name: "Đăng xuất" }).first().click();
+    await page.waitForURL(/\/login/);
+    const res = await page.request.get(`${BASE}/api/stats`);
+    assert(res.status() === 401, `sau đăng xuất mong đợi 401, nhận ${res.status()}`);
+  });
+
+  await browser.close();
+  console.log(`\n${passed} bước đạt, ${failures.length} bước lỗi. Ảnh chụp: ${SHOTS}`);
+  if (failures.length) {
+    console.log(failures.join("\n"));
+    process.exit(1);
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

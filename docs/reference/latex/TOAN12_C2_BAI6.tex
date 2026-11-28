@@ -1,0 +1,711 @@
+%% ==================================================================
+%% TOAN12_C2_BAI6.tex -- Toán 12, Chương II, Bài 6
+%% Cấu trúc: Lí thuyết trọng tâm -> Ví dụ minh hoạ (chừa chỗ trống) -> Bài tập luyện tập
+%% ==================================================================
+\baihoc{6}{Vectơ trong không gian}
+
+\lithuyet
+
+\begin{dinhnghia}[Vectơ trong không gian]
+\begin{itemize}
+  \item \textbf{Vectơ trong không gian} là một đoạn thẳng có hướng.
+  \item \textbf{Độ dài} của vectơ trong không gian là khoảng cách giữa điểm đầu và điểm cuối của vectơ đó.
+\end{itemize}
+\end{dinhnghia}
+
+\begin{chuy}
+\begin{minipage}[c]{.68\linewidth}
+Tương tự như vectơ trong mặt phẳng, đối với vectơ trong không gian ta cũng có các kí hiệu và khái niệm sau:
+\begin{itemize}
+  \item Vectơ có điểm đầu là $A$ và điểm cuối là $B$ được kí hiệu là $\vt{AB}$.
+  \item Khi không cần chỉ rõ điểm đầu và điểm cuối của vectơ thì vectơ còn được kí hiệu là $\vec a$, $\vec b$, $\vec x$, $\vec y$, \dots
+  \item Độ dài của vectơ $\vt{AB}$ được kí hiệu là $\big|\vt{AB}\big|$, độ dài của vectơ $\vec a$ được kí hiệu là $|\vec a|$.
+  \item Đường thẳng đi qua điểm đầu và điểm cuối của một vectơ được gọi là \emph{giá} của vectơ đó.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+  \draw[dcdam,line width=.6pt] (0,0)--(3,1.3) node[right]{};
+  \draw[vecto,dcnhan] (.9,.39)--(2.3,1) node[midway,above left]{$\vec a$};
+  \node[text=dcdam] at (.25,.35){$d$};
+  \node[text=dcxam,font=\scriptsize,align=center] at (1.5,-.5){Đường thẳng $d$ là giá\\ của vectơ $\vec a$};
+\end{tikzpicture}
+\end{minipage}
+\end{chuy}
+
+\begin{dinhnghia}[Hai vectơ cùng phương, cùng hướng, bằng nhau]
+\begin{itemize}
+  \item Hai vectơ được gọi là \textbf{cùng phương} nếu chúng có giá song song hoặc trùng nhau.
+  \item Nếu hai vectơ cùng phương thì chúng cùng hướng hoặc ngược hướng.
+  \item Hai vectơ $\vec a$ và $\vec b$ được gọi là \textbf{bằng nhau}, kí hiệu $\vec a=\vec b$, nếu chúng có cùng độ dài và cùng hướng.
+\end{itemize}
+\end{dinhnghia}
+
+\begin{chuy}
+\begin{itemize}
+  \item Trong không gian, với mỗi điểm $O$ và vectơ $\vec a$ cho trước, có duy nhất điểm $M$ sao cho $\vt{OM}=\vec a$.
+  \item Các vectơ có điểm đầu và điểm cuối trùng nhau, ví dụ như $\vt{AA}$, $\vt{BB}$, \dots gọi là các \emph{vectơ-không}.
+  \item Ta quy ước vectơ-không có độ dài là $0$, cùng hướng (và vì vậy cùng phương) với mọi vectơ. Do đó, các vectơ-không đều bằng nhau và được kí hiệu chung là $\vec0$.
+\end{itemize}
+\end{chuy}
+
+\begin{dinhnghia}[Tổng của hai vectơ]
+\begin{minipage}[c]{.66\linewidth}
+Trong không gian, cho hai vectơ $\vec a$ và $\vec b$. Lấy một điểm $A$ bất kì và các điểm $B$, $C$ sao cho $\vt{AB}=\vec a$, $\vt{BC}=\vec b$. Khi đó, vectơ $\vt{AC}$ được gọi là \textbf{tổng của hai vectơ} $\vec a$ và $\vec b$, kí hiệu là $\vec a+\vec b$.
+
+Trong không gian, phép lấy tổng của hai vectơ được gọi là \textbf{phép cộng vectơ}.
+\end{minipage}\hfill
+\begin{minipage}[c]{.3\linewidth}\centering
+\begin{tikzpicture}[font=\small,scale=.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (2,.5); \coordinate (C) at (1.4,2);
+  \draw[vecto,dcchinh] (A)--(B) node[midway,below]{$\vec a$};
+  \draw[vecto,dcchinh] (B)--(C) node[midway,right]{$\vec b$};
+  \draw[vecto,dcnhan] (A)--(C) node[midway,left]{$\vec a+\vec b$};
+  \node[below left] at (A){$A$}; \node[right] at (B){$B$}; \node[above] at (C){$C$};
+\end{tikzpicture}
+\end{minipage}
+\end{dinhnghia}
+
+\begin{nhanxet}
+Quy tắc ba điểm và quy tắc hình bình hành trong mặt phẳng vẫn đúng trong không gian:
+\begin{itemize}
+  \item Nếu $A$, $B$, $C$ là ba điểm bất kì thì $\vt{AB}+\vt{BC}=\vt{AC}$;
+  \item Nếu $ABCD$ là hình bình hành thì $\vt{AB}+\vt{AD}=\vt{AC}$.
+\end{itemize}
+Phép cộng vectơ trong không gian có các tính chất: \emph{giao hoán} $\vec a+\vec b=\vec b+\vec a$; \emph{kết hợp} $(\vec a+\vec b)+\vec c=\vec a+(\vec b+\vec c)$; \emph{cộng với vectơ $\vec0$}: $\vec a+\vec0=\vec0+\vec a=\vec a$. Từ tính chất kết hợp, ta có thể viết tổng của ba vectơ $\vec a$, $\vec b$, $\vec c$ là $\vec a+\vec b+\vec c$ mà không cần sử dụng các dấu ngoặc. Tương tự đối với tổng của nhiều vectơ trong không gian.
+\end{nhanxet}
+
+\begin{dinhli}[Quy tắc hình hộp]
+\begin{minipage}[c]{.6\linewidth}
+Cho hình hộp $ABCD.A'B'C'D'$. Khi đó, ta có
+\[\vt{AB}+\vt{AD}+\vt{AA'}=\vt{AC'}.\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.62,font=\small,line join=round]
+\draw[an] (-1.364,-1.056)--(0.000,0.000);
+\draw[dcdam,line width=.7pt] (-1.364,-1.056)--(2.036,-1.056);
+\draw[dcdam,line width=.7pt] (2.036,-1.056)--(3.400,0.000);
+\draw[an] (3.400,0.000)--(0.000,0.000);
+\draw[dcdam,line width=.7pt] (-1.364,1.344)--(0.000,2.400);
+\draw[dcdam,line width=.7pt] (-1.364,1.344)--(2.036,1.344);
+\draw[dcdam,line width=.7pt] (2.036,1.344)--(3.400,2.400);
+\draw[dcdam,line width=.7pt] (3.400,2.400)--(0.000,2.400);
+\draw[dcdam,line width=.7pt] (-1.364,-1.056)--(-1.364,1.344);
+\draw[an] (0.000,0.000)--(0.000,2.400);
+\draw[dcdam,line width=.7pt] (2.036,-1.056)--(2.036,1.344);
+\draw[dcdam,line width=.7pt] (3.400,0.000)--(3.400,2.400);
+\draw[vecto,dcchinh] (-1.364,-1.056)--(2.036,-1.056);
+\draw[vecto,dcchinh] (-1.364,-1.056)--(-1.364,1.344);
+\draw[vecto,dcchinh,dashed] (-1.364,-1.056)--(0.000,0.000);
+\draw[vecto,dcnhan,dashed,line width=1.1pt] (-1.364,-1.056)--(3.400,2.400);
+\node[below left] at (-1.364,-1.056){$A$};
+\node[below right] at (2.036,-1.056){$B$};
+\node[right] at (3.400,0.000){$C$};
+\node[above left] at (0.000,0.000){$D$};
+\node[left] at (-1.364,1.344){$A'$};
+\node[below right] at (2.036,1.344){$B'$};
+\node[above right] at (3.400,2.400){$C'$};
+\node[above] at (0.000,2.400){$D'$};
+\end{tikzpicture}
+\end{minipage}
+\end{dinhli}
+
+\begin{dinhnghia}[Vectơ đối -- Hiệu của hai vectơ]
+\begin{itemize}
+  \item Trong không gian, vectơ có cùng độ dài và ngược hướng với vectơ $\vec a$ được gọi là \textbf{vectơ đối} của vectơ $\vec a$, kí hiệu là $-\vec a$.
+  \item Vectơ $\vec a+(-\vec b)$ được gọi là \textbf{hiệu của hai vectơ} $\vec a$ và $\vec b$ và kí hiệu là $\vec a-\vec b$. Trong không gian, phép lấy hiệu của hai vectơ được gọi là \textbf{phép trừ vectơ}.
+\end{itemize}
+\end{dinhnghia}
+
+\begin{chuy}
+\begin{itemize}
+  \item Hai vectơ là đối nhau nếu và chỉ nếu tổng của chúng bằng $\vec0$.
+  \item Vectơ $\vt{BA}$ là một vectơ đối của vectơ $\vt{AB}$. Vectơ $\vec0$ được coi là vectơ đối của chính nó.
+  \item \emph{Nhận xét.} Với ba điểm $O$, $A$, $B$ bất kì trong không gian, ta có $\vt{OB}-\vt{OA}=\vt{AB}$.
+\end{itemize}
+\end{chuy}
+
+\begin{dinhnghia}[Tích của một số với một vectơ]
+Trong không gian, tích của một số thực $k\ne0$ với một vectơ $\vec a\ne\vec0$ là một vectơ, kí hiệu là $k\vec a$, được xác định như sau:
+\begin{itemize}
+  \item Cùng hướng với vectơ $\vec a$ nếu $k>0$; ngược hướng với vectơ $\vec a$ nếu $k<0$;
+  \item Có độ dài bằng $|k|\cdot|\vec a|$.
+\end{itemize}
+Trong không gian, phép lấy tích của một số với một vectơ được gọi là \textbf{phép nhân một số với một vectơ}.
+\end{dinhnghia}
+
+\begin{chuy}
+\begin{itemize}
+  \item Quy ước $0\vec a=\vec0$ và $k\vec0=\vec0$. Nếu $k\vec a=\vec0$ thì $k=0$ hoặc $\vec a=\vec0$.
+  \item Trong không gian, điều kiện cần và đủ để hai vectơ $\vec a$ và $\vec b$ ($\vec b\ne\vec0$) cùng phương là có một số thực $k$ sao cho $\vec a=k\vec b$.
+  \item Tính chất: $h(k\vec a)=(hk)\vec a$;\ \ $(h+k)\vec a=h\vec a+k\vec a$;\ \ $k(\vec a+\vec b)=k\vec a+k\vec b$;\ \ $1\vec a=\vec a$;\ \ $(-1)\vec a=-\vec a$.
+  \item Nếu $G$ là trọng tâm của tam giác $ABC$ thì với điểm $O$ tuỳ ý, ta có $\vt{OA}+\vt{OB}+\vt{OC}=3\vt{OG}$.
+\end{itemize}
+\end{chuy}
+
+\begin{dinhnghia}[Góc giữa hai vectơ]
+\begin{minipage}[c]{.68\linewidth}
+Trong không gian, cho hai vectơ $\vec a$, $\vec b$ khác $\vec0$. Lấy một điểm $O$ bất kì và gọi $A$, $B$ là hai điểm sao cho $\vt{OA}=\vec a$, $\vt{OB}=\vec b$. Khi đó, góc $\widehat{AOB}$ ($0^\circ\le\widehat{AOB}\le180^\circ$) được gọi là \textbf{góc giữa hai vectơ} $\vec a$ và $\vec b$, kí hiệu là $(\vec a,\vec b)$.
+
+Nếu góc giữa hai vectơ $\vec a$ và $\vec b$ là $90^\circ$ thì ta nói hai vectơ $\vec a$ và $\vec b$ vuông góc với nhau và kí hiệu là $\vec a\perp\vec b$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+  \coordinate (O) at (0,0); \coordinate (A) at (2.2,0); \coordinate (B) at (1.3,1.4);
+  \draw[vecto,dcchinh] (O)--(A) node[midway,below]{$\vec a$};
+  \draw[vecto,dcnhan] (O)--(B) node[midway,above left]{$\vec b$};
+  \draw[dcdam] (.5,0) arc (0:47:.5); \node[font=\scriptsize] at (.75,.28){$\alpha$};
+  \node[left] at (O){$O$}; \node[right] at (A){$A$}; \node[above] at (B){$B$};
+\end{tikzpicture}
+\end{minipage}
+\end{dinhnghia}
+
+\begin{chuy}
+\begin{itemize}
+  \item Để xác định góc giữa hai vectơ $\vt{AB}$ và $\vt{CD}$ trong không gian ta có thể lấy điểm $E$ sao cho $\vt{AE}=\vt{CD}$, khi đó $\big(\vt{AB},\vt{CD}\big)=\widehat{BAE}$.
+  \item Quy ước góc giữa một vectơ bất kì và $\vec0$ có thể nhận một giá trị tuỳ ý từ $0^\circ$ đến $180^\circ$.
+\end{itemize}
+\end{chuy}
+
+\begin{dinhnghia}[Tích vô hướng của hai vectơ]
+Trong không gian, cho hai vectơ $\vec a$, $\vec b$ đều khác $\vec0$. \textbf{Tích vô hướng} của hai vectơ $\vec a$ và $\vec b$ là một số, kí hiệu là $\vec a\cdot\vec b$, được xác định bởi công thức:
+\[\vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cdot\cos(\vec a,\vec b).\]
+\end{dinhnghia}
+
+\begin{chuy}
+\begin{itemize}
+  \item Quy ước nếu $\vec a=\vec0$ hoặc $\vec b=\vec0$ thì $\vec a\cdot\vec b=0$.
+  \item Cho hai vectơ $\vec a$, $\vec b$ đều khác $\vec0$. Khi đó: $\vec a\perp\vec b\Leftrightarrow\vec a\cdot\vec b=0$.
+  \item Với mọi vectơ $\vec a$, ta có $\vec a^{\,2}=|\vec a|^2$.
+  \item Nếu $\vec a$, $\vec b$ là hai vectơ khác $\vec0$ thì $\cos(\vec a,\vec b)=\dfrac{\vec a\cdot\vec b}{|\vec a|\cdot|\vec b|}$.
+  \item \emph{Tính chất:} $\vec a\cdot\vec b=\vec b\cdot\vec a$;\ \ $k(\vec a\cdot\vec b)=(k\vec a)\cdot\vec b=\vec a\cdot(k\vec b)$;\ \ $\vec a\cdot(\vec b+\vec c)=\vec a\cdot\vec b+\vec a\cdot\vec c$.
+\end{itemize}
+\end{chuy}
+
+%% ------------------------------------------------ VÍ DỤ
+\viduminhhoa
+\subsubsection{Biểu diễn vectơ, chứng minh đẳng thức vectơ}
+\begin{vidu}
+Cho tứ diện $ABCD$, $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$. Chứng minh $\vt{MN}=\dfrac12\left(\vt{AD}+\vt{BC}\right)$.
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[line width=.7pt] (0.000,0.000)--(1.170,-1.092);
+\draw[line width=.7pt] (1.170,-1.092)--(4.200,0.000);
+\draw[dashed] (0.000,0.000)--(4.200,0.000);
+\draw[line width=.7pt] (1.480,2.832)--(0.000,0.000);
+\draw[line width=.7pt] (1.480,2.832)--(1.170,-1.092);
+\draw[line width=.7pt] (1.480,2.832)--(4.200,0.000);
+\draw[dashed] (0.740,1.416)--(2.685,-0.546);
+\fill (0.740,1.416) circle (.045) node[left]{$M$}; \fill (2.685,-0.546) circle (.045) node[below right]{$N$};
+\node[above] at (1.480,2.832){$A$};
+\node[left] at (0.000,0.000){$B$};
+\node[below] at (1.170,-1.092){$C$};
+\node[right] at (4.200,0.000){$D$};
+\end{tikzpicture}}
+\begin{loigiai}
+\giai $\vt{MN}=\vt{MA}+\vt{AD}+\vt{DN}$ và $\vt{MN}=\vt{MB}+\vt{BC}+\vt{CN}$. Cộng vế theo vế, chú ý $\vt{MA}+\vt{MB}=\vec0$, $\vt{DN}+\vt{CN}=\vec0$, ta được $2\vt{MN}=\vt{AD}+\vt{BC}$.
+\end{loigiai}
+\end{vidu}
+\begin{vidu}
+Cho hình hộp $ABCD.A'B'C'D'$, đặt $\vt{AB}=\vec a$, $\vt{AD}=\vec b$, $\vt{AA'}=\vec c$. Gọi $M$ là trung điểm của $CC'$. Biểu diễn $\vt{AM}$ theo $\vec a,\vec b,\vec c$.
+\begin{loigiai}
+\giai $\vt{AM}=\vt{AC}+\vt{CM}=(\vt{AB}+\vt{AD})+\dfrac12\vt{CC'}=\vec a+\vec b+\dfrac12\vec c$.
+\end{loigiai}
+\end{vidu}
+\subsubsection{Tính tích vô hướng, góc giữa hai vectơ}
+\begin{vidu}
+Cho tứ diện đều $ABCD$ cạnh $a$. Tính $\vt{AB}\cdot\vt{AC}$ và $\vt{AB}\cdot\vt{CD}$.
+\begin{loigiai}
+\giai $\vt{AB}\cdot\vt{AC}=a\cdot a\cdot\cos60^\circ=\dfrac{a^2}{2}$. $\vt{AB}\cdot\vt{CD}=\vt{AB}\cdot(\vt{AD}-\vt{AC})=\dfrac{a^2}2-\dfrac{a^2}2=0$, nên $AB\perp CD$.
+\end{loigiai}
+\end{vidu}
+\begin{vidu}
+Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính góc giữa hai vectơ $\vt{AB'}$ và $\vt{AC}$.
+\begin{loigiai}
+\giai Đặt $\vt{AB}=\vec a$, $\vt{AD}=\vec b$, $\vt{AA'}=\vec c$ (đôi một vuông góc, độ dài $a$). $\vt{AB'}=\vec a+\vec c$, $\vt{AC}=\vec a+\vec b$ nên $\vt{AB'}\cdot\vt{AC}=\vec a^{\,2}=a^2$. Mà $AB'=AC=a\sqrt2$ nên $\cos(\vt{AB'},\vt{AC})=\dfrac{a^2}{2a^2}=\dfrac12$, góc bằng $60^\circ$ (tam giác $AB'C$ đều).
+\end{loigiai}
+\end{vidu}
+\subsubsection{Vận dụng vectơ vào vật lí}
+\begin{vidu}
+Một lực $\vec F$ có độ lớn $50$ N kéo một vật dịch chuyển một đoạn $10$ m theo vectơ $\vec d$, góc giữa $\vec F$ và $\vec d$ là $60^\circ$. Tính công sinh ra.
+\begin{loigiai}
+\giai $A=\vec F\cdot\vec d=50\cdot10\cdot\cos60^\circ=250$ (J).
+\end{loigiai}
+\end{vidu}
+
+\begin{viduds}
+Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $1$.
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed] (-1.224,-0.918)--(0.000,0.000);
+\draw[line width=.7pt] (-1.224,-0.918)--(0.816,-0.918);
+\draw[line width=.7pt] (0.816,-0.918)--(2.040,0.000);
+\draw[dashed] (2.040,0.000)--(0.000,0.000);
+\draw[line width=.7pt] (-1.224,1.122)--(0.000,2.040);
+\draw[line width=.7pt] (-1.224,1.122)--(0.816,1.122);
+\draw[line width=.7pt] (0.816,1.122)--(2.040,2.040);
+\draw[line width=.7pt] (2.040,2.040)--(0.000,2.040);
+\draw[line width=.7pt] (-1.224,-0.918)--(-1.224,1.122);
+\draw[dashed] (0.000,0.000)--(0.000,2.040);
+\draw[line width=.7pt] (0.816,-0.918)--(0.816,1.122);
+\draw[line width=.7pt] (2.040,0.000)--(2.040,2.040);
+\node[below left] at (-1.224,-0.918){$A$};
+\node[below right] at (0.816,-0.918){$B$};
+\node[right] at (2.040,0.000){$C$};
+\node[above left] at (0.000,0.000){$D$};
+\node[left] at (-1.224,1.122){$A'$};
+\node[below right] at (0.816,1.122){$B'$};
+\node[above right] at (2.040,2.040){$C'$};
+\node[above] at (0.000,2.040){$D'$};
+\end{tikzpicture}}
+\begin{dungsai}
+  \y $\vt{AB}+\vt{AD}+\vt{AA'}=\vt{AC'}$. \oDS
+  \y $|\vt{AC'}|=\sqrt3$. \oDS
+  \y $\vt{AB}\cdot\vt{A'C'}=1$. \oDS
+  \y Góc giữa hai vectơ $\vt{AD}$ và $\vt{C'B'}$ bằng $0^\circ$. \oDS
+\end{dungsai}
+\begin{loigiai}
+\tuduy Mỗi ý quy về \emph{một} kĩ năng: a) quy tắc hình hộp; b) độ dài đường chéo hình lập phương; c) dời $\vt{A'C'}$ về $\vt{AC}$ rồi dùng định nghĩa; d) dời vectơ phải \emph{giữ nguyên hướng} -- đây là bẫy thường gặp.
+\giai a) \textbf{Đúng}. b) \textbf{Đúng}. c) \textbf{Đúng}: $\vt{AB}\cdot\vt{AC}=1\cdot\sqrt2\cdot\cos45^\circ=1$. d) \textbf{Sai}: $\vt{C'B'}=\vt{DA}=-\vt{AD}$ nên góc bằng $180^\circ$.
+\end{loigiai}
+\end{viduds}
+
+\subsubsection{Bài toán thực tế}
+\begin{vidu}
+Một chiếc đèn chùm treo có khối lượng $m=5$ kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích $SA$, $SB$, $SC$, $SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều, móc treo $S$ gắn trên trần nhà và $\widehat{ASC}=60^\circ$. Biết trọng lượng của đèn được phân bố đều cho bốn đoạn xích, lấy gia tốc trọng trường $g=10$ m/s$^2$. Tìm độ lớn lực căng của mỗi đoạn xích (làm tròn kết quả đến hàng phần trăm).
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[line width=.7pt] (-1.922,-0.620)--(0.558,-0.620);
+\draw[line width=.7pt] (0.558,-0.620)--(1.922,0.620);
+\draw[dashed] (1.922,0.620)--(-0.558,0.620);
+\draw[dashed] (-1.922,-0.620)--(-0.558,0.620);
+\draw[line width=.7pt] (-1.922,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (0.558,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (1.922,0.620)--(0.000,2.356);
+\draw[dashed] (-0.558,0.620)--(0.000,2.356);
+\fill[pattern=north east lines] (-1.200,2.706) rectangle (1.200,2.906); \draw[thick] (-1.200,2.706)--(1.200,2.706);
+\draw (0.000,2.356)--(0.000,2.706);
+\draw[dashed] (0.000,2.356)--(0.000,0.000); \fill (0.000,0.000) circle (.04);
+\draw[dashed] (-1.922,-0.620)--(1.922,0.620);
+\draw (-1.922,-0.620)--(-1.922,-0.840); \shade[ball color=yellow!50] (-1.922,-0.940) circle (.1);
+\draw (0.558,-0.620)--(0.558,-0.840); \shade[ball color=yellow!50] (0.558,-0.940) circle (.1);
+\draw (1.922,0.620)--(1.922,0.400); \shade[ball color=yellow!50] (1.922,0.300) circle (.1);
+\node[right=3pt] at (0.000,2.356){$S$};
+\node[left] at (-1.922,-0.620){$A$};
+\node[right] at (0.558,-0.620){$B$};
+\node[right] at (1.922,0.620){$C$};
+\node[left] at (-0.558,0.620){$D$};
+\node[below right] at (0.000,0.000){$O$};
+\end{tikzpicture}}
+\begin{loigiai}
+\tuduy Bốn lực căng $\vec F_1$, $\vec F_2$, $\vec F_3$, $\vec F_4$ có cùng độ lớn $T$, hướng theo $\vt{AS}$, $\vt{BS}$, $\vt{CS}$, $\vt{DS}$. Đèn đứng yên nên tổng bốn lực căng cân bằng với trọng lực $\vec P$.
+\giai Gọi $O$ là tâm đĩa đèn. Tam giác $SAC$ cân tại $S$ có $\widehat{ASC}=60^\circ$ nên mỗi đoạn xích hợp với $SO$ (phương thẳng đứng) góc $30^\circ$. Hình bình hành dựng trên $\vec F_1$, $\vec F_3$ là hình thoi có đường chéo nằm trên $SO$, nên $|\vec F_1+\vec F_3|=2T\cos30^\circ=T\sqrt3$; tương tự $|\vec F_2+\vec F_4|=T\sqrt3$, cùng hướng thẳng đứng lên trên. Do đó $2T\sqrt3=P=mg=50$, suy ra $T=\dfrac{25\sqrt3}{3}\approx14{,}43$ (N).
+\end{loigiai}
+\end{vidu}
+\begin{vidu}
+Một vật nhỏ đặt tại điểm $O$ chịu tác dụng của ba lực $\vec F_1$, $\vec F_2$, $\vec F_3$ có giá đôi một vuông góc với nhau và có độ lớn lần lượt là $20$ N, $30$ N, $60$ N. Tìm độ lớn của hợp lực $\vec F$ và côsin của góc giữa hợp lực $\vec F$ với lực $\vec F_3$ (làm tròn kết quả đến hàng phần trăm).
+\hinh{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed,gray] (-0.935,-0.714)--(1.665,-0.714)--(2.600,0.000) (-0.935,-0.714)--(-0.935,1.286)--(0.000,2.000) (2.600,0.000)--(2.600,2.000)--(0.000,2.000) (1.665,-0.714)--(1.665,1.286) (-0.935,1.286)--(1.665,1.286) (2.600,2.000)--(1.665,1.286);
+\draw[->,very thick] (0.000,0.000)--(-0.935,-0.714) node[below left]{$\vec F_1$};
+\draw[->,very thick] (0.000,0.000)--(2.600,0.000) node[below]{$\vec F_2$};
+\draw[->,very thick] (0.000,0.000)--(0.000,2.000) node[left]{$\vec F_3$};
+\draw[->,very thick,dcnhan] (0.000,0.000)--(1.665,1.286) node[above right]{$\vec F$};
+\filldraw[fill=gray!40] (0.000,0.000) circle (.08) node[left=2pt]{$O$};
+\end{tikzpicture}}
+\begin{loigiai}
+\tuduy Dựng hình hộp chữ nhật có ba cạnh xuất phát từ $O$ biểu diễn ba lực; theo quy tắc hình hộp, hợp lực là đường chéo của hình hộp đó.
+\giai $|\vec F|=\sqrt{20^2+30^2+60^2}=70$ (N). Vì $\vec F_1\perp\vec F_3$, $\vec F_2\perp\vec F_3$ nên $\vec F\cdot\vec F_3=|\vec F_3|^2=3600$, do đó $\cos(\vec F,\vec F_3)=\dfrac{3600}{70\cdot60}=\dfrac67\approx0{,}86$.
+\end{loigiai}
+\end{vidu}
+\begin{vidu}
+Một flycam giao hàng đang bay thẳng đều theo phương ngang. Chọn hệ trục toạ độ $Oxyz$ gắn với flycam, trục $Oz$ hướng thẳng đứng lên trên, đơn vị trên các trục là niutơn. Flycam (cùng gói hàng) chịu tác dụng của ba lực: trọng lực $\vec P=(0;0;-20)$, lực cản của không khí $\vec F_2=(-4;3;0)$ và lực nâng $\vec F_1$ do các cánh quạt tạo ra. Vì flycam chuyển động thẳng đều nên tổng ba lực bằng $\vec 0$. Tìm độ lớn của lực nâng $\vec F_1$ (làm tròn kết quả đến hàng phần trăm).
+\hinh{\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\filldraw[fill=gray!30] (-.6,-.15) rectangle (.6,.15);
+\draw[thick] (-.6,.05)--(-1.1,.25) (.6,.05)--(1.1,.25); \draw[thick] (-1.45,.3)--(-.75,.3) (.75,.3)--(1.45,.3);
+\filldraw[fill=gray!15] (-.25,-.15) rectangle (.25,-.55); \node[font=\tiny] at (0,-.35){hàng};
+\draw[->,very thick] (0,.15)--(.5,1.9) node[above]{$\vec F_1$ (lực nâng)};
+\draw[->,very thick] (0,-.55)--(0,-1.6) node[below]{$\vec P$ (trọng lực)};
+\draw[->,very thick] (-.6,0)--(-1.9,-.4) node[left]{$\vec F_2$ (lực cản)};
+\end{tikzpicture}}
+\begin{loigiai}
+\giai $\vec F_1+\vec F_2+\vec P=\vec0\Rightarrow\vec F_1=-\vec F_2-\vec P=(4;-3;20)$. Do đó $|\vec F_1|=\sqrt{16+9+400}=5\sqrt{17}\approx20{,}62$ (N).
+\end{loigiai}
+\end{vidu}
+\begin{viduds}
+Thầy giáo muốn căng một sợi dây đèn trang trí thẳng từ góc sàn $A$ đến góc trần $C'$ của một hội trường có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=12$ m, $AD=4$ m và chiều cao $AA'=3$ m (mặt $ABCD$ là sàn nhà).
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed] (-1.020,-0.765)--(0.000,0.000);
+\draw[line width=.7pt] (-1.020,-0.765)--(2.890,-0.765);
+\draw[line width=.7pt] (2.890,-0.765)--(3.910,0.000);
+\draw[dashed] (3.910,0.000)--(0.000,0.000);
+\draw[line width=.7pt] (-1.020,1.275)--(0.000,2.040);
+\draw[line width=.7pt] (-1.020,1.275)--(2.890,1.275);
+\draw[line width=.7pt] (2.890,1.275)--(3.910,2.040);
+\draw[line width=.7pt] (3.910,2.040)--(0.000,2.040);
+\draw[line width=.7pt] (-1.020,-0.765)--(-1.020,1.275);
+\draw[dashed] (0.000,0.000)--(0.000,2.040);
+\draw[line width=.7pt] (2.890,-0.765)--(2.890,1.275);
+\draw[line width=.7pt] (3.910,0.000)--(3.910,2.040);
+\node[below left] at (-1.020,-0.765){$A$};
+\node[below right] at (2.890,-0.765){$B$};
+\node[right] at (3.910,0.000){$C$};
+\node[above left] at (0.000,0.000){$D$};
+\node[left] at (-1.020,1.275){$A'$};
+\node[below right] at (2.890,1.275){$B'$};
+\node[above right] at (3.910,2.040){$C'$};
+\node[above] at (0.000,2.040){$D'$};
+
+\draw[dashed,very thick] (-1.020,-0.765)--(3.910,2.040) node[pos=.55,above left,font=\scriptsize]{dây};
+\end{tikzpicture}}
+\begin{dungsai}
+  \y $\vt{AC'}=\vt{AB}+\vt{AD}+\vt{AA'}$. \oDS
+  \y Sợi dây cần dùng dài $13$ m. \oDS
+  \y $\vt{AB}\cdot\vt{AC'}=144$. \oDS
+  \y Góc giữa hai vectơ $\vt{AC'}$ và $\vt{AB}$ nhỏ hơn $20^\circ$. \oDS
+\end{dungsai}
+\begin{loigiai}
+\tuduy Ba vectơ $\vt{AB}$, $\vt{AD}$, $\vt{AA'}$ đôi một vuông góc; mọi tích vô hướng chéo đều bằng $0$.
+\giai a) \textbf{Đúng} (quy tắc hình hộp). b) \textbf{Đúng}: $AC'=\sqrt{12^2+4^2+3^2}=13$. c) \textbf{Đúng}: $\vt{AB}\cdot(\vt{AB}+\vt{AD}+\vt{AA'})=AB^2=144$. d) \textbf{Sai}: $\cos(\vt{AC'},\vt{AB})=\dfrac{144}{13\cdot12}=\dfrac{12}{13}$, góc xấp xỉ $22{,}6^\circ$.
+\end{loigiai}
+\end{viduds}
+
+%% ------------------------------------------------ BÀI TẬP
+\luyentap
+\phanbt{Trắc nghiệm nhiều phương án lựa chọn}
+\begin{bai}Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\vt{AB}+\vt{AD}+\vt{AA'}$ bằng
+\pa{$\vt{AC}$}{$\vt{AC'}$}{$\vt{BD'}$}{$\vt{CA'}$}\dapso{B. Quy tắc hình hộp.}\end{bai}
+\begin{bai}Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tích vô hướng $\vt{AB}\cdot\vt{A'C'}$ bằng
+\pa{$a^2\sqrt2$}{$0$}{$\dfrac{a^2}{2}$}{$a^2$}\dapso{D. $\vt{A'C'}=\vt{AC}$, $a\cdot a\sqrt2\cdot\cos45^\circ=a^2$.}\end{bai}
+\begin{bai}Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai vectơ $\vt{AB}$ và $\vt{A'D'}$ bằng
+\pa{$45^\circ$}{$60^\circ$}{$90^\circ$}{$0^\circ$}\dapso{C. $\vt{A'D'}=\vt{AD}$.}\end{bai}
+\begin{bai}Cho tứ diện $ABCD$, $G$ là trọng tâm tam giác $BCD$. Vectơ $\vt{AB}+\vt{AC}+\vt{AD}$ bằng
+\pa{$3\vt{AG}$}{$\vt{AG}$}{$2\vt{AG}$}{$4\vt{AG}$}\dapso{A. Chèn điểm $G$ và dùng $\vt{GB}+\vt{GC}+\vt{GD}=\vec0$.}\end{bai}
+\begin{bai}Cho hình hộp $ABCD.A'B'C'D'$. Vectơ nào dưới đây bằng vectơ $\vt{AB}$?
+\pa{$\vt{C'D'}$}{$\vt{BA}$}{$\vt{D'C'}$}{$\vt{A'D'}$}\dapso{C. $\vt{D'C'}=\vt{DC}=\vt{AB}$.}\end{bai}
+\begin{bai}Cho tứ diện $ABCD$ có $AB=AC=AD=a$, $\widehat{BAC}=\widehat{BAD}=60^\circ$, $\widehat{CAD}=90^\circ$. Tích vô hướng $\vt{AC}\cdot\vt{BD}$ bằng
+\pa{$\dfrac{a^2}{2}$}{$-\dfrac{a^2}{2}$}{$0$}{$a^2$}\dapso{B. $\vt{AC}\cdot(\vt{AD}-\vt{AB})=0-\dfrac{a^2}2$.}\end{bai}
+\begin{bai}Hai bạn Minh và Khang cùng kéo một thùng hàng bằng hai sợi dây. Lực kéo của Minh có độ lớn $30$ N, lực kéo của Khang có độ lớn $40$ N và hai sợi dây hợp với nhau một góc $60^\circ$. Độ lớn hợp lực tác dụng lên thùng hàng bằng
+\hinh{\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\fill (0,0) circle (.06); \draw[->,very thick] (0,0)--(2.6,0) node[below]{$\vec F_1$}; \draw[->,very thick] (0,0)--(1.5,2.6) node[left]{$\vec F_2$};
+\draw[->,dashed,thick,dcnhan] (0,0)--(4.1,2.6) node[right]{$\vec F_1+\vec F_2$}; \draw[dashed,gray] (2.6,0)--(4.1,2.6)--(1.5,2.6); \draw (.6,0) arc (0:60:.6); \node at (.85,.4){$60^\circ$};
+\end{tikzpicture}}
+\pa{$10\sqrt{13}$ N}{$50$ N}{$70$ N}{$10\sqrt{37}$ N}
+\dapso{D. $|\vec F_1+\vec F_2|^2=30^2+40^2+2\cdot30\cdot40\cdot\cos60^\circ=3700$.}\end{bai}
+\begin{bai}Một chiếc đèn chùm có trọng lượng $40$ N được treo bởi bốn đoạn xích $SA$, $SB$, $SC$, $SD$ có độ dài bằng nhau, $S.ABCD$ là hình chóp tứ giác đều và mỗi đoạn xích hợp với phương thẳng đứng một góc $30^\circ$. Độ lớn lực căng của mỗi đoạn xích bằng
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[line width=.7pt] (-1.922,-0.620)--(0.558,-0.620);
+\draw[line width=.7pt] (0.558,-0.620)--(1.922,0.620);
+\draw[dashed] (1.922,0.620)--(-0.558,0.620);
+\draw[dashed] (-1.922,-0.620)--(-0.558,0.620);
+\draw[line width=.7pt] (-1.922,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (0.558,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (1.922,0.620)--(0.000,2.356);
+\draw[dashed] (-0.558,0.620)--(0.000,2.356);
+\fill[pattern=north east lines] (-1.200,2.706) rectangle (1.200,2.906); \draw[thick] (-1.200,2.706)--(1.200,2.706);
+\draw (0.000,2.356)--(0.000,2.706);
+\draw[dashed] (0.000,2.356)--(0.000,0.000); \fill (0.000,0.000) circle (.04);
+\draw[dashed] (-1.922,-0.620)--(1.922,0.620);
+\draw (-1.922,-0.620)--(-1.922,-0.840); \shade[ball color=yellow!50] (-1.922,-0.940) circle (.1);
+\draw (0.558,-0.620)--(0.558,-0.840); \shade[ball color=yellow!50] (0.558,-0.940) circle (.1);
+\draw (1.922,0.620)--(1.922,0.400); \shade[ball color=yellow!50] (1.922,0.300) circle (.1);
+\node[right=3pt] at (0.000,2.356){$S$};
+\node[left] at (-1.922,-0.620){$A$};
+\node[right] at (0.558,-0.620){$B$};
+\node[right] at (1.922,0.620){$C$};
+\node[left] at (-0.558,0.620){$D$};
+\node[below right] at (0.000,0.000){$O$};
+\end{tikzpicture}}
+\pa{$\dfrac{20\sqrt3}{3}$ N}{$10\sqrt3$ N}{$10$ N}{$20$ N}
+\dapso{A. Tổng thành phần thẳng đứng của bốn lực căng bằng trọng lượng: $4T\cos30^\circ=40\Rightarrow T=\dfrac{20}{\sqrt3}$.}\end{bai}
+\begin{bai}Một công nhân kéo một chiếc xe goòng chở than bằng sợi dây cáp với lực $\vec F$ có độ lớn $200$ N, sợi cáp hợp với hướng chuyển động của xe một góc $30^\circ$. Khi xe đi được $20$ m, công của lực $\vec F$ bằng
+\hinh{\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\fill[pattern=north east lines] (-.3,-.15) rectangle (5,0); \draw[thick] (-.3,0)--(5,0);
+\filldraw[fill=gray!30] (0,0) rectangle (1.2,.8); \node[font=\tiny] at (.6,.4){xe goòng};
+\draw[->,very thick] (1.2,.6)--(2.8,1.6) node[above]{$\vec F$};
+\draw[dashed] (1.2,.6)--(2.6,.6); \draw (1.75,.6) arc (0:32:.55); \node at (2.05,.78){$30^\circ$};
+\draw[->,thick] (.6,-.45)--(4,-.45) node[below,midway]{$\vec d$};
+\end{tikzpicture}}
+\pa{$4\,000$ J}{$2\,000\sqrt3$ J}{$2\,000$ J}{$4\,000\sqrt3$ J}
+\dapso{B. $A=200\cdot20\cdot\cos30^\circ=2\,000\sqrt3$ (J).}\end{bai}
+\begin{bai}Một phòng học có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=5$ m, $AD=4$ m, $AA'=3$ m. Độ dài của vectơ $\vt{AB}+\vt{AD}+\vt{AA'}$ bằng
+\pa{$12$ m}{$5$ m}{$5\sqrt2$ m}{$7$ m}
+\dapso{C. Vectơ đó bằng $\vt{AC'}$, $AC'=\sqrt{25+16+9}=5\sqrt2$.}\end{bai}
+
+\phanbt{Trắc nghiệm đúng/sai}
+\begin{bai}Cho tứ diện $ABCD$; $M$, $N$ lần lượt là trung điểm của $AB$, $CD$; $G$ là trọng tâm tứ diện.
+\begin{dungsai}
+  \y $\vt{MN}=\dfrac12\left(\vt{AD}+\vt{BC}\right)$. \oDS
+  \y $\vt{AC}+\vt{BD}=\vt{AD}+\vt{BC}$. \oDS
+  \y $\vt{GA}+\vt{GB}+\vt{GC}+\vt{GD}=\vec0$. \oDS
+  \y $\vt{MN}=\vt{AD}+\vt{BC}$. \oDS
+\end{dungsai}
+\dapso{a) Đúng; b) Đúng; c) Đúng; d) Sai.}\end{bai}
+\begin{bai}Một vật nhỏ chịu tác dụng đồng thời của ba lực $\vec F_1$, $\vec F_2$, $\vec F_3$ có cùng điểm đặt, có giá đôi một vuông góc với nhau và có độ lớn lần lượt là $2$ N, $3$ N, $6$ N. Gọi $\vec F$ là hợp lực của ba lực đó.
+\hinh{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed,gray] (-0.935,-0.714)--(1.665,-0.714)--(2.600,0.000) (-0.935,-0.714)--(-0.935,1.286)--(0.000,2.000) (2.600,0.000)--(2.600,2.000)--(0.000,2.000) (1.665,-0.714)--(1.665,1.286) (-0.935,1.286)--(1.665,1.286) (2.600,2.000)--(1.665,1.286);
+\draw[->,very thick] (0.000,0.000)--(-0.935,-0.714) node[below left]{$\vec F_1$};
+\draw[->,very thick] (0.000,0.000)--(2.600,0.000) node[below]{$\vec F_2$};
+\draw[->,very thick] (0.000,0.000)--(0.000,2.000) node[left]{$\vec F_3$};
+\draw[->,very thick,dcnhan] (0.000,0.000)--(1.665,1.286) node[above right]{$\vec F$};
+\filldraw[fill=gray!40] (0.000,0.000) circle (.08) node[left=2pt]{$O$};
+\end{tikzpicture}}
+\begin{dungsai}
+  \y $|\vec F_1+\vec F_2|=5$ N. \oDS
+  \y $|\vec F|=7$ N. \oDS
+  \y $\cos(\vec F,\vec F_3)=\dfrac67$. \oDS
+  \y $|\vec F_1-\vec F_2|=\sqrt{13}$ N. \oDS
+\end{dungsai}
+\dapso{a) Sai ($\sqrt{13}$ N); b) Đúng; c) Đúng ($\vec F\cdot\vec F_3=36$); d) Đúng.}\end{bai}
+\begin{bai}Một flycam bay thẳng đều theo phương ngang. Trong hệ trục $Oxyz$ có trục $Oz$ hướng thẳng đứng lên trên (đơn vị: N), flycam chịu tác dụng của trọng lực $\vec P=(0;0;-30)$, lực cản của không khí $\vec F_2=(-6;8;0)$ và lực nâng $\vec F_1$ của các cánh quạt; tổng ba lực này bằng $\vec0$.
+\hinh{\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\filldraw[fill=gray!30] (-.6,-.15) rectangle (.6,.15);
+\draw[thick] (-.6,.05)--(-1.1,.25) (.6,.05)--(1.1,.25); \draw[thick] (-1.45,.3)--(-.75,.3) (.75,.3)--(1.45,.3);
+\filldraw[fill=gray!15] (-.25,-.15) rectangle (.25,-.55); \node[font=\tiny] at (0,-.35){hàng};
+\draw[->,very thick] (0,.15)--(.5,1.9) node[above]{$\vec F_1$ (lực nâng)};
+\draw[->,very thick] (0,-.55)--(0,-1.6) node[below]{$\vec P$ (trọng lực)};
+\draw[->,very thick] (-.6,0)--(-1.9,-.4) node[left]{$\vec F_2$ (lực cản)};
+\end{tikzpicture}}
+\begin{dungsai}
+  \y $\vec F_1+\vec F_2+\vec P=\vec0$. \oDS
+  \y $\vec F_1=(-6;8;30)$. \oDS
+  \y Độ lớn lực nâng xấp xỉ $31{,}62$ N. \oDS
+  \y Góc giữa lực nâng và phương thẳng đứng lớn hơn $20^\circ$. \oDS
+\end{dungsai}
+\dapso{a) Đúng; b) Sai ($\vec F_1=(6;-8;30)$); c) Đúng ($10\sqrt{10}$); d) Sai ($\cos=\dfrac{30}{10\sqrt{10}}$, góc $\approx18{,}4^\circ$).}\end{bai}
+\begin{bai}Một chiếc đèn chùm có khối lượng $8$ kg được treo bởi bốn đoạn xích $SA$, $SB$, $SC$, $SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều và $\widehat{ASC}=90^\circ$. Lấy $g=10$ m/s$^2$.
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[line width=.7pt] (-1.922,-0.620)--(0.558,-0.620);
+\draw[line width=.7pt] (0.558,-0.620)--(1.922,0.620);
+\draw[dashed] (1.922,0.620)--(-0.558,0.620);
+\draw[dashed] (-1.922,-0.620)--(-0.558,0.620);
+\draw[line width=.7pt] (-1.922,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (0.558,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (1.922,0.620)--(0.000,2.356);
+\draw[dashed] (-0.558,0.620)--(0.000,2.356);
+\fill[pattern=north east lines] (-1.200,2.706) rectangle (1.200,2.906); \draw[thick] (-1.200,2.706)--(1.200,2.706);
+\draw (0.000,2.356)--(0.000,2.706);
+\draw[dashed] (0.000,2.356)--(0.000,0.000); \fill (0.000,0.000) circle (.04);
+\draw[dashed] (-1.922,-0.620)--(1.922,0.620);
+\draw (-1.922,-0.620)--(-1.922,-0.840); \shade[ball color=yellow!50] (-1.922,-0.940) circle (.1);
+\draw (0.558,-0.620)--(0.558,-0.840); \shade[ball color=yellow!50] (0.558,-0.940) circle (.1);
+\draw (1.922,0.620)--(1.922,0.400); \shade[ball color=yellow!50] (1.922,0.300) circle (.1);
+\node[right=3pt] at (0.000,2.356){$S$};
+\node[left] at (-1.922,-0.620){$A$};
+\node[right] at (0.558,-0.620){$B$};
+\node[right] at (1.922,0.620){$C$};
+\node[left] at (-0.558,0.620){$D$};
+\node[below right] at (0.000,0.000){$O$};
+\end{tikzpicture}}
+\begin{dungsai}
+  \y Mỗi đoạn xích hợp với phương thẳng đứng một góc $45^\circ$. \oDS
+  \y Tổng bốn lực căng là một vectơ hướng thẳng đứng lên trên, có độ lớn $80$ N. \oDS
+  \y Lực căng của mỗi đoạn xích bằng $20$ N. \oDS
+  \y Nếu mỗi đoạn xích dài $50$ cm thì móc treo $S$ cách mặt phẳng đĩa đèn $25\sqrt2$ cm. \oDS
+\end{dungsai}
+\dapso{a) Đúng; b) Đúng; c) Sai ($4T\cos45^\circ=80\Rightarrow T=10\sqrt2$ N); d) Đúng ($SO=50\cos45^\circ$).}\end{bai}
+
+\phanbt{Trả lời ngắn}
+\begin{bai}Hai lực $\vec F_1$, $\vec F_2$ cùng tác động vào một vật, có phương vuông góc với nhau và độ lớn lần lượt là $3$ N và $4$ N. Tính độ lớn hợp lực (N).\otraloi\dapso{$5$.}\end{bai}
+\begin{bai}Cho tứ diện đều $ABCD$ cạnh bằng $2$. Tính $\vt{AB}\cdot\vt{AC}$.\otraloi\dapso{$2$.}\end{bai}
+\begin{bai}Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $2$. Tính $\vt{AC'}\cdot\vt{AB}$.\otraloi\dapso{$4$. $\vt{AC'}=\vt{AB}+\vt{AD}+\vt{AA'}$, tích vô hướng bằng $AB^2$.}\end{bai}
+\begin{bai}Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=3$, $AD=4$, $AA'=12$. Tính $\left|\vt{AB}+\vt{AD}+\vt{AA'}\right|$.\otraloi\dapso{$13$ ($=AC'=\sqrt{9+16+144}$).}\end{bai}
+\begin{bai}Ba sợi dây cùng buộc vào một chiếc móc $O$ và kéo móc theo ba phương đôi một vuông góc với các lực có độ lớn $12$ N, $16$ N và $21$ N. Tính độ lớn hợp lực tác dụng lên chiếc móc (đơn vị: N).\otraloi\dapso{$29$. $\sqrt{144+256+441}=\sqrt{841}$.}\end{bai}
+\begin{bai}Bạn An kéo một chiếc xe trượt trên mặt tuyết phẳng nằm ngang bằng một sợi dây hợp với mặt tuyết góc $30^\circ$, lực kéo có độ lớn $50$ N. Tính công của lực kéo khi xe trượt được $40$ m (đơn vị: J, làm tròn kết quả đến hàng đơn vị).
+\hinh{\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\fill[gray!15] (-.3,-.2) rectangle (5,0); \draw (-.3,0)--(5,0); \filldraw[fill=gray!40] (0,.1) rectangle (1.3,.5); \draw[thick] (-.1,.05)--(1.4,.05) to[out=0,in=-90] (1.6,.3);
+\draw[->,very thick] (1.4,.4)--(2.8,1.45) node[above]{$\vec F$}; \draw[->] (.6,-.45)--(3.6,-.45) node[midway,below]{$\vec d$};
+\end{tikzpicture}}
+\otraloi\dapso{$1732$. $A=50\cdot40\cdot\cos30^\circ=1\,000\sqrt3$.}\end{bai}
+\begin{bai}Hai tàu kéo cùng kéo một chiếc sà lan bằng hai sợi cáp. Lực kéo của mỗi tàu có độ lớn $5\,000$ N và hai sợi cáp hợp với nhau góc $60^\circ$. Tính độ lớn hợp lực tác dụng lên sà lan (đơn vị: N, làm tròn kết quả đến hàng đơn vị).\otraloi\dapso{$8660$. $|\vec F|^2=2\cdot5\,000^2+2\cdot5\,000^2\cdot\cos60^\circ=3\cdot5\,000^2$, $|\vec F|=5\,000\sqrt3$.}\end{bai}
+\phieutln
+
+\phanbt{Tự luận}
+\begin{bai}Cho tứ diện $ABCD$ có trọng tâm $G$. Chứng minh rằng với mọi điểm $M$ ta có $\vt{MA}+\vt{MB}+\vt{MC}+\vt{MD}=4\vt{MG}$.
+\dongke{6}
+\dapso{Chèn điểm $G$: $\vt{MA}=\vt{MG}+\vt{GA}$, \dots; cộng lại và dùng $\vt{GA}+\vt{GB}+\vt{GC}+\vt{GD}=\vec0$.}\end{bai}
+\begin{bai}Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính góc giữa hai vectơ $\vt{AB'}$ và $\vt{BC'}$.
+\dongke{7}
+\dapso{$\vt{AB'}=\vec a+\vec c$, $\vt{BC'}=\vec b+\vec c$ nên $\vt{AB'}\cdot\vt{BC'}=\vec c^{\,2}=a^2$; $|\vt{AB'}|=|\vt{BC'}|=a\sqrt2$; $\cos=\frac12$, góc bằng $60^\circ$.}\end{bai}
+\begin{bai}Ba sợi dây cùng buộc vào một chiếc móc treo và kéo chiếc móc bằng ba lực $\vec F_1$, $\vec F_2$, $\vec F_3$ có độ lớn lần lượt là $4$ N, $5$ N, $6$ N; góc giữa hai lực bất kì trong ba lực đó đều bằng $60^\circ$. Tính độ lớn hợp lực tác dụng lên chiếc móc (làm tròn kết quả đến hàng phần trăm).
+\dongke{7}
+\dapso{$|\vec F|^2=4^2+5^2+6^2+2(4\cdot5+5\cdot6+6\cdot4)\cos60^\circ=77+74=151$, $|\vec F|=\sqrt{151}\approx12{,}29$ N.}\end{bai}
+\begin{bai}Một lực $\vec F$ có độ lớn $30$ N làm một vật dịch chuyển $8$ m theo vectơ $\vec d$. Người ta đo được công của lực $\vec F$ là $120$ J. Tính góc giữa lực $\vec F$ và hướng dịch chuyển của vật.
+\dongke{6}
+\dapso{$120=30\cdot8\cdot\cos(\vec F,\vec d)\Rightarrow\cos(\vec F,\vec d)=\dfrac12$, góc bằng $60^\circ$.}\end{bai}
+
+\phanbt{Bài tập tự luận rèn luyện}
+\begin{bai}Cho hình hộp $ABCD.A'B'C'D'$. Trong hình học không gian, rất nhiều đẳng thức vectơ quan trọng xuất phát từ chính hình hộp này, vì vậy em hãy làm thật cẩn thận từng ý.
+\hinh{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed] (-1.188,-0.891)--(0.000,0.000);
+\draw[line width=.7pt] (-1.188,-0.891)--(1.332,-0.891);
+\draw[line width=.7pt] (1.332,-0.891)--(2.520,0.000);
+\draw[dashed] (2.520,0.000)--(0.000,0.000);
+\draw[line width=.7pt] (-1.188,1.449)--(0.000,2.340);
+\draw[line width=.7pt] (-1.188,1.449)--(1.332,1.449);
+\draw[line width=.7pt] (1.332,1.449)--(2.520,2.340);
+\draw[line width=.7pt] (2.520,2.340)--(0.000,2.340);
+\draw[line width=.7pt] (-1.188,-0.891)--(-1.188,1.449);
+\draw[dashed] (0.000,0.000)--(0.000,2.340);
+\draw[line width=.7pt] (1.332,-0.891)--(1.332,1.449);
+\draw[line width=.7pt] (2.520,0.000)--(2.520,2.340);
+\node[below left] at (-1.188,-0.891){$A$};
+\node[below right] at (1.332,-0.891){$B$};
+\node[right] at (2.520,0.000){$C$};
+\node[above left] at (0.000,0.000){$D$};
+\node[left] at (-1.188,1.449){$A'$};
+\node[below right] at (1.332,1.449){$B'$};
+\node[above right] at (2.520,2.340){$C'$};
+\node[above] at (0.000,2.340){$D'$};
+\end{tikzpicture}}
+\begin{enumerate}[label=\alph*)]
+\item Kể tên tất cả các vectơ bằng vectơ $\overrightarrow{AB}$ mà có điểm đầu, điểm cuối là đỉnh của hình hộp.
+\item Chứng minh quy tắc hình hộp: $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\overrightarrow{AC'}$.
+\item Biểu diễn $\overrightarrow{BD'}$ theo ba vectơ $\overrightarrow{AB}$, $\overrightarrow{AD}$, $\overrightarrow{AA'}$.
+\item Gọi $M$ là trung điểm của cạnh $CC'$. Biểu diễn $\overrightarrow{AM}$ theo $\overrightarrow{AB}$, $\overrightarrow{AD}$, $\overrightarrow{AA'}$.
+\item Giả sử hình hộp là hình lập phương cạnh $a$. Tính độ dài đường chéo $AC'$.
+\item Vẫn với hình lập phương cạnh $a$, tính tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC'}$.
+\end{enumerate}
+\dapso{a) $\overrightarrow{DC}$, $\overrightarrow{A'B'}$, $\overrightarrow{D'C'}$. b) $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$, $\overrightarrow{AC}+\overrightarrow{CC'}=\overrightarrow{AC'}$ và $\overrightarrow{CC'}=\overrightarrow{AA'}$. c) $\overrightarrow{BD'}=-\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}$. d) $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{AD}+\dfrac12\overrightarrow{AA'}$. e) $a\sqrt3$. f) $a^2$.}\end{bai}
+
+\begin{bai}Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$, $G$ là trung điểm của $MN$ (điểm $G$ được gọi là trọng tâm của tứ diện).
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[line width=.7pt] (0.000,0.000)--(1.170,-1.092);
+\draw[line width=.7pt] (1.170,-1.092)--(4.200,0.000);
+\draw[dashed] (0.000,0.000)--(4.200,0.000);
+\draw[line width=.7pt] (1.480,2.832)--(0.000,0.000);
+\draw[line width=.7pt] (1.480,2.832)--(1.170,-1.092);
+\draw[line width=.7pt] (1.480,2.832)--(4.200,0.000);
+\draw[dashed] (0.740,1.416)--(2.685,-0.546);
+\fill (0.740,1.416) circle (.045) node[left]{$M$}; \fill (2.685,-0.546) circle (.045) node[below right]{$N$};
+\node[above] at (1.480,2.832){$A$};
+\node[left] at (0.000,0.000){$B$};
+\node[below] at (1.170,-1.092){$C$};
+\node[right] at (4.200,0.000){$D$};
+\end{tikzpicture}}
+\begin{enumerate}[label=\alph*)]
+\item Chứng minh $\overrightarrow{MN}=\dfrac12\left(\overrightarrow{AD}+\overrightarrow{BC}\right)$.
+\item Chứng minh $\overrightarrow{MN}=\dfrac12\left(\overrightarrow{AC}+\overrightarrow{BD}\right)$.
+\item Chứng minh $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec0$.
+\item Chứng minh với mọi điểm $O$ ta có $\overrightarrow{OG}=\dfrac14\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}\right)$.
+\item Giả sử $ABCD$ là tứ diện đều cạnh $a$. Tính $\overrightarrow{AB}\cdot\overrightarrow{AC}$.
+\item Với tứ diện đều ở câu e), chứng minh $\overrightarrow{AB}\cdot\overrightarrow{CD}=0$ và rút ra kết luận về hai cạnh đối diện $AB$, $CD$.
+\end{enumerate}
+\dapso{a), b) Chèn điểm: $\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AD}+\overrightarrow{DN}=\overrightarrow{MB}+\overrightarrow{BC}+\overrightarrow{CN}$ rồi cộng lại. c) $\overrightarrow{GA}+\overrightarrow{GB}=2\overrightarrow{GM}$, $\overrightarrow{GC}+\overrightarrow{GD}=2\overrightarrow{GN}$, $\overrightarrow{GM}+\overrightarrow{GN}=\vec0$. d) Chèn $O$ vào đẳng thức ở câu c). e) $\dfrac{a^2}2$. f) $\overrightarrow{AB}\cdot\overrightarrow{CD}=\overrightarrow{AB}\cdot\overrightarrow{AD}-\overrightarrow{AB}\cdot\overrightarrow{AC}=0$, nên $AB\perp CD$.}\end{bai}
+
+\begin{bai}Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $2$. Ta sẽ dùng tích vô hướng để tính góc giữa một số cặp vectơ đặc biệt trong hình lập phương, những góc mà nếu chỉ nhìn hình vẽ thì rất khó đoán đúng.
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed] (-1.224,-0.918)--(0.000,0.000);
+\draw[line width=.7pt] (-1.224,-0.918)--(0.816,-0.918);
+\draw[line width=.7pt] (0.816,-0.918)--(2.040,0.000);
+\draw[dashed] (2.040,0.000)--(0.000,0.000);
+\draw[line width=.7pt] (-1.224,1.122)--(0.000,2.040);
+\draw[line width=.7pt] (-1.224,1.122)--(0.816,1.122);
+\draw[line width=.7pt] (0.816,1.122)--(2.040,2.040);
+\draw[line width=.7pt] (2.040,2.040)--(0.000,2.040);
+\draw[line width=.7pt] (-1.224,-0.918)--(-1.224,1.122);
+\draw[dashed] (0.000,0.000)--(0.000,2.040);
+\draw[line width=.7pt] (0.816,-0.918)--(0.816,1.122);
+\draw[line width=.7pt] (2.040,0.000)--(2.040,2.040);
+\node[below left] at (-1.224,-0.918){$A$};
+\node[below right] at (0.816,-0.918){$B$};
+\node[right] at (2.040,0.000){$C$};
+\node[above left] at (0.000,0.000){$D$};
+\node[left] at (-1.224,1.122){$A'$};
+\node[below right] at (0.816,1.122){$B'$};
+\node[above right] at (2.040,2.040){$C'$};
+\node[above] at (0.000,2.040){$D'$};
+
+\draw[dashed,thick] (-1.224,-0.918)--(2.040,2.040); \draw[dashed,thick] (0.816,-0.918)--(0.000,2.040);
+\end{tikzpicture}}
+\begin{enumerate}[label=\alph*)]
+\item Tính độ dài đường chéo mặt $AC$ và đường chéo khối $AC'$.
+\item Tính góc giữa hai vectơ $\overrightarrow{AC}$ và $\overrightarrow{A'D'}$.
+\item Biểu diễn $\overrightarrow{AB'}$, $\overrightarrow{AD'}$ theo $\overrightarrow{AB}$, $\overrightarrow{AD}$, $\overrightarrow{AA'}$ và tính $\overrightarrow{AB'}\cdot\overrightarrow{AD'}$.
+\item Tính góc giữa hai vectơ $\overrightarrow{AB'}$ và $\overrightarrow{AD'}$. Có thể kiểm tra lại kết quả bằng cách nhận xét tam giác $AB'D'$.
+\item Tính $\overrightarrow{AC'}\cdot\overrightarrow{BD'}$.
+\item Tính côsin của góc giữa hai đường chéo $AC'$ và $BD'$, rồi suy ra số đo góc (làm tròn đến hàng phần mười của độ).
+\end{enumerate}
+\dapso{a) $AC=2\sqrt2$, $AC'=2\sqrt3$. b) $\overrightarrow{A'D'}=\overrightarrow{AD}$: góc $45^\circ$. c) $\overrightarrow{AB'}=\overrightarrow{AB}+\overrightarrow{AA'}$, $\overrightarrow{AD'}=\overrightarrow{AD}+\overrightarrow{AA'}$; tích bằng $4$. d) $\cos=\dfrac4{8}=\dfrac12$: $60^\circ$ (tam giác $AB'D'$ đều). e) $-4+4+4=4$. f) $\cos=\dfrac4{12}=\dfrac13$, góc $\approx70{,}5^\circ$.}\end{bai}
+
+\begin{bai}Trong một buổi thực hành, nhóm học sinh dùng hai lực kế kéo một vật nhỏ. Lực $\vec F_1$ có độ lớn $6$ N, lực $\vec F_2$ có độ lớn $8$ N và góc giữa hai lực là $60^\circ$. Sau đó, thầy giáo đề nghị thêm một lực $\vec F_3$ có độ lớn $6$ N, có giá vuông góc với cả hai lực trên.
+\hinh{\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\fill (0,0) circle (.06); \draw[->,very thick] (0,0)--(2.6,0) node[below]{$\vec F_1$}; \draw[->,very thick] (0,0)--(1.5,2.6) node[left]{$\vec F_2$};
+\draw[->,dashed,thick,dcnhan] (0,0)--(4.1,2.6) node[right]{$\vec F_1+\vec F_2$}; \draw[dashed,gray] (2.6,0)--(4.1,2.6)--(1.5,2.6); \draw (.6,0) arc (0:60:.6); \node at (.85,.4){$60^\circ$};
+\end{tikzpicture}}
+\begin{enumerate}[label=\alph*)]
+\item Tính tích vô hướng $\vec F_1\cdot\vec F_2$.
+\item Tính độ lớn hợp lực của $\vec F_1$ và $\vec F_2$ (làm tròn đến hàng phần trăm).
+\item Tính độ lớn của vectơ $\vec F_1-\vec F_2$.
+\item Khi có thêm $\vec F_3$, tính độ lớn hợp lực của cả ba lực.
+\item Cần tác dụng thêm lực $\vec F_4$ như thế nào để vật đứng cân bằng? Nêu độ lớn của $\vec F_4$.
+\item Nếu chỉ có lực $\vec F_1$ tác dụng và vật dịch chuyển $5$ m theo đúng hướng của $\vec F_2$, thì công do $\vec F_1$ sinh ra là bao nhiêu?
+\end{enumerate}
+\dapso{a) $6\cdot8\cdot\cos60^\circ=24$. b) $|\vec F_1+\vec F_2|=\sqrt{36+64+48}=2\sqrt{37}\approx12{,}17$ N. c) $\sqrt{100-48}=2\sqrt{13}$ N. d) $\sqrt{148+36}=2\sqrt{46}\approx13{,}56$ N. e) $\vec F_4=-(\vec F_1+\vec F_2+\vec F_3)$, độ lớn $2\sqrt{46}$ N. f) $A=6\cdot5\cdot\cos60^\circ=15$ J.}\end{bai}
+
+\begin{bai}Một phòng học có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB=6$ m, $AD=4$ m, chiều cao $AA'=3$ m ($ABCD$ là sàn nhà). Đặt $\vec a=\overrightarrow{AB}$, $\vec b=\overrightarrow{AD}$, $\vec c=\overrightarrow{AA'}$.
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[dashed] (-1.440,-1.080)--(0.000,0.000);
+\draw[line width=.7pt] (-1.440,-1.080)--(2.240,-1.080);
+\draw[line width=.7pt] (2.240,-1.080)--(3.680,0.000);
+\draw[dashed] (3.680,0.000)--(0.000,0.000);
+\draw[line width=.7pt] (-1.440,0.840)--(0.000,1.920);
+\draw[line width=.7pt] (-1.440,0.840)--(2.240,0.840);
+\draw[line width=.7pt] (2.240,0.840)--(3.680,1.920);
+\draw[line width=.7pt] (3.680,1.920)--(0.000,1.920);
+\draw[line width=.7pt] (-1.440,-1.080)--(-1.440,0.840);
+\draw[dashed] (0.000,0.000)--(0.000,1.920);
+\draw[line width=.7pt] (2.240,-1.080)--(2.240,0.840);
+\draw[line width=.7pt] (3.680,0.000)--(3.680,1.920);
+\node[below left] at (-1.440,-1.080){$A$};
+\node[below right] at (2.240,-1.080){$B$};
+\node[right] at (3.680,0.000){$C$};
+\node[above left] at (0.000,0.000){$D$};
+\node[left] at (-1.440,0.840){$A'$};
+\node[below right] at (2.240,0.840){$B'$};
+\node[above right] at (3.680,1.920){$C'$};
+\node[above] at (0.000,1.920){$D'$};
+
+\fill (1.120,1.380) circle (.05) node[above]{$O'$};
+\draw (1.120,1.380)--(1.120,1.116); \shade[ball color=gray!30] (1.120,1.060) circle (.13);
+\draw[dashed] (-1.440,-1.080)--(3.680,1.920);
+\end{tikzpicture}}
+\begin{enumerate}[label=\alph*)]
+\item Biểu diễn vectơ $\overrightarrow{AC'}$ (nối góc sàn $A$ với góc trần đối diện) theo $\vec a$, $\vec b$, $\vec c$ và tính độ dài $AC'$.
+\item Một bóng đèn treo sát trần tại tâm $O'$ của trần nhà. Biểu diễn $\overrightarrow{AO'}$ theo $\vec a$, $\vec b$, $\vec c$ và tính khoảng cách từ $A$ tới bóng đèn.
+\item Tính $\overrightarrow{AC'}\cdot\overrightarrow{AB}$.
+\item Tính góc giữa đường chéo $AC'$ và đường chéo sàn $AC$ (làm tròn đến hàng phần mười của độ).
+\item Một con kiến bò từ $A$ tới $C'$ nhưng chỉ được bò trên mặt sàn và mặt tường. Bằng cách trải phẳng hai mặt kề nhau, hãy tìm quãng đường ngắn nhất của con kiến (làm tròn đến hàng phần trăm).
+\item So sánh quãng đường ở câu e) với độ dài $AC'$ và giải thích vì sao có sự chênh lệch.
+\end{enumerate}
+\dapso{a) $\overrightarrow{AC'}=\vec a+\vec b+\vec c$, $AC'=\sqrt{61}\approx7{,}81$ m. b) $\overrightarrow{AO'}=\dfrac12\vec a+\dfrac12\vec b+\vec c$, $AO'=\sqrt{22}\approx4{,}69$ m. c) $|\vec a|^2=36$. d) $\cos=\dfrac{52}{\sqrt{61}\cdot\sqrt{52}}$, góc $\approx22{,}6^\circ$. e) Các cách trải cho $\sqrt{85}$, $\sqrt{97}$, $\sqrt{109}$; ngắn nhất $\sqrt{85}\approx9{,}22$ m. f) Con kiến không đi xuyên qua không gian trong phòng nên đường đi dài hơn $AC'$.}\end{bai}
+
+\begin{bai}Trong phòng khách nhà bạn Hà có một chiếc đèn chùm khối lượng $6$ kg. Đĩa đèn là một hình vuông $ABCD$ cạnh $60$ cm nằm ngang, được giữ bởi bốn đoạn xích $SA$, $SB$, $SC$, $SD$ cùng dài $60$ cm, móc treo $S$ gắn trên trần nhà sao cho $S.ABCD$ là hình chóp tứ giác đều. Gọi $O$ là tâm của đĩa đèn, lấy $g=10$ m/s$^2$ và coi trọng lượng của đèn được chia đều cho bốn đoạn xích.
+\hinh{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,line cap=round,>=Stealth]
+\draw[line width=.7pt] (-1.922,-0.620)--(0.558,-0.620);
+\draw[line width=.7pt] (0.558,-0.620)--(1.922,0.620);
+\draw[dashed] (1.922,0.620)--(-0.558,0.620);
+\draw[dashed] (-1.922,-0.620)--(-0.558,0.620);
+\draw[line width=.7pt] (-1.922,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (0.558,-0.620)--(0.000,2.356);
+\draw[line width=.7pt] (1.922,0.620)--(0.000,2.356);
+\draw[dashed] (-0.558,0.620)--(0.000,2.356);
+\fill[pattern=north east lines] (-1.200,2.706) rectangle (1.200,2.906); \draw[thick] (-1.200,2.706)--(1.200,2.706);
+\draw (0.000,2.356)--(0.000,2.706);
+\draw[dashed] (0.000,2.356)--(0.000,0.000); \fill (0.000,0.000) circle (.04);
+\draw[dashed] (-1.922,-0.620)--(1.922,0.620);
+\draw (-1.922,-0.620)--(-1.922,-0.840); \shade[ball color=yellow!50] (-1.922,-0.940) circle (.1);
+\draw (0.558,-0.620)--(0.558,-0.840); \shade[ball color=yellow!50] (0.558,-0.940) circle (.1);
+\draw (1.922,0.620)--(1.922,0.400); \shade[ball color=yellow!50] (1.922,0.300) circle (.1);
+\node[right=3pt] at (0.000,2.356){$S$};
+\node[left] at (-1.922,-0.620){$A$};
+\node[right] at (0.558,-0.620){$B$};
+\node[right] at (1.922,0.620){$C$};
+\node[left] at (-0.558,0.620){$D$};
+\node[below right] at (0.000,0.000){$O$};
+\end{tikzpicture}}
+\begin{enumerate}[label=\alph*)]
+\item Tính khoảng cách $SO$ từ móc treo đến mặt phẳng đĩa đèn.
+\item Tính góc tạo bởi mỗi đoạn xích với phương thẳng đứng $SO$.
+\item Chứng minh $\overrightarrow{SA}+\overrightarrow{SC}=2\overrightarrow{SO}$ và $\overrightarrow{SB}+\overrightarrow{SD}=2\overrightarrow{SO}$.
+\item Gọi $\vec F_1$, $\vec F_2$, $\vec F_3$, $\vec F_4$ là lực căng của bốn đoạn xích, có cùng độ lớn $T$. Chứng minh tổng $\vec F_1+\vec F_2+\vec F_3+\vec F_4$ có hướng thẳng đứng lên trên và có độ lớn $2\sqrt2\,T$.
+\item Từ điều kiện cân bằng của đèn, tính $T$ (làm tròn đến hàng phần trăm).
+\item Nếu thay bốn đoạn xích bằng bốn đoạn dài $100$ cm (đĩa đèn giữ nguyên) thì lực căng mỗi đoạn xích bằng bao nhiêu? Em rút ra nhận xét gì?
+\end{enumerate}
+\dapso{a) $OA=30\sqrt2$, $SO=\sqrt{60^2-1\,800}=30\sqrt2\approx42{,}43$ cm. b) $\cos\widehat{ASO}=\dfrac{SO}{SA}=\dfrac{\sqrt2}2$: góc $45^\circ$. c) $O$ là trung điểm của $AC$ và $BD$. d) Mỗi lực căng có thành phần thẳng đứng $T\cos45^\circ$, các thành phần nằm ngang triệt tiêu từng cặp; tổng có độ lớn $4T\cdot\dfrac{\sqrt2}2=2\sqrt2\,T$. e) $2\sqrt2\,T=60\Rightarrow T=15\sqrt2\approx21{,}21$ N. f) $SO=\sqrt{10\,000-1\,800}=\sqrt{8\,200}$, $\cos=\dfrac{\sqrt{8\,200}}{100}$, $T=\dfrac{60}{4\cos}\approx16{,}56$ N: xích càng dài (góc càng nhỏ) thì lực căng càng nhỏ.}\end{bai}
