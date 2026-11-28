@@ -4,3 +4,5 @@ node_modules
 storage-data
 test-results
 .venv-mathcheck
+backups
+.git

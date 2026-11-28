@@ -12,3 +12,4 @@ next-env.d.ts
 docs/reference/latex/trondethi.sty
 .venv-mathcheck/
 backups/
+LINK.txt

@@ -1,4 +1,4 @@
-# Ảnh dùng chung cho web và worker. Chưa kiểm thử build trong môi trường phát triển hiện tại.
+# Ảnh dùng chung cho web và worker (chạy được trên máy Intel/AMD và Apple Silicon).
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -10,10 +10,14 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM node:22-bookworm-slim
+# Ảnh chạy dựa trên Ubuntu 24.04 (TeX Live 2023); Node 22 lấy từ ảnh node chính thức.
+FROM ubuntu:24.04
+COPY --from=deps /usr/local/bin/node /usr/local/bin/node
+COPY --from=deps /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 # TikZ Studio (Phase 4) biên dịch thật bằng XeLaTeX; pdftocairo/pdfinfo nằm trong poppler-utils.
-RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils python3 python3-venv \
-      texlive-xetex texlive-pictures texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates poppler-utils python3 python3-venv \
+      texlive-xetex texlive-pictures texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-other lmodern && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app ./

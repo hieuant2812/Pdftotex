@@ -1,0 +1,64 @@
+name: mathexam-ai
+# Chạy MathExam AI trên máy của giáo viên (Windows/macOS/Linux có Docker Desktop),
+# kèm đường link Cloudflare miễn phí để mở từ điện thoại hoặc máy khác.
+# Khởi động bằng deploy/home/start.ps1 (Windows) hoặc deploy/home/start.sh (macOS/Linux).
+x-app: &app
+  image: mathexam-ai:latest
+  env_file: .env
+  restart: unless-stopped
+  environment:
+    DATABASE_URL: postgres://mathexam_app:${DB_APP_PASSWORD:?Chưa có .env}@db:5432/mathexam
+    DATABASE_ADMIN_URL: postgres://mathexam_owner:${DB_OWNER_PASSWORD:?Chưa có .env}@db:5432/mathexam
+    STORAGE_DRIVER: local
+    STORAGE_LOCAL_DIR: /data/storage
+    MATHCHECK_PYTHON: /app/.venv-mathcheck/bin/python
+  volumes: [storage:/data/storage]
+  depends_on:
+    db: { condition: service_healthy }
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mathexam_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Chưa có .env}
+      POSTGRES_DB: mathexam
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?Chưa có .env}
+    volumes: [pgdata:/var/lib/postgresql/data, ./scripts/docker-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mathexam_owner -d mathexam"]
+      interval: 5s
+      retries: 30
+  web:
+    <<: *app
+    build: .
+    # Chỉ mở cho chính máy này; máy khác vào qua đường link Cloudflare.
+    ports: ["127.0.0.1:3000:3000"]
+  worker:
+    <<: *app
+    command: ["npm", "run", "worker"]
+  # Cloudflare Quick Tunnel: không cần tài khoản, link dạng https://xxxx.trycloudflare.com
+  # (link đổi mỗi lần khởi động lại). Chỉ chạy khi bật profile "tunnel" (script start làm sẵn).
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--url", "http://web:3000"]
+    depends_on: [web]
+    profiles: [tunnel]
+  # Chỉ chạy khi gọi lệnh sao lưu/khôi phục (profile tools).
+  backup:
+    image: postgres:16
+    profiles: [tools]
+    environment:
+      DATABASE_ADMIN_URL: postgres://mathexam_owner:${DB_OWNER_PASSWORD:?Chưa có .env}@db:5432/mathexam
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /data/storage
+    volumes: [./scripts:/scripts:ro, storage:/data/storage, ./backups:/backups]
+    command: ["sh", "/scripts/backup.sh", "/backups"]
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  storage:

@@ -8,7 +8,15 @@
 5. **TeX Live** cho TikZ Studio trên máy chạy web: `apt-get install texlive-xetex texlive-pictures texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern` (cần `xelatex`, `pdftocairo`, `pdfinfo`). Biên dịch chạy với `-no-shell-escape`, `openin_any=p`, `openout_any=p`, thư mục tạm riêng, giới hạn 40 giây, tối đa 2 lần song song. Ảnh Docker đã cài sẵn.
 6. **Storage**: thư mục bền vững (`STORAGE_LOCAL_DIR`, gắn volume) hoặc Supabase Storage (bucket **private**).
 
-## Docker (chưa kiểm thử trong môi trường phát triển)
+## Chạy trên máy giáo viên (macOS) + link Cloudflare
+Hướng dẫn từng bước cho người không chuyên: [HUONG_DAN_CHAY_TREN_MAC.md](HUONG_DAN_CHAY_TREN_MAC.md).
+`docker-compose.home.yml` gồm `db`, `web` (chỉ mở 127.0.0.1:3000), `worker`, `tunnel` (Cloudflare Quick Tunnel, profile `tunnel`)
+và `backup` (profile `tools`). `deploy/home/start.sh` tạo `.env` ngẫu nhiên lần đầu, build, chạy migration rồi bật mọi dịch vụ;
+`stop.sh`, `backup.sh`, `restore.sh`, `update.sh` và các file `.command` để bấm đúp trên macOS.
+Đã chạy thử trên Linux x86_64 (Docker 29): build ảnh, DB mới, migration, 33/33 bước e2e qua `http://localhost:3000`, tắt/bật giữ dữ liệu, sao lưu rồi khôi phục.
+Chưa thử: máy Mac thật (Apple Silicon/arm64), link Cloudflare (môi trường thử chặn kết nối ra Cloudflare).
+
+## Docker (docker-compose.yml, chạy thử)
 ```bash
 cp .env.example .env    # điền mật khẩu, APP_ENCRYPTION_KEY, APP_URL
 docker compose up -d --build

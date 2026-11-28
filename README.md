@@ -4,6 +4,11 @@ Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ản
 
 > **Trạng thái: đủ 8 phase, mọi module trong menu đều chạy thật.** Phần chưa kiểm thử được (key AI thật, Docker, Supabase) ghi rõ ở cuối trang và trong [docs/TESTING.md](docs/TESTING.md). Xem [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## Dùng ngay trên máy Mac
+Không cần biết lập trình: cài Docker Desktop, tải mã về, bấm đúp `deploy/home/Bat-dau.command`.
+Máy Mac chạy MathExam AI và tạo một đường link Cloudflare miễn phí để mở từ điện thoại hay máy khác.
+Xem [docs/HUONG_DAN_CHAY_TREN_MAC.md](docs/HUONG_DAN_CHAY_TREN_MAC.md).
+
 ## Phase 1 có gì
 
 | Module | Trạng thái | Kiểm thử |
@@ -125,7 +130,9 @@ npm run typecheck
 
 Kết quả gần nhất: 172/172 test unit + tích hợp, 33/33 bước e2e (biên dịch XeLaTeX và SymPy thật).
 
-**Chưa kiểm thử được:** gọi Gemini/AI bằng key thật (chỉ thử với máy chủ giả lập và key sai), ảnh Docker, Supabase Storage. Hộp cát biên dịch là giới hạn ở mức tiến trình, chưa phải container tách mạng (xem docs/SECURITY.md).
+Ảnh Docker (`docker-compose.home.yml`) đã chạy thử trên Linux: DB mới, migration, 33/33 bước e2e, sao lưu và khôi phục.
+
+**Chưa kiểm thử được:** gọi Gemini/AI bằng key thật (chỉ thử với máy chủ giả lập và key sai), chạy trên máy Mac thật, link Cloudflare, Supabase Storage. Hộp cát biên dịch là giới hạn ở mức tiến trình, chưa phải container tách mạng (xem docs/SECURITY.md).
 
 ## Tài liệu
 
