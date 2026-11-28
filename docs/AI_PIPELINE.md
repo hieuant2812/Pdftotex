@@ -1,8 +1,16 @@
 # AI Pipeline
 
-## Trạng thái hiện tại (Phase 1)
-- **Đã có:** hàng đợi job bền vững, worker, tiến độ, retry/hủy/tiếp tục; AI Provider Manager (cấu hình, mã hóa key, kiểm tra kết nối, model theo tác vụ, fallback, đơn giá); bảng ghi chi phí; khung mức độ và danh mục dạng toán để phân loại.
-- **Chưa có:** gọi AI để OCR, tách câu, phân loại, giải toán, sinh TikZ (Phase 2–4). Chưa kiểm thử kết nối với API key hợp lệ vì chưa có key; e2e chỉ xác nhận hệ thống gọi thật và báo lỗi đúng khi key sai.
+## Trạng thái hiện tại (Phase 2)
+- **Phase 1:** hàng đợi job bền vững, worker, tiến độ, retry/hủy/tiếp tục; AI Provider Manager (cấu hình, mã hóa key, kiểm tra kết nối, model theo tác vụ, fallback, đơn giá); bảng ghi chi phí; khung mức độ và danh mục dạng toán.
+- **Phase 2 – đọc đề thành câu hỏi, chạy được KHÔNG tốn phí:**
+  - Job `questions.extract`: gửi ảnh từng trang (đã xoay, JPEG ≤ 2000px) + lời nhắc cho model của tác vụ OCR. Có `generate` cho Gemini, Anthropic, OpenAI, máy chủ tương thích OpenAI.
+  - Đầu ra là **mã trondethi** (`\cauTN`, `\cauDS`, `\cauTLN`) thay vì JSON: giáo viên đọc/sửa được, model viết LaTeX ổn định hơn JSON có dấu `\`.
+  - Hết lượt miễn phí: 429 theo phút → chờ đúng `retryDelay` của Google (≤ 65 giây) rồi thử lại; 429 theo ngày → chuyển model dự phòng; mọi model hết lượt → các trang còn lại chuyển trạng thái **Cần chép-dán**, job vẫn thành công.
+  - **Chế độ chép-dán** (không cần key): ảnh trang + đúng lời nhắc ấy, giáo viên dán vào Gemini/ChatGPT bản miễn phí rồi dán kết quả về. Cả hai đường đi qua cùng bộ đọc `src/lib/trondethi.ts` và cùng bộ kiểm tra.
+  - Kết quả thô lưu nguyên văn ở `page_extractions`; đọc lại trang chỉ thay câu chưa được giáo viên sửa.
+  - Đáp án: **không đoán**. Chỉ lấy từ bảng đáp án in sẵn. Nét khoanh tay bị bỏ qua (đề Toán 11 thật Thầy gửi có 2/6 câu khoanh sai). Mức NB/TH/VD của AI chỉ là đề xuất (`difficulty_ai`), giáo viên chốt (`difficulty`).
+- **Chưa kiểm thử với API key Gemini thật** (chưa có key): đã kiểm thử với máy chủ giả lập đúng định dạng request/response/lỗi 429 của Gemini, và với key Anthropic sai (lỗi 401 thật được báo ở từng trang).
+- **Chưa có:** cắt câu theo vùng (bbox) trên trang, ghép câu bị cắt sang trang sau (mới đánh dấu `% TIEP-TRANG-SAU`), giải toán/kiểm tra đáp án (Phase 3), TikZ (Phase 4).
 
 ## Pipeline mục tiêu (mỗi bước là một job, chạy lại được độc lập)
 

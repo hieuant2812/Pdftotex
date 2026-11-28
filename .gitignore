@@ -7,3 +7,6 @@ test-results/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+
+# Gói LaTeX riêng của giáo viên: không đưa lên repository công khai
+docs/reference/latex/trondethi.sty

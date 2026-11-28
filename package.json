@@ -17,6 +17,7 @@
     "test:e2e": "tsx tests/e2e/run.ts"
   },
   "dependencies": {
+    "katex": "^0.16.22",
     "next": "^15.5.29",
     "pg": "^8.23.1",
     "react": "^19.3.1",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/katex": "^0.16.7",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",

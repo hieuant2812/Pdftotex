@@ -59,3 +59,13 @@ Metadata đề:
 | POST | `/api/settings/ai-providers/:id/test` | Gọi thật tới nhà cung cấp để liệt kê model. |
 | GET / PUT | `/api/settings/ai-routes` | Đọc / lưu model cho tác vụ: `{ task, priority (0 = chính), providerConfigId, model, temperature, maxTokens, timeoutSeconds, maxRetries, inputCostPerMTok, outputCostPerMTok }`. |
 | DELETE | `/api/settings/ai-routes/:id` | Xóa route. |
+
+## Đọc đề thành câu hỏi (Phase 2)
+| Method | Đường dẫn | Mô tả |
+|---|---|---|
+| POST | `/api/exams/:id/extract` | Body `{ pageIds?: uuid[] }` (mặc định mọi trang đang chọn). Xếp job `questions.extract`. 409 `no_ai_route` nếu chưa cấu hình model cho tác vụ OCR, 409 `busy` nếu đề đang có job. Giới hạn 20 lần/10 phút. |
+| GET | `/api/exams/:id/questions` | Câu hỏi của đề, trạng thái đọc từng trang (kèm lần đọc gần nhất), job đọc gần nhất, `aiConfigured`. |
+| POST | `/api/exams/:id/pages/:pageId/extraction` | Chế độ chép-dán. Body `{ rawOutput }` (nguyên văn trả lời của chat AI). 201 khi đọc được câu, 422 khi không có lệnh `\cau...` nào. |
+| PATCH | `/api/questions/:qid` | Body `{ latex, difficulty: "NB"|"TH"|"VD"|null }`. `latex` là đúng một lệnh `\cauTN/\cauDS/\cauTLN` (khóa `dung`, `cau`, `hinh` được phép). 400 kèm `issues` nếu còn lỗi cấu trúc. Tạo phiên bản mới. |
+| DELETE | `/api/questions/:qid` | Xóa mềm câu hỏi. |
+| GET | `/api/exams/:id/export` | Tải file `.tex` cho gói trondethi. Header `X-Exported-Count`, `X-Total-Count`. |

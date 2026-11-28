@@ -3,7 +3,7 @@
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 1 – Foundation | Kiến trúc, xác thực, database + RLS, Dashboard, upload, trình xem tài liệu, storage, job nền, AI Provider Manager, khung mức độ + danh mục dạng toán | **Hoàn thành** (28/11/2026) |
-| 2 – OCR & tách câu | Phân tích bố cục 1/2 cột, OCR tiếng Việt + công thức, bounding box + confidence, tách câu cha–con, đề xuất metadata, sinh ID | Tiếp theo |
+| 2 – OCR & tách câu | Đọc trang bằng AI miễn phí (Gemini) hoặc chép-dán qua chat miễn phí, ra mã trondethi; kiểm tra cấu trúc; sửa câu; xuất .tex. Còn lại: bbox từng câu, ghép câu qua trang | **Phần chính xong** (28/11/2026) |
 | 3 – AI Toán | Phân loại NB/TH/VD + dạng toán, giải toán theo lớp, SymPy kiểm tra, đáp án | |
 | 4 – TikZ Studio | Geometry Engine, cạnh thấy/khuất, bảng biến thiên, bảng xét dấu, PGFPlots, editor, preview, kiểm tra | |
 | 5 – LaTeX Studio | Template Manager (mẫu của giáo viên), editor, sandbox biên dịch, báo lỗi, xuất .tex/.zip/.json/PDF | |
@@ -15,5 +15,5 @@
 - Quy ước ID câu hỏi (mẫu `T10-C1-B2-D06-NB-001`; chờ quyết định khi đổi mức).
 - Preamble / `.sty` của mẫu LaTeX để biên dịch thử.
 - Tên chương, tên bài tương ứng mã C/B; danh mục dạng toán THCS 6–9 (nếu dùng).
-- API key nhà cung cấp AI cho Phase 2.
+- Key Gemini miễn phí (aistudio.google.com) nếu muốn đọc tự động; không có key vẫn dùng chép-dán.
 - Vài đề PDF thật (rõ, mờ, 2 cột, ảnh chụp) làm bộ nghiệm thu OCR.

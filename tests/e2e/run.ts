@@ -204,6 +204,82 @@ async function main() {
     await shot(page, "07-settings");
   });
 
+  // Kết quả "chat AI" để dán. Mặc định là đoạn mẫu; đặt E2E_PASTE_FILE để dùng bản chép từ đề thật.
+  const pasteText = process.env.E2E_PASTE_FILE
+    ? fs.readFileSync(process.env.E2E_PASTE_FILE, "utf8")
+    : String.raw`\cauTN[cau=1,muc=NB]{Giá trị của $\log_2 8$ là}{$2$.}{$3$.}{$4$.}{$8$.}
+
+\cauDS[cau=1,muc=TH]{Cho hàm số $y=2^x$.}{
+  \y{Hàm số đồng biến trên $\mathbb{R}$}{d}
+  \y{Đồ thị đi qua $(0;0)$}{s}
+  \y{$y(1)=2$}{d}
+  \y{Tập giá trị là $(0;+\infty)$}{d}
+}
+
+\cauTLN[cau=1,muc=VD]{Tính $\log_3 81$.}{4}`;
+  const pasteCount = (pasteText.match(/\\cau(TN|DS|TLN)\b/g) ?? []).length;
+
+  await step("Tách câu hỏi bằng chế độ chép-dán: lời nhắc, xem trước, lưu, hiển thị công thức", async () => {
+    await page.goto(examUrl);
+    await page.getByTestId("open-questions").click();
+    await page.waitForURL(/\/questions$/);
+    await page.getByTestId("page-card-1").getByRole("button", { name: "Chép-dán" }).click();
+    await page.getByTestId("manual-panel").waitFor();
+    await page.locator("summary", { hasText: "Xem lời nhắc" }).click();
+    const prompt = await page.getByTestId("prompt-text").inputValue();
+    assert(prompt.includes("\\cauTN") && prompt.includes("trang 1/3"), "lời nhắc thiếu mẫu lệnh hoặc số trang");
+    await page.getByTestId("paste-box").fill("\\cauTN{thiếu}{phương án}");
+    await page.getByTestId("paste-preview").getByText(/1 trắc nghiệm/).waitFor();
+    await page.getByTestId("paste-preview").getByText(/chỉ đọc được 2 nhóm/).waitFor();
+    await page.getByTestId("paste-box").fill("```latex\n" + pasteText + "\n```");
+    await page.getByTestId("paste-preview").getByText(new RegExp(`Đọc được ${pasteCount} câu`)).waitFor();
+    await shot(page, "09-paste");
+    await page.getByTestId("save-paste").click();
+    await page.getByTestId("manual-msg").getByText(new RegExp(`Đã lưu ${pasteCount} câu`)).waitFor({ timeout: 15_000 });
+    const cards = await page.getByTestId("question-card").count();
+    assert(cards === pasteCount, `cần ${pasteCount} câu, thấy ${cards}`);
+    assert((await page.locator("[data-testid=question-list] .katex").count()) > pasteCount, "công thức không được hiển thị bằng KaTeX");
+    await page.getByTestId("page-card-1").getByText("Đã đọc").waitFor();
+    await page.getByRole("button", { name: "Đóng" }).click();
+    await shot(page, "10-questions");
+  });
+
+  await step("Sửa câu: thêm đáp án, chốt mức; lưu phiên bản mới", async () => {
+    const card = page.getByTestId("question-card").first();
+    await card.getByText("Chưa có đáp án", { exact: true }).waitFor();
+    await card.getByRole("button", { name: "Sửa" }).click();
+    const latex = await card.getByTestId("edit-latex").inputValue();
+    await card.getByTestId("edit-latex").fill(latex.replace(/^\\cauTN\[/, "\\cauTN[dung=A,"));
+    await card.getByTestId("edit-level").selectOption("NB");
+    await card.getByTestId("edit-save").click();
+    await card.getByText("Mức NB").waitFor();
+    await card.getByText("đã sửa (v2)").waitFor();
+    assert((await card.getByText("Chưa có đáp án", { exact: true }).count()) === 0, "vẫn báo chưa có đáp án sau khi sửa");
+  });
+
+  await step("Xuất file trondethi: câu đủ đáp án xuất được, câu thiếu đáp án để chú thích", async () => {
+    const res = await page.request.get(`${examUrl.replace("/exams/", "/api/exams/")}/export`);
+    assert(res.status() === 200, `xuất file lỗi ${res.status()}`);
+    const tex = await res.text();
+    assert(/^\\cauTN\[id=MATH-THPT-12-\d{4}-TOAN-[0-9A-F]{6},muc=NB/m.test(tex), "thiếu câu TN đã có đáp án với ID và mức");
+    assert(!/^\\cau[A-Z]+\[[^\n]*(cau=|dung=|hinh=)/m.test(tex), "file xuất còn khóa nội bộ, gói trondethi sẽ báo lỗi");
+    assert(res.headers()["content-disposition"]?.includes(".tex"), "không tải về dạng file .tex");
+  });
+
+  await step("Đọc bằng AI với key sai: báo lỗi thật từ nhà cung cấp, không tạo câu giả", async () => {
+    await page.reload();
+    await page.getByTestId("extract-ai").click();
+    await page.getByTestId("page-card-2").getByText("Lỗi").waitFor({ timeout: 90_000 });
+    await page.getByTestId("page-card-1").getByText(/AI không đọc được trang/).waitFor({ timeout: 90_000 });
+    // Trang 1 đã có kết quả chép-dán nên vẫn "Đã đọc"; chỉ ghi thêm lý do AI lỗi.
+    await page.getByTestId("page-card-1").getByText("Đã đọc").waitFor();
+    const msg = await page.getByTestId("page-card-2").innerText();
+    assert(/HTTP 401|authentication|invalid/i.test(msg), `thông báo lỗi không phải lỗi thật từ nhà cung cấp: ${msg}`);
+    const cards = await page.getByTestId("question-card").count();
+    assert(cards === pasteCount, `số câu thay đổi sau khi AI lỗi: ${cards}`);
+    await shot(page, "11-ai-error");
+  });
+
   await step("Module chưa triển khai hiển thị trung thực giai đoạn, không có nút giả", async () => {
     await page.goto(`${BASE}/tikz-studio`);
     await page.getByText("Chưa triển khai · Phase 4").waitFor();
