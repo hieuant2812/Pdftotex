@@ -52,18 +52,19 @@ export function blankSource(template: Pick<TemplateRow, "kind" | "preamble"> | n
   return `${pre}\n\\begin{document}\n\nNội dung...\n\n\\end{document}\n`;
 }
 
-export async function generateDocumentFromExam(user: User, input: { examId: string; templateId: string; title: string; options: GenerateOptions }) {
+export async function generateDocumentFromExam(user: User, input: { examId?: string; questionIds?: string[]; templateId: string; title: string; options: GenerateOptions }) {
   return withUser(user, async (tx) => {
     const t = await getTemplate(tx, input.templateId);
     if (!t) throw new LatexError(404, "Không tìm thấy mẫu.");
     if (t.kind === "trondethi" && !t.files.some((f) => f.filename === "trondethi.sty")) {
       throw new LatexError(400, "Mẫu trondethi cần file trondethi.sty. Hãy tải gói lên trong Quản lý mẫu.");
     }
-    const qs = await loadDocQuestions(tx, { examId: input.examId, approvedOnly: input.options.approvedOnly });
-    if (!qs.length) throw new LatexError(400, input.options.approvedOnly ? "Đề chưa có câu nào được duyệt." : "Đề chưa có câu hỏi.");
+    if (!input.examId && !input.questionIds?.length) throw new LatexError(400, "Chưa chọn câu hỏi.");
+    const qs = await loadDocQuestions(tx, { examId: input.examId, ids: input.questionIds, approvedOnly: input.options.approvedOnly });
+    if (!qs.length) throw new LatexError(400, input.options.approvedOnly ? "Chưa có câu nào được duyệt." : "Chưa có câu hỏi.");
     const issues = checkQuestions(qs);
     const { source, skipped } = sourceFor(t, qs, input.options);
-    const doc = await createDocument(tx, user, { title: input.title, templateId: t.id, examId: input.examId, source }, "generate");
+    const doc = await createDocument(tx, user, { title: input.title, templateId: t.id, examId: input.examId ?? null, source }, "generate");
     return { document: doc, issues, skipped, count: qs.length };
   });
 }
