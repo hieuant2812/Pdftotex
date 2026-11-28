@@ -12,7 +12,7 @@
 | 8 – Production | Bảo mật nâng cao, hiệu năng, giám sát, chi phí, sao lưu, triển khai | |
 
 ## Đầu vào cần từ giáo viên
-- Quy ước ID câu hỏi (file mẫu hiện chỉ có quy ước tên file `TOAN12_C2_BAI6`).
+- Quy ước ID câu hỏi (mẫu `T10-C1-B2-D06-NB-001`; chờ quyết định khi đổi mức).
 - Preamble / `.sty` của mẫu LaTeX để biên dịch thử.
 - Tên chương, tên bài tương ứng mã C/B; danh mục dạng toán THCS 6–9 (nếu dùng).
 - API key nhà cung cấp AI cho Phase 2.

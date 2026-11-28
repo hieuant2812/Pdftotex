@@ -24,7 +24,20 @@ Nguồn: `docs/reference/latex/TOAN12_C2_BAI6.tex` (Toán 12, Chương II, Bài 
 
 Tiêu đề nhóm: `\phanbt{Trắc nghiệm nhiều phương án lựa chọn}`, `\phanbt{Trắc nghiệm đúng/sai}`, `\phanbt{Trả lời ngắn}`, `\phanbt{Tự luận}`.
 
-**Còn thiếu:** file mẫu chỉ có phần thân. Cần preamble / `.sty` / `.cls` định nghĩa các lệnh trên và style TikZ (`an`, `dcdam`, `dcchinh`, `dcnhan`, `dcxam`, `vecto`) để biên dịch thử. Ghi chú từ buổi làm việc trước có nhắc gói `trondethi` (`\cauTN`, `\cauDS`, `\cauTLN`); nếu giáo viên vẫn dùng cho đề thi, sẽ thêm thành template thứ hai.
+**Còn thiếu:** file mẫu chỉ có phần thân. Cần preamble / `.sty` / `.cls` định nghĩa các lệnh trên và style TikZ (`an`, `dcdam`, `dcchinh`, `dcnhan`, `dcxam`, `vecto`) để biên dịch thử.
+
+## Template thứ hai: ngân hàng câu hỏi / đề thi (gói `trondethi`)
+Nguồn: `docs/reference/latex/T10_D06_khoang_doan.tex` (Toán 10, C1-B2, 100 câu). Mỗi câu một lệnh, metadata nằm trong tuỳ chọn:
+
+| Loại câu | Mã sinh ra |
+|---|---|
+| Trắc nghiệm | `\cauTN[id=<ID>,muc=<NB/TH/VD>,loigiai={...}]{đề}{PA đúng}{PA}{PA}{PA}` – phương án **đầu tiên** là đáp án đúng, gói tự đảo |
+| Đúng/sai | `\cauDS[id=..,muc=..,loigiai={... a) Đúng. b) Sai. ...}]{đề}{\y{ý a}{d} \y{ý b}{s} \y{ý c}{..} \y{ý d}{..}}` |
+| Trả lời ngắn | `\cauTLN[id=..,muc=..,loigiai={...}]{đề}{đáp án}` – đáp án là đối số cuối, tối đa 4 ký tự |
+
+ID trong file mẫu: `T10-C1-B2-D06-NB-001` (lớp-chương-bài-dạng-mức-số thứ tự). Cách xử lý khi đổi mức độ đang chờ giáo viên quyết định.
+
+Kiểm tra tự động trước khi xuất (sẽ đưa vào Phase 5): đúng số đối số, đủ `id/muc/loigiai`, ID đúng mẫu và không trùng, mức trong ID khớp `muc`, đúng 4 ý `\y{..}{d|s}`, kết luận a)–d) trong lời giải khớp cờ d/s, 4 phương án khác nhau, đáp án TLN là số ≤ 4 ký tự; với dạng tập hợp trên R, tính lại phép giao/hợp/hiệu/phần bù và đếm số nguyên để đối chiếu đáp án.
 
 ## Template Manager
 - Tải `.tex`/`.sty`, đọc preamble, nhận diện `\usepackage`, `\newcommand`/`\def`, `\newenvironment`, lưu vào `latex_templates.detected`.
