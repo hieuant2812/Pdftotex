@@ -285,6 +285,42 @@ async function main() {
     assert(res.headers()["content-disposition"]?.includes(".tex"), "không tải về dạng file .tex");
   });
 
+  await step("Giải bằng chép-dán: SymPy xác nhận đáp án đúng, bác đáp án sai; nhận đề xuất dạng/mức một lần bấm", async () => {
+    await page.reload();
+    await page.getByTestId("solve-manual-open").click();
+    await page.getByTestId("solve-panel").waitFor();
+    await page.locator("[data-testid=solve-panel] summary", { hasText: "Xem lời nhắc" }).first().click();
+    const prompt = await page.getByTestId("solve-prompt-text").first().inputValue();
+    assert(prompt.includes("\\giai[id=") && /^C\d+-B\d+-D\d+ \| /m.test(prompt), "lời nhắc giải thiếu mẫu lệnh hoặc danh mục dạng");
+    assert(!/dung=/.test(prompt.split("Các câu cần giải:")[1] ?? ""), "lời nhắc lộ đáp án đã có");
+    const blocks = [...prompt.matchAll(/% id=(\S+)\n([\s\S]*?)(?=\n\n% id=|$)/g)].map((m) => ({ id: m[1], code: m[2] }));
+    const idOf = (needle: string) => blocks.find((b) => b.code.includes(needle))?.id;
+    const q3 = idOf("10^{1-5x}");
+    const q4 = idOf("5^{x+2}<5^{2x}");
+    assert(q3 && q4, "không tìm thấy câu trong lời nhắc");
+    const dkey = /^(C\d+-B\d+-D\d+) \| /m.exec(prompt)![1];
+    const answer = [
+      `\\giai[id=${q3},dapan=C,muc=NB,dang=${dkey},kiemtra={loai=nghiem; pt=10^(1-5*x)=1000000; bien=x; dapan=-1}]{$10^{1-5x}=10^6\\Leftrightarrow x=-1$. Chọn C.}`,
+      `\\giai[id=${q4},dapan=C,muc=TH,kiemtra={loai=bpt; bpt=5^(x+2)<5^(2*x); bien=x; dapan=(1;+oo)}]{Sai cố ý để kiểm tra.}`,
+    ].join("\n\n");
+    await page.getByTestId("solve-paste").fill(answer);
+    await page.getByTestId("solve-preview").getByText(/Đọc được 2 câu, 2 câu có đặc tả/).waitFor();
+    await page.getByTestId("solve-save").click();
+    await page.getByTestId("solve-report").getByText(/nhận 1 đáp án mới\. SymPy: 1 khớp, 1 không khớp/).waitFor({ timeout: 30_000 });
+    const c3 = page.getByTestId("question-card").filter({ hasText: "1000000" });
+    await c3.getByTestId("check-badge").getByText("✓ SymPy khớp").waitFor();
+    await c3.getByTestId("answer-source").getByText("Đáp án AI").waitFor();
+    const c4 = page.getByTestId("question-card").filter({ hasText: "Giải bất phương trình" }).first();
+    await c4.getByTestId("check-badge").getByText("✗ SymPy không khớp").waitFor();
+    await c4.getByText("Chưa có đáp án", { exact: true }).waitFor();
+    await c4.getByText(/Không nhận đáp án AI C vì SymPy không khớp/).waitFor();
+    await shot(page, "13-solve");
+    await c3.getByTestId("accept-suggestion").click();
+    const code = await c3.getByTestId("question-code").innerText();
+    assert(/^T12-C\d+-B\d+-D\d{3}-NB-\d{3}$/.test(code), `mã sau khi nhận đề xuất sai mẫu: ${code}`);
+    await page.getByRole("button", { name: "Đóng" }).first().click();
+  });
+
   await step("Đọc bằng AI với key sai: báo lỗi thật từ nhà cung cấp, không tạo câu giả", async () => {
     await page.reload();
     await page.getByTestId("extract-ai").click();

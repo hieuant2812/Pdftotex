@@ -47,8 +47,9 @@ async function insertParsedQuestion(
   const { rows } = await tx.query<{ id: string }>(
     `INSERT INTO questions (public_id, owner_id, source_exam_id, source_page_id, source_question_number, school_level, grade,
         academic_year, question_type, difficulty_ai, ocr_content, content, correct_answer, latex_source, status, extraction_id,
-        sort_index, has_figure, issues)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,'question_extracted',$15,$16,$17,$18) RETURNING id`,
+        sort_index, has_figure, issues, answer_source)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,'question_extracted',$15,$16,$17,$18,
+             CASE WHEN $13::text IS NULL THEN NULL ELSE 'printed' END) RETURNING id`,
     [publicId, exam.owner_id, exam.id, ctx.pageId, q.sourceNumber, exam.school_level, exam.grade, exam.academic_year, TYPE_OF[q.kind],
       q.level, q.source, q.stem, correctAnswerText(q), latex, ctx.extractionId, ctx.sortIndex, q.hasFigure, JSON.stringify(q.issues)],
   );
@@ -132,12 +133,15 @@ export async function saveExtraction(tx: Tx, input: SaveExtractionInput): Promis
   const warningCount = parsed.questions.reduce((n, q) => n + q.issues.filter((i) => i.severity === "warning").length, 0);
 
   // Thay câu cũ của trang (chỉ câu chưa sửa, chưa duyệt).
-  const old = await tx.query<{ id: string; current_version: number; teacher_review_status: string }>(
-    `SELECT q.id, q.current_version, q.teacher_review_status FROM questions q
+  // "Chưa sửa" = chưa có phiên bản do giáo viên sửa (phiên bản do AI giải thêm vẫn tính là chưa sửa).
+  const old = await tx.query<{ id: string; teacher_edited: boolean; teacher_review_status: string }>(
+    `SELECT q.id, q.teacher_review_status,
+            EXISTS (SELECT 1 FROM question_versions v WHERE v.question_id = q.id AND v.origin = 'teacher_edit') AS teacher_edited
+       FROM questions q
        WHERE q.source_page_id = $1 AND q.deleted_at IS NULL AND q.extraction_id IS NOT NULL`,
     [input.pageId],
   );
-  const replaceable = status === "parse_failed" ? [] : old.rows.filter((r) => r.current_version === 1 && r.teacher_review_status === "pending");
+  const replaceable = status === "parse_failed" ? [] : old.rows.filter((r) => !r.teacher_edited && r.teacher_review_status === "pending");
   if (replaceable.length) await tx.query("UPDATE questions SET deleted_at = now() WHERE id = ANY($1)", [replaceable.map((r) => r.id)]);
   if (status !== "parse_failed") {
     await tx.query("UPDATE page_extractions SET status = 'superseded' WHERE page_id = $1 AND status <> 'superseded'", [input.pageId]);
@@ -193,6 +197,28 @@ export interface QuestionView {
   current_version: number;
   extraction_source: string | null;
   updated_at: Date;
+  /** Nguồn đáp án: printed (bảng đáp án in sẵn), teacher, ai; null = chưa có. */
+  answer_source: "printed" | "teacher" | "ai" | null;
+  math_validation_status: "not_checked" | "passed" | "failed" | "inconclusive";
+  /** Đề xuất của AI (chỉ là gợi ý, giáo viên chốt). */
+  problem_type_ai_id: string | null;
+  problem_type_ai_dkey: string | null;
+  problem_type_ai_name: string | null;
+  problem_type_ai_note: string | null;
+  /** Lần giải AI gần nhất: đáp án, kết luận SymPy, lời giải. */
+  ai_solve: AiSolveView | null;
+}
+
+export interface AiSolveView {
+  answer: string | null;
+  status: "passed" | "failed" | "inconclusive";
+  messages: string[];
+  applied: boolean;
+  agrees: boolean | null;
+  solution: string;
+  model: string | null;
+  current: boolean;
+  checks: { item: string; spec: string; status: string; computed: string; expected: string; message: string }[];
 }
 
 export async function listExamQuestions(tx: Tx, examId: string): Promise<QuestionView[]> {
@@ -201,16 +227,30 @@ export async function listExamQuestions(tx: Tx, examId: string): Promise<Questio
             COALESCE((SELECT array_agg(a.code ORDER BY a.created_at) FROM question_code_aliases a WHERE a.question_id = q.id), '{}') AS code_aliases,
             q.question_type, q.source_page_id AS page_id, p.page_number, q.source_question_number, q.sort_index,
             q.content, q.latex_source, q.difficulty, q.difficulty_ai, q.correct_answer, q.has_figure, q.issues,
-            q.teacher_review_status, q.current_version, e.source AS extraction_source, q.updated_at
+            q.teacher_review_status, q.current_version, e.source AS extraction_source, q.updated_at,
+            q.answer_source, q.math_validation_status, q.problem_type_ai_id, ta.dkey AS problem_type_ai_dkey, ta.name AS problem_type_ai_name,
+            q.problem_type_ai_note,
+            (SELECT jsonb_build_object('answer', s.verification->'answer', 'status', s.verification->'status', 'messages', s.verification->'messages',
+                    'applied', s.verification->'applied', 'agrees', s.verification->'agrees', 'checks', s.verification->'checks',
+                    'solution', s.content, 'model', s.ai_model, 'version', s.verification->'version')
+               FROM question_solutions s WHERE s.question_id = q.id AND s.source = 'ai' AND s.verification ? 'run'
+              ORDER BY s.created_at DESC LIMIT 1) AS ai_solve
        FROM questions q
        LEFT JOIN exam_pages p ON p.id = q.source_page_id
        LEFT JOIN page_extractions e ON e.id = q.extraction_id
        LEFT JOIN math_problem_types t ON t.id = q.problem_type_id
+       LEFT JOIN math_problem_types ta ON ta.id = q.problem_type_ai_id
       WHERE q.source_exam_id = $1 AND q.deleted_at IS NULL AND q.parent_id IS NULL
       ORDER BY p.page_number NULLS LAST, q.sort_index NULLS LAST, q.created_at`,
     [examId],
   );
-  return rows.map(({ question_type, ...r }) => ({ ...r, kind: KIND_OF[question_type] ?? "TN" })) as QuestionView[];
+  return rows.map(({ question_type, ai_solve, ...r }) => ({
+    ...r,
+    kind: KIND_OF[question_type] ?? "TN",
+    ai_solve: ai_solve
+      ? { ...ai_solve, messages: ai_solve.messages ?? [], checks: ai_solve.checks ?? [], current: ai_solve.version === r.current_version }
+      : null,
+  })) as QuestionView[];
 }
 
 export const questionEditSchema = z.object({
@@ -240,6 +280,8 @@ export async function updateQuestionLatex(tx: Tx, user: { id: string }, question
   const latex = serializeQuestion({ ...toInput(q), level: q.level }, "extract");
   await tx.query(
     `UPDATE questions SET question_type = $2, content = $3, correct_answer = $4, latex_source = $5, difficulty = $6,
+        answer_source = CASE WHEN $4::text IS NULL THEN NULL WHEN $4::text IS DISTINCT FROM correct_answer THEN 'teacher' ELSE answer_source END,
+        math_validation_status = CASE WHEN $4::text IS DISTINCT FROM correct_answer THEN 'not_checked' ELSE math_validation_status END,
         difficulty_ai = COALESCE(difficulty_ai, $7), source_question_number = $8, has_figure = $9, issues = $10, current_version = $11
       WHERE id = $1`,
     [questionId, TYPE_OF[q.kind], q.stem, correctAnswerText(q), latex, input.difficulty, q.level, q.sourceNumber, q.hasFigure,
@@ -274,6 +316,7 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
   const out: string[] = [];
   let exported = 0;
   const skipped: string[] = [];
+  const aiUnverified: string[] = [];
   for (const q of qs) {
     const parsed = q.latex_source ? parseTrondethi(q.latex_source, "extract").questions[0] : undefined;
     const label = `${q.code ?? q.public_id}${q.source_question_number ? ` (câu ${q.source_question_number} trang ${q.page_number})` : ""}`;
@@ -283,12 +326,15 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
     }
     const level = q.difficulty ?? parsed.level;
     const id = q.code ?? q.public_id;
-    const code = hasErrors(parsed) ? null : serializeQuestion({ ...toInput(parsed), id, level }, "bank");
+    // Đáp án do AI đề xuất mà SymPy bác bỏ: không xuất (tránh đưa đáp án sai vào đề).
+    const aiRejected = q.answer_source === "ai" && q.math_validation_status === "failed";
+    const code = hasErrors(parsed) || aiRejected ? null : serializeQuestion({ ...toInput(parsed), id, level }, "bank");
+    if (code && q.answer_source === "ai" && q.math_validation_status !== "passed") aiUnverified.push(label);
     if (code) {
       out.push(code);
       exported++;
     } else {
-      const why = hasErrors(parsed) ? "còn lỗi cấu trúc" : "chưa có đáp án";
+      const why = hasErrors(parsed) ? "còn lỗi cấu trúc" : aiRejected ? "đáp án AI bị SymPy bác bỏ" : "chưa có đáp án";
       skipped.push(`${label}: ${why}`);
       const raw = serializeQuestion({ ...toInput(parsed), id, level }, "extract") ?? q.latex_source ?? "";
       out.push(`% CHƯA XUẤT (${why}):\n${raw.split("\n").map((l) => `% ${l}`).join("\n")}`);
@@ -299,8 +345,9 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
     `% Xuất từ MathExam AI ${new Date().toISOString().slice(0, 10)}: ${exported}/${qs.length} câu dùng được với gói trondethi.`,
     "% Quy ước: phương án ĐẦU TIÊN trong \\cauTN là đáp án đúng (gói tự đảo). Cần XeLaTeX hoặc LuaLaTeX.",
     ...(qs.some((q) => !q.code) ? [`% ${qs.filter((q) => !q.code).length} câu chưa chọn dạng nên còn dùng mã nội bộ MATH-...; chọn dạng để cấp mã T..-C..-B..-D..-mức-số.`] : []),
+    ...(aiUnverified.length ? ["% Đáp án do AI giải, SymPy CHƯA kiểm được, cần Thầy/Cô xem lại:", ...aiUnverified.map((s) => `%   - ${s}`)] : []),
     ...(skipped.length ? ["% Câu chưa xuất (đang để dạng chú thích bên dưới):", ...skipped.map((s) => `%   - ${s}`)] : []),
     "",
   ];
-  return { tex: header.join("\n") + out.join("\n\n") + "\n", exported, total: qs.length, skipped };
+  return { tex: header.join("\n") + out.join("\n\n") + "\n", exported, total: qs.length, skipped, aiUnverified };
 }

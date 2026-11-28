@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "test:e2e": "tsx tests/e2e/run.ts"
+    "test:e2e": "tsx tests/e2e/run.ts",
+    "mathcheck:setup": "python3 -m venv .venv-mathcheck && .venv-mathcheck/bin/pip install -r tools/mathcheck/requirements.txt"
   },
   "dependencies": {
     "katex": "^0.16.22",

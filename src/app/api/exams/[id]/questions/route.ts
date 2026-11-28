@@ -6,7 +6,7 @@ import { listExamQuestions } from "@/server/repos/questions";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-/** Câu hỏi đã tách của đề + trạng thái đọc từng trang + job đọc đề gần nhất. */
+/** Câu hỏi đã tách của đề + trạng thái đọc từng trang + job đọc đề / giải gần nhất. */
 export const GET = route(async (_req, ctx: Ctx) => {
   const user = await requireUser();
   const examId = z.string().uuid().parse((await ctx.params).id);
@@ -27,12 +27,25 @@ export const GET = route(async (_req, ctx: Ctx) => {
         WHERE exam_id = $1 AND job_type = 'questions.extract' ORDER BY created_at DESC LIMIT 1`,
       [examId],
     );
+    const solveJob = await tx.query(
+      `SELECT id, status, progress, progress_label, last_error, result, created_at FROM ai_jobs
+        WHERE exam_id = $1 AND job_type = 'questions.solve' ORDER BY created_at DESC LIMIT 1`,
+      [examId],
+    );
+    const solveRoute = await tx.query(
+      `SELECT 1 FROM ai_task_routes r JOIN ai_provider_configs c ON c.id = r.provider_config_id
+        WHERE r.owner_id = $1 AND r.task IN ('math_reasoning', 'ocr') AND c.deleted_at IS NULL AND c.is_enabled`,
+      [user.id],
+    );
     const route = await tx.query(
       `SELECT 1 FROM ai_task_routes r JOIN ai_provider_configs c ON c.id = r.provider_config_id
         WHERE r.owner_id = $1 AND r.task = 'ocr' AND c.deleted_at IS NULL AND c.is_enabled`,
       [user.id],
     );
-    return { questions, pages: pages.rows, job: job.rows[0] ?? null, aiConfigured: (route.rowCount ?? 0) > 0, grade: exam.grade };
+    return {
+      questions, pages: pages.rows, job: job.rows[0] ?? null, solveJob: solveJob.rows[0] ?? null,
+      aiConfigured: (route.rowCount ?? 0) > 0, solveConfigured: (solveRoute.rowCount ?? 0) > 0, grade: exam.grade,
+    };
   });
   return json(data);
 });

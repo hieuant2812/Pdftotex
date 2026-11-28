@@ -4,7 +4,7 @@
 1. **PostgreSQL 14+** (tự host hoặc Supabase).
 2. **Web**: `npm run build && npm start` (Node 20+), sau reverse proxy HTTPS.
 3. **Worker**: `npm run worker` – ít nhất một tiến trình; có thể chạy nhiều để xử lý song song.
-4. **Poppler** (`poppler-utils`) trên máy chạy worker.
+4. **Poppler** (`poppler-utils`) và **Python 3 + SymPy** trên máy chạy web và worker: `npm run mathcheck:setup` tạo `.venv-mathcheck`; hoặc đặt `MATHCHECK_PYTHON` trỏ tới Python có `sympy==1.14.0`. Ảnh Docker đã cài sẵn.
 5. **Storage**: thư mục bền vững (`STORAGE_LOCAL_DIR`, gắn volume) hoặc Supabase Storage (bucket **private**).
 
 ## Docker (chưa kiểm thử trong môi trường phát triển)

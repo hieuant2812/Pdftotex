@@ -32,9 +32,18 @@ Nền tảng web giúp giáo viên Toán THCS–THPT chuyển đề thi PDF/ản
 | Danh sách câu: hiển thị công thức (KaTeX), sửa bằng mã, chốt mức NB/TH/VD, lịch sử phiên bản | Hoàn thành | tích hợp + e2e |
 | Xuất file `.tex` cho gói trondethi (đáp án đúng đặt đầu; câu chưa có đáp án để dạng chú thích) | Hoàn thành | tích hợp + e2e; **chưa biên dịch thử** (máy chủ chưa có XeLaTeX) |
 
+## Phase 3 có gì (giải, phân loại, kiểm tra đáp án, miễn phí)
+
+| Module | Trạng thái | Kiểm thử |
+|---|---|---|
+| Mã câu theo quy ước giáo viên `T<lớp>-C<chương>-B<bài>-D<dạng>-<mức>-<số>`, đổi mức chỉ đổi phần mức, giữ mã cũ để tra cứu, dạng tự thêm từ D901 | Hoàn thành | unit + tích hợp + e2e |
+| AI giải + đề xuất dạng và mức (Gemini miễn phí hoặc chép-dán), không ghi đè đáp án in sẵn, không tự duyệt | Hoàn thành | tích hợp với máy chủ Gemini giả lập + e2e chép-dán; **chưa thử key thật** |
+| Kiểm tra đáp án độc lập bằng SymPy (PT, BPT, giá trị, đồng nhất thức, tập hợp, đếm số nguyên); đáp án bị bác không được nhận, không được xuất | Hoàn thành | unit (chạy SymPy thật) + tích hợp + e2e |
+| Nhận đề xuất dạng/mức một lần bấm (cấp mã) | Hoàn thành | e2e |
+
 ## Cài đặt nhanh (máy phát triển)
 
-Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`).
+Yêu cầu: Node.js 20+, PostgreSQL 14+, Poppler (`pdfinfo`, `pdftoppm`), Python 3 (bộ kiểm tra SymPy: `npm run mathcheck:setup`).
 
 ```bash
 npm install
@@ -61,7 +70,7 @@ npm run test:e2e         # trình duyệt thật, cần web + worker đang chạ
 npm run typecheck
 ```
 
-Kết quả gần nhất: 76/76 test unit + tích hợp, 22/22 bước e2e.
+Kết quả gần nhất: 96/96 test unit + tích hợp, 24/24 bước e2e.
 
 ## Tài liệu
 

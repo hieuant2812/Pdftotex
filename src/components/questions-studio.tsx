@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { extractionPrompt } from "@/lib/extraction-prompt";
+import { parseSolveOutput } from "@/lib/solve-prompt";
 import { codePrefix } from "@/lib/question-code";
 import { api } from "@/lib/client-api";
 import { type Issue, type ParsedQuestion, parseTrondethi } from "@/lib/trondethi";
@@ -40,7 +41,24 @@ interface QuestionView {
   issues: Issue[];
   current_version: number;
   extraction_source: string | null;
+  answer_source: "printed" | "teacher" | "ai" | null;
+  math_validation_status: "not_checked" | "passed" | "failed" | "inconclusive";
+  problem_type_ai_id: string | null;
+  problem_type_ai_dkey: string | null;
+  problem_type_ai_name: string | null;
+  problem_type_ai_note: string | null;
+  ai_solve: {
+    answer: string | null;
+    status: "passed" | "failed" | "inconclusive";
+    messages: string[];
+    applied: boolean;
+    agrees: boolean | null;
+    solution: string;
+    model: string | null;
+    current: boolean;
+  } | null;
 }
+type JobView = { id: string; status: string; progress: number; progress_label: string | null; last_error: string | null; result: Record<string, number> | null };
 interface PageView {
   id: string;
   page_number: number;
@@ -52,8 +70,10 @@ interface PageView {
 interface Data {
   questions: QuestionView[];
   pages: PageView[];
-  job: { id: string; status: string; progress: number; progress_label: string | null; last_error: string | null; result: Record<string, number> | null } | null;
+  job: JobView | null;
+  solveJob: JobView | null;
   aiConfigured: boolean;
+  solveConfigured: boolean;
   grade: number | null;
 }
 
@@ -73,6 +93,7 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
   const [busy, setBusy] = useState(false);
   const [manualPage, setManualPage] = useState<string | null>(null);
   const [types, setTypes] = useState<ProblemType[]>([]);
+  const [solvePanel, setSolvePanel] = useState(false);
   const loadTypes = useCallback(async (grade: number | null) => {
     if (!grade) return;
     try {
@@ -95,7 +116,8 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
   useEffect(() => {
     load();
   }, [load]);
-  const running = data?.job && (data.job.status === "queued" || data.job.status === "running");
+  const isActive = (j: JobView | null | undefined) => !!j && (j.status === "queued" || j.status === "running");
+  const running = isActive(data?.job) || isActive(data?.solveJob);
   useEffect(() => {
     if (!running) return;
     const t = setInterval(load, 3000);
@@ -107,6 +129,19 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
     setErr(null);
     try {
       await api(`/api/exams/${examId}/extract`, { method: "POST", json: {} });
+      await load();
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const startSolve = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      await api(`/api/exams/${examId}/solve`, { method: "POST", json: {} });
       await load();
     } catch (e) {
       setErr((e as Error).message);
@@ -130,6 +165,14 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
           <p className="mt-1 text-xs text-slate-500">
             {data.questions.length} câu · {complete} câu có đáp án · {withErrors} câu còn lỗi cấu trúc · {selected.length}/{totalPages} trang được chọn
           </p>
+          {data.questions.length > 0 && (
+            <p className="mt-0.5 text-xs text-slate-500" data-testid="solve-stats">
+              Kiểm tra SymPy: {data.questions.filter((q) => q.math_validation_status === "passed").length} khớp ·{" "}
+              {data.questions.filter((q) => q.math_validation_status === "failed").length} không khớp ·{" "}
+              {data.questions.filter((q) => q.math_validation_status === "inconclusive").length} chưa kiểm được ·{" "}
+              {data.questions.filter((q) => q.math_validation_status === "not_checked").length} chưa giải
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {data.aiConfigured ? (
@@ -139,6 +182,15 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
           ) : (
             <Link href="/settings" className="btn-secondary" title="Thêm key Gemini miễn phí và chọn model cho tác vụ OCR">Cài key AI để đọc tự động</Link>
           )}
+          {data.solveConfigured && (
+            <button className="btn-primary" disabled={busy || !!running || !data.questions.length} onClick={startSolve} data-testid="solve-ai"
+              title="AI giải, đề xuất dạng và mức; đáp án được kiểm tra lại bằng SymPy. Không ghi đè đáp án in sẵn.">
+              Giải &amp; phân loại bằng AI
+            </button>
+          )}
+          <button className="btn-secondary" disabled={!data.questions.length} onClick={() => setSolvePanel((v) => !v)} data-testid="solve-manual-open">
+            Giải bằng chép-dán
+          </button>
           <a className={`btn-secondary ${data.questions.length ? "" : "pointer-events-none opacity-50"}`} href={`/api/exams/${examId}/export`} data-testid="export-tex">
             Tải file trondethi (.tex)
           </a>
@@ -149,6 +201,8 @@ export function QuestionsStudio({ examId, title, totalPages }: { examId: string;
       {data.job && (
         <JobCard job={data.job} />
       )}
+      {data.solveJob && <SolveJobCard job={data.solveJob} />}
+      {solvePanel && <SolvePanel examId={examId} onClose={() => setSolvePanel(false)} onSaved={load} />}
 
       {!data.aiConfigured && (
         <div className="card mb-4 px-4 py-3 text-sm text-slate-700">
@@ -228,6 +282,150 @@ function JobCard({ job }: { job: NonNullable<Data["job"]> }) {
     </div>
   );
 }
+
+function SolveJobCard({ job }: { job: JobView }) {
+  const active = job.status === "queued" || job.status === "running";
+  if (!active && job.status !== "failed") {
+    const r = job.result;
+    if (!r) return null;
+    return (
+      <div className="card mb-4 px-4 py-2 text-sm text-slate-700" data-testid="solve-result">
+        Lần giải AI gần nhất: {r.solved ?? 0}/{r.questions ?? 0} câu, nhận {r.applied ?? 0} đáp án mới. SymPy: {r.passed ?? 0} khớp, {r.failed ?? 0} không khớp,{" "}
+        {r.inconclusive ?? 0} chưa kiểm được.
+        {r.remaining ? ` Còn ${r.remaining} câu chưa giải (hết lượt miễn phí hoặc lỗi): dùng “Giải bằng chép-dán” hoặc chạy lại sau.` : ""}
+      </div>
+    );
+  }
+  return (
+    <div className="card mb-4 px-4 py-3" data-testid="solve-job">
+      <div className="flex items-center justify-between text-sm">
+        <span className="text-slate-700">{job.status === "failed" ? `Giải AI thất bại: ${job.last_error ?? ""}` : job.progress_label ?? "Đang chờ worker..."}</span>
+        {active && <span className="text-slate-500">{Math.round(job.progress * 100)}%</span>}
+      </div>
+      {active && (
+        <div className="mt-2 h-1.5 overflow-hidden rounded bg-slate-100">
+          <div className="h-full bg-brand-600 transition-all" style={{ width: `${Math.max(3, job.progress * 100)}%` }} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface SolveReportView {
+  items: { publicId: string; answer: string | null; applied: boolean; verdict: string; messages: string[] }[];
+  missing: string[];
+  unknownIds: string[];
+  issues: Issue[];
+  applied: number;
+  passed: number;
+  failed: number;
+  inconclusive: number;
+}
+
+/** Giải bằng chép-dán: chép lời nhắc (chia nhóm) vào chat AI miễn phí, dán kết quả \giai[...] về; vẫn qua SymPy. */
+function SolvePanel({ examId, onClose, onSaved }: { examId: string; onClose: () => void; onSaved: () => Promise<void> }) {
+  const [batches, setBatches] = useState<{ ids: string[]; prompt: string }[] | null>(null);
+  const [force, setForce] = useState(false);
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [report, setReport] = useState<SolveReportView | null>(null);
+  const [saving, setSaving] = useState(false);
+  const loadPrompts = useCallback(async () => {
+    try {
+      setBatches((await api<{ batches: { ids: string[]; prompt: string }[] }>(`/api/exams/${examId}/solve/prompt?size=15${force ? "&force=1" : ""}`)).batches);
+    } catch (e) {
+      setMsg((e as Error).message);
+    }
+  }, [examId, force]);
+  useEffect(() => {
+    loadPrompts();
+  }, [loadPrompts]);
+  const preview = useMemo(() => (text.trim() ? parseSolveOutput(text) : null), [text]);
+  const copy = async (prompt: string, k: number) => {
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setMsg(`Đã chép lời nhắc nhóm ${k + 1}. Dán vào Gemini hoặc ChatGPT (bản miễn phí).`);
+    } catch {
+      setMsg("Trình duyệt chặn chép tự động: mở “Xem lời nhắc”, bôi đen rồi chép.");
+    }
+  };
+  const save = async () => {
+    setSaving(true);
+    setMsg(null);
+    try {
+      const r = await api<SolveReportView>(`/api/exams/${examId}/solve/manual`, { method: "POST", json: { rawOutput: text } });
+      setReport(r);
+      setText("");
+      await onSaved();
+      await loadPrompts();
+    } catch (e) {
+      setMsg((e as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <div className="card mb-4 p-4" data-testid="solve-panel">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="font-semibold text-slate-900">Giải &amp; phân loại bằng chép-dán</h2>
+        <button className="btn-ghost px-2 py-1 text-xs" onClick={onClose}>Đóng</button>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="space-y-2 text-sm">
+          <ol className="list-decimal space-y-1 pl-5 text-slate-700">
+            <li>Chép lời nhắc từng nhóm, dán vào <a className="text-brand-600 underline" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a> hoặc <a className="text-brand-600 underline" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> bản miễn phí.</li>
+            <li>Chép câu trả lời (các lệnh \giai[...]{"{...}"}) dán vào ô bên phải rồi bấm Lưu. Có thể dán nhiều nhóm một lúc.</li>
+            <li>Máy kiểm tra lại đáp án bằng SymPy. Đáp án in sẵn không bị ghi đè; mức và dạng chỉ là đề xuất.</li>
+          </ol>
+          <label className="flex items-center gap-2 text-xs text-slate-600">
+            <input type="checkbox" checked={force} onChange={(e) => setForce(e.target.checked)} /> Giải lại cả câu đã giải
+          </label>
+          {batches === null ? (
+            <div className="text-xs text-slate-500">Đang tạo lời nhắc...</div>
+          ) : batches.length === 0 ? (
+            <div className="text-xs text-emerald-700" data-testid="solve-none">Mọi câu đã có lời giải AI ở phiên bản hiện tại.</div>
+          ) : (
+            batches.map((b, k) => (
+              <div key={k} className="flex flex-wrap items-center gap-2 rounded border border-slate-200 px-2 py-1.5">
+                <span className="text-xs text-slate-700">Nhóm {k + 1}: {b.ids.length} câu</span>
+                <button className="btn-secondary px-2 py-1 text-xs" onClick={() => copy(b.prompt, k)} data-testid="copy-solve-prompt">Chép lời nhắc</button>
+                <details className="w-full">
+                  <summary className="cursor-pointer text-xs text-slate-500">Xem lời nhắc</summary>
+                  <textarea readOnly className="input mt-1 h-40 font-mono text-xs" value={b.prompt} data-testid="solve-prompt-text" />
+                </details>
+              </div>
+            ))
+          )}
+        </div>
+        <div className="space-y-2 text-sm">
+          <textarea className="input h-56 font-mono text-xs" placeholder="Dán kết quả của AI vào đây (các lệnh \giai[id=...,dapan=...]{lời giải})"
+            value={text} onChange={(e) => setText(e.target.value)} data-testid="solve-paste" />
+          {preview && (
+            <div className="rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs" data-testid="solve-preview">
+              <div>Đọc được {preview.items.length} câu, {preview.items.filter((i) => Object.keys(i.checks).length).length} câu có đặc tả kiểm tra SymPy.</div>
+              {preview.issues.map((i, k) => <div key={k} className={SEV_CLS[i.severity]}>{i.message}</div>)}
+            </div>
+          )}
+          {msg && <div className="text-xs text-slate-700">{msg}</div>}
+          <button className="btn-primary" disabled={saving || !preview?.items.length} onClick={save} data-testid="solve-save">{saving ? "Đang kiểm tra..." : "Lưu và kiểm tra"}</button>
+          {report && (
+            <div className="rounded border border-slate-200 px-3 py-2 text-xs" data-testid="solve-report">
+              <div className="font-medium">Đã ghi {report.items.length} câu, nhận {report.applied} đáp án mới. SymPy: {report.passed} khớp, {report.failed} không khớp, {report.inconclusive} chưa kiểm được.</div>
+              {report.issues.map((i, k) => <div key={k} className={SEV_CLS[i.severity]}>{i.message}</div>)}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const ANSWER_SOURCE: Record<string, string> = { printed: "Đáp án in sẵn", teacher: "Đáp án GV nhập", ai: "Đáp án AI" };
+const CHECK_BADGE: Record<string, { label: string; cls: string; title: string }> = {
+  passed: { label: "✓ SymPy khớp", cls: "bg-emerald-50 text-emerald-700", title: "Đáp án được kiểm tra lại độc lập bằng SymPy" },
+  failed: { label: "✗ SymPy không khớp", cls: "bg-red-50 text-red-700", title: "Kết quả SymPy khác đáp án: cần xem lại" },
+  inconclusive: { label: "SymPy chưa kiểm được", cls: "bg-amber-50 text-amber-800", title: "Câu không mô tả được bằng công cụ, hoặc SymPy không kết luận: giáo viên kiểm tra" },
+};
 
 async function copyPageImage(url: string) {
   const blob = await (await fetch(url, { credentials: "same-origin" })).blob();
@@ -391,7 +589,14 @@ function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () 
         {q.code_aliases.length > 0 && <span title={q.code_aliases.join(", ")}>(mã cũ: {q.code_aliases.length})</span>}
         {q.difficulty ? <span className="badge bg-brand-50 text-brand-700">Mức {q.difficulty}</span> : q.difficulty_ai && <span className="badge bg-slate-100 text-slate-600" title="Mức do AI đề xuất, chưa được giáo viên chốt">AI đề xuất {q.difficulty_ai}</span>}
         {q.has_figure && <span className="badge bg-violet-50 text-violet-700">Có hình</span>}
-        {q.correct_answer === null && <span className="badge bg-amber-50 text-amber-800">Chưa có đáp án</span>}
+        {q.correct_answer === null ? (
+          <span className="badge bg-amber-50 text-amber-800">Chưa có đáp án</span>
+        ) : q.answer_source && <span className="badge bg-slate-100 text-slate-700" data-testid="answer-source">{ANSWER_SOURCE[q.answer_source]}</span>}
+        {CHECK_BADGE[q.math_validation_status] && (
+          <span className={`badge ${CHECK_BADGE[q.math_validation_status].cls}`} title={CHECK_BADGE[q.math_validation_status].title} data-testid="check-badge">
+            {CHECK_BADGE[q.math_validation_status].label}
+          </span>
+        )}
         {q.current_version > 1 && <span>đã sửa (v{q.current_version})</span>}
         <span className="ml-auto flex gap-1">
           <button className="btn-ghost px-2 py-1 text-xs" onClick={() => setCoding((v) => !v)} data-testid="open-code">{q.code ? "Đổi dạng/mức" : "Chọn dạng"}</button>
@@ -402,6 +607,7 @@ function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () 
       {q.problem_type_name && !coding && (
         <div className="mb-1 text-xs text-slate-500">Dạng {q.problem_type_dkey}: {q.problem_type_name}</div>
       )}
+      {!coding && <AiSuggestion q={q} onChanged={onChanged} onPick={() => setCoding(true)} />}
       {coding && <CodePicker q={q} {...tp} onDone={async () => { setCoding(false); await onChanged(); }} />}
       {!editing && parsed && (
         <div className="space-y-2 text-sm leading-relaxed text-slate-800">
@@ -429,6 +635,12 @@ function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () 
           )}
           {parsed.kind === "TLN" && <div>Đáp án: <b>{parsed.answer ?? "?"}</b></div>}
           {parsed.solution && <details className="text-xs text-slate-600"><summary className="cursor-pointer">Lời giải</summary><MathText text={parsed.solution} /></details>}
+          {q.ai_solve && q.ai_solve.solution && q.ai_solve.solution !== parsed.solution && (
+            <details className="text-xs text-slate-600" data-testid="ai-solution">
+              <summary className="cursor-pointer">Lời giải AI{q.ai_solve.answer ? ` (đáp án ${q.ai_solve.answer})` : ""}{q.ai_solve.current ? "" : ", trước khi sửa"}</summary>
+              <MathText text={q.ai_solve.solution} />
+            </details>
+          )}
         </div>
       )}
       {editing && (
@@ -457,10 +669,50 @@ function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () 
   );
 }
 
+/** Đề xuất của AI: kết quả kiểm tra, dạng và mức. Giáo viên nhận bằng một lần bấm (cấp mã theo quy ước). */
+function AiSuggestion({ q, onChanged, onPick }: { q: QuestionView; onChanged: () => Promise<void>; onPick: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  const s = q.ai_solve;
+  const level = q.difficulty_ai === "VDC" ? "VD" : q.difficulty_ai;
+  const canAccept = !!q.problem_type_ai_id && !!level && (q.problem_type_ai_id !== q.problem_type_id || level !== q.difficulty);
+  if (!s?.current && !canAccept && !q.problem_type_ai_note) return null;
+  const accept = async () => {
+    setErr(null);
+    try {
+      await api(`/api/questions/${q.id}/code`, { method: "PUT", json: { problemTypeId: q.problem_type_ai_id, level } });
+      await onChanged();
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+  };
+  return (
+    <div className="mb-2 space-y-1 rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700" data-testid="ai-suggestion">
+      {s?.current && s.messages.length > 0 && (
+        <ul className="space-y-0.5">
+          {s.messages.map((m, k) => <li key={k} className={s.status === "failed" ? "text-red-700" : s.status === "passed" ? "text-emerald-700" : "text-amber-800"}>• {m}</li>)}
+        </ul>
+      )}
+      {canAccept && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span>AI đề xuất: dạng <b>{q.problem_type_ai_dkey}</b> {q.problem_type_ai_name}, mức <b>{level}</b>.</span>
+          <button className="btn-secondary px-2 py-0.5 text-xs" onClick={accept} data-testid="accept-suggestion">Chấp nhận đề xuất</button>
+        </div>
+      )}
+      {!q.problem_type_ai_id && q.problem_type_ai_note && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span>AI đề xuất dạng mới: “{q.problem_type_ai_note}”{level ? `, mức ${level}` : ""}.</span>
+          <button className="btn-ghost px-2 py-0.5 text-xs" onClick={onPick}>Chọn dạng hoặc thêm dạng mới</button>
+        </div>
+      )}
+      {err && <div className="text-red-600">{err}</div>}
+    </div>
+  );
+}
+
 function CodePicker({ q, types, grade, onTypesChanged, onDone }: { q: QuestionView; onDone: () => Promise<void> } & TypeProps) {
   const [filter, setFilter] = useState("");
-  const [typeId, setTypeId] = useState(q.problem_type_id ?? "");
-  const [level, setLevel] = useState(q.difficulty ?? q.difficulty_ai ?? "");
+  const [typeId, setTypeId] = useState(q.problem_type_id ?? q.problem_type_ai_id ?? "");
+  const [level, setLevel] = useState(q.difficulty ?? (q.difficulty_ai === "VDC" ? "VD" : q.difficulty_ai) ?? "");
   const [err, setErr] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [nt, setNt] = useState({ chapter: "", lesson: "", name: "" });

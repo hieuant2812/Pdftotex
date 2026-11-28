@@ -1,6 +1,7 @@
 import os from "node:os";
 import { EXTRACT_JOB, onExtractFinalFailure, runExtractJob } from "./extract";
 import { INGEST_JOB, JobCancelled, PermanentJobError, onIngestFinalFailure, runIngestJob } from "./ingest";
+import { SOLVE_JOB, runSolveJob } from "./solve";
 import { claimJob, completeJob, failJob, logJob, markCancelled, recoverStaleJobs, type JobRow } from "./queue";
 
 interface Handler {
@@ -12,6 +13,7 @@ interface Handler {
 export const handlers: Record<string, Handler> = {
   [INGEST_JOB]: { run: runIngestJob, onFinalFailure: onIngestFinalFailure },
   [EXTRACT_JOB]: { run: runExtractJob, onFinalFailure: onExtractFinalFailure },
+  [SOLVE_JOB]: { run: runSolveJob },
 };
 
 export const workerId = () => `${os.hostname()}:${process.pid}`;

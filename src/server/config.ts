@@ -13,6 +13,8 @@ const schema = z.object({
   MAX_UPLOAD_MB: z.coerce.number().positive().default(50),
   MAX_FILES_PER_UPLOAD: z.coerce.number().int().positive().default(20),
   MAX_PDF_PAGES: z.coerce.number().int().positive().default(60),
+  /** Python có cài sympy, dùng cho bộ kiểm tra toán (tools/mathcheck/check.py). */
+  MATHCHECK_PYTHON: z.string().default("./.venv-mathcheck/bin/python"),
   PAGE_RENDER_DPI: z.coerce.number().int().min(72).max(400).default(170),
   ALLOW_REGISTRATION: z
     .enum(["true", "false"])

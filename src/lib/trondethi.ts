@@ -9,7 +9,8 @@
  *  - "bank": file ngân hàng của giáo viên. Không có dung= thì phương án ĐẦU là đáp án đúng (quy ước của gói).
  *  - "extract": mã do AI / chép-dán sinh ra khi đọc đề. Phương án giữ đúng thứ tự trên đề, đáp án chỉ lấy từ
  *    dung=; thiếu dung= nghĩa là CHƯA BIẾT đáp án (không được đoán). Ý đúng/sai và đáp án TLN dùng "?" khi chưa biết.
- *    Thêm hai khóa riêng chỉ dùng nội bộ: cau (số câu trên đề gốc), hinh (co/khong). Khi xuất file sẽ bỏ đi.
+ *    Khóa riêng chỉ dùng nội bộ: cau (số câu trên đề gốc), hinh (co/khong), dang (D124 hoặc moi:<tên>), kiemtra (đặc tả
+ *    cho bộ kiểm tra SymPy). Khi xuất file sẽ bỏ đi.
  * Dùng chung cho server và trình duyệt (xem trước khi dán), không phụ thuộc Node.
  */
 
@@ -50,7 +51,7 @@ export interface ParseResult {
 }
 
 const PACKAGE_KEYS = new Set(["id", "muc", "loigiai", "dung", "cot"]);
-const EXTRACT_KEYS = new Set(["cau", "hinh"]);
+const EXTRACT_KEYS = new Set(["cau", "hinh", "dang", "kiemtra"]);
 export const LEVELS = ["NB", "TH", "VD"] as const;
 
 /** Bỏ chú thích LaTeX (% đến hết dòng, trừ \%), giữ nguyên số dòng. */
@@ -70,13 +71,13 @@ export function stripComments(src: string): string {
     .join("\n");
 }
 
-function skipWs(s: string, i: number) {
+export function skipWs(s: string, i: number) {
   while (i < s.length && /\s/.test(s[i])) i++;
   return i;
 }
 
 /** Đọc nhóm {...} cân bằng bắt đầu tại s[i] === "{". Trả về nội dung và vị trí sau "}". */
-function readGroup(s: string, i: number): { body: string; end: number } | null {
+export function readGroup(s: string, i: number): { body: string; end: number } | null {
   if (s[i] !== "{") return null;
   let depth = 0;
   for (let j = i; j < s.length; j++) {
@@ -95,7 +96,7 @@ function readGroup(s: string, i: number): { body: string; end: number } | null {
 }
 
 /** Đọc [ ... ] ở mức ngoài cùng (dấu ] nằm trong {} không tính). */
-function readOptional(s: string, i: number): { body: string; end: number } | null {
+export function readOptional(s: string, i: number): { body: string; end: number } | null {
   if (s[i] !== "[") return null;
   let depth = 0;
   for (let j = i + 1; j < s.length; j++) {
