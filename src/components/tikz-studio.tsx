@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/client-api";
+import { extractGeometryJson, geometryPrompt } from "@/lib/tikz/geometry-prompt";
 import type { FigureCheck, FigureSpec } from "@/lib/tikz/figure";
 import type { EdgeResult, GeometrySpec } from "@/lib/tikz/geometry";
 import * as P from "@/lib/tikz/presets";
@@ -414,6 +415,7 @@ export function TikzStudio({ question, openId }: { question: QuestionBrief | nul
 
             {mode === "geometry" && (
               <div className="space-y-3">
+                <AiGeometry onModel={(m) => setModelText(JSON.stringify(m, null, 2))} />
                 <div className="grid gap-2 sm:grid-cols-2">
                   <label className="text-sm"><span className="label">Mẫu</span>
                     <select className="input" value={pp.preset} onChange={(e) => applyPreset({ preset: e.target.value as Preset })} data-testid="tikz-preset">
@@ -692,5 +694,32 @@ function ChecksList({ checks, testid }: { checks: FigureCheck[]; testid: string 
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Dựng mô hình từ đề bài bằng AI bên ngoài (chép-dán): AI chỉ mô tả điểm và mặt, nét thấy/khuất do máy tính. */
+function AiGeometry({ onModel }: { onModel: (m: Record<string, unknown>) => void }) {
+  const [problem, setProblem] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  return (
+    <details className="rounded border border-slate-200 p-2 text-sm">
+      <summary className="cursor-pointer text-slate-700">Dựng mô hình từ đề bài bằng AI (chép-dán, miễn phí)</summary>
+      <div className="mt-2 space-y-2">
+        <textarea className="input h-20 w-full text-sm" placeholder="Dán đề bài: Cho hình chóp S.ABCD có đáy là hình vuông cạnh a, SA vuông góc với đáy, SA = a√2…" value={problem} onChange={(e) => setProblem(e.target.value)} data-testid="tikz-ai-problem" />
+        <button className="btn-secondary" disabled={problem.trim().length < 10} onClick={async () => {
+          try { await navigator.clipboard.writeText(geometryPrompt(problem)); setMsg({ ok: true, text: "Đã chép prompt. Dán vào Gemini/ChatGPT, rồi dán JSON trả về vào ô dưới." }); }
+          catch { setAnswer(geometryPrompt(problem)); setMsg({ ok: false, text: "Trình duyệt không cho chép tự động: prompt đang nằm trong ô dưới, hãy tự chép rồi xóa ô." }); }
+        }} data-testid="tikz-ai-prompt">Chép prompt</button>
+        <textarea className="input h-28 w-full font-mono text-xs" placeholder="Dán câu trả lời của AI (khối ```json ... ```)" value={answer} onChange={(e) => setAnswer(e.target.value)} data-testid="tikz-ai-answer" />
+        <button className="btn-secondary" disabled={!answer.trim()} onClick={() => {
+          const r = extractGeometryJson(answer);
+          if (!r.ok) { setMsg({ ok: false, text: r.message }); return; }
+          onModel(r.model);
+          setMsg({ ok: true, text: "Đã đưa vào mô hình. Bấm “Dựng hình” để máy tính kiểm tra và tính nét thấy/khuất." });
+        }} data-testid="tikz-ai-apply">Đưa vào mô hình</button>
+        {msg && <p className={`text-xs ${msg.ok ? "text-emerald-700" : "text-red-700"}`}>{msg.text}</p>}
+      </div>
+    </details>
   );
 }
