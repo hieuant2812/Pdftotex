@@ -16,9 +16,12 @@ export const GET = route(async (_req, ctx: Ctx) => {
   const data = await withUser(user, async (tx) => {
     const exam = await getExam(tx, id);
     if (!exam) return null;
-    const [pages, files, regions, jobs, warnings] = await Promise.all([
-      getExamPages(tx, id), getExamFiles(tx, id), listRegions(tx, id), listJobs(tx, { examId: id, limit: 10 }), listQualityWarnings(tx, id),
-    ]);
+    // Một giao dịch = một kết nối: chạy tuần tự (pg không hỗ trợ truy vấn song song trên cùng client).
+    const pages = await getExamPages(tx, id);
+    const files = await getExamFiles(tx, id);
+    const regions = await listRegions(tx, id);
+    const jobs = await listJobs(tx, { examId: id, limit: 10 });
+    const warnings = await listQualityWarnings(tx, id);
     return { exam, pages, files, regions, jobs, warnings };
   });
   if (!data) throw new HttpError(404, "Không tìm thấy đề thi.", "not_found");

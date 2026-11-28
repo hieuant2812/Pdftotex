@@ -406,7 +406,7 @@ function DocumentEditor({ doc, templates, onClose, onChanged }: { doc: DocRow; t
 
           <div className="card space-y-2 p-3" data-testid="latex-export">
             <div className="text-sm font-medium text-slate-700">Xuất bản</div>
-            <label className="flex items-center gap-1 text-sm"><input type="checkbox" checked={final} onChange={(e) => setFinal(e.target.checked)} /> Bản cuối (chặn khi còn lỗi biên dịch hoặc lỗi câu hỏi)</label>
+            <label className="flex items-center gap-1 text-sm"><input type="checkbox" checked={final} onChange={(e) => setFinal(e.target.checked)} data-testid="latex-final" /> Bản cuối (chặn khi còn lỗi biên dịch hoặc lỗi câu hỏi)</label>
             <div className="flex flex-wrap gap-2">
               {(["pdf", "zip", "tex", "json"] as const).map((f) => (
                 <button key={f} className="btn-secondary" onClick={() => doExport(f)} disabled={busy !== null} data-testid={`latex-export-${f}`}>
