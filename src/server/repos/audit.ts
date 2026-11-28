@@ -71,4 +71,11 @@ export const ACTION_LABELS: Record<string, string> = {
   "exam.export": "Xuất file trondethi",
   "question.code": "Cấp mã câu hỏi",
   "problem_type.create": "Thêm dạng toán",
+  "questions.solve": "Ghi kết quả giải",
+  "exam.solve": "Giải & phân loại bằng AI",
+  "exam.solve_manual": "Dán kết quả giải",
+  "tikz.create": "Tạo hình TikZ",
+  "tikz.update": "Sửa hình TikZ",
+  "tikz.approve": "Duyệt hình TikZ",
+  "tikz.delete": "Xóa hình TikZ",
 };

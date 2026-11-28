@@ -11,7 +11,9 @@ COPY . .
 RUN npm run build
 
 FROM node:22-bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils python3 python3-venv && rm -rf /var/lib/apt/lists/*
+# TikZ Studio (Phase 4) biên dịch thật bằng XeLaTeX; pdftocairo/pdfinfo nằm trong poppler-utils.
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils python3 python3-venv \
+      texlive-xetex texlive-pictures texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app ./

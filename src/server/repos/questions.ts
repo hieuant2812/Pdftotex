@@ -7,6 +7,7 @@ import {
 import type { Tx } from "../db";
 import { writeAudit } from "./audit";
 import { syncCodeLevel } from "./question-codes";
+import { approvedDiagramsForExam } from "./tikz";
 
 const TYPE_OF: Record<QKind, string> = { TN: "multiple_choice", DS: "true_false", TLN: "short_answer" };
 const KIND_OF: Record<string, QKind> = { multiple_choice: "TN", true_false: "DS", short_answer: "TLN" };
@@ -192,6 +193,7 @@ export interface QuestionView {
   difficulty_ai: string | null;
   correct_answer: string | null;
   has_figure: boolean;
+  tikz_validation_status: string;
   issues: Issue[];
   teacher_review_status: string;
   current_version: number;
@@ -226,7 +228,7 @@ export async function listExamQuestions(tx: Tx, examId: string): Promise<Questio
     `SELECT q.id, q.public_id, q.code, q.problem_type_id, t.dkey AS problem_type_dkey, t.name AS problem_type_name, q.grade,
             COALESCE((SELECT array_agg(a.code ORDER BY a.created_at) FROM question_code_aliases a WHERE a.question_id = q.id), '{}') AS code_aliases,
             q.question_type, q.source_page_id AS page_id, p.page_number, q.source_question_number, q.sort_index,
-            q.content, q.latex_source, q.difficulty, q.difficulty_ai, q.correct_answer, q.has_figure, q.issues,
+            q.content, q.latex_source, q.difficulty, q.difficulty_ai, q.correct_answer, q.has_figure, q.tikz_validation_status, q.issues,
             q.teacher_review_status, q.current_version, e.source AS extraction_source, q.updated_at,
             q.answer_source, q.math_validation_status, q.problem_type_ai_id, ta.dkey AS problem_type_ai_dkey, ta.name AS problem_type_ai_name,
             q.problem_type_ai_note,
@@ -317,8 +319,21 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
   let exported = 0;
   const skipped: string[] = [];
   const aiUnverified: string[] = [];
+  const diagrams = await approvedDiagramsForExam(tx, examId);
+  const figureMissing: string[] = [];
+  let figures = 0;
   for (const q of qs) {
     const parsed = q.latex_source ? parseTrondethi(q.latex_source, "extract").questions[0] : undefined;
+    // Hình TikZ đã được giáo viên duyệt thay cho dòng mô tả [Hình: ...]; hình chưa duyệt không đưa vào file.
+    const diag = diagrams.get(q.id);
+    if (parsed && diag) {
+      const fig = `\n\\begin{center}\n${diag.tikz_source}\n\\end{center}\n`;
+      const re = /\\textit\{\[Hình:[^\]]*\]\}/;
+      parsed.stem = re.test(parsed.stem) ? parsed.stem.replace(re, () => fig) : `${parsed.stem}${fig}`;
+      figures++;
+    } else if (parsed && q.has_figure) {
+      figureMissing.push(`${q.code ?? q.public_id}${q.source_question_number ? ` (câu ${q.source_question_number})` : ""}`);
+    }
     const label = `${q.code ?? q.public_id}${q.source_question_number ? ` (câu ${q.source_question_number} trang ${q.page_number})` : ""}`;
     if (!parsed) {
       skipped.push(`${label}: không có mã`);
@@ -345,9 +360,11 @@ export async function exportExamTrondethi(tx: Tx, examId: string) {
     `% Xuất từ MathExam AI ${new Date().toISOString().slice(0, 10)}: ${exported}/${qs.length} câu dùng được với gói trondethi.`,
     "% Quy ước: phương án ĐẦU TIÊN trong \\cauTN là đáp án đúng (gói tự đảo). Cần XeLaTeX hoặc LuaLaTeX.",
     ...(qs.some((q) => !q.code) ? [`% ${qs.filter((q) => !q.code).length} câu chưa chọn dạng nên còn dùng mã nội bộ MATH-...; chọn dạng để cấp mã T..-C..-B..-D..-mức-số.`] : []),
+    ...(figures ? [`% ${figures} câu có hình TikZ đã duyệt: preamble cần \\usepackage{tikz} và \\usepackage{pgfplots} (\\pgfplotsset{compat=1.18}).`] : []),
+    ...(figureMissing.length ? ["% Câu có hình nhưng CHƯA có hình TikZ được duyệt (còn dòng mô tả [Hình: ...]):", ...figureMissing.map((s) => `%   - ${s}`)] : []),
     ...(aiUnverified.length ? ["% Đáp án do AI giải, SymPy CHƯA kiểm được, cần Thầy/Cô xem lại:", ...aiUnverified.map((s) => `%   - ${s}`)] : []),
     ...(skipped.length ? ["% Câu chưa xuất (đang để dạng chú thích bên dưới):", ...skipped.map((s) => `%   - ${s}`)] : []),
     "",
   ];
-  return { tex: header.join("\n") + out.join("\n\n") + "\n", exported, total: qs.length, skipped, aiUnverified };
+  return { tex: header.join("\n") + out.join("\n\n") + "\n", exported, total: qs.length, skipped, aiUnverified, figures, figureMissing };
 }

@@ -335,9 +335,64 @@ async function main() {
     await shot(page, "11-ai-error");
   });
 
-  await step("Module chưa triển khai hiển thị trung thực giai đoạn, không có nút giả", async () => {
+  await step("TikZ Studio: dựng hình chóp, máy tính nét khuất, biên dịch thật, lưu, duyệt", async () => {
     await page.goto(`${BASE}/tikz-studio`);
-    await page.getByText("Chưa triển khai · Phase 4").waitFor();
+    await page.getByTestId("tikz-mode-geometry").click();
+    await page.getByTestId("tikz-preset").selectOption("pyramid");
+    await page.getByTestId("tikz-build").click();
+    await page.getByTestId("tikz-build-checks").getByText("Khuất: DC, AD, DS, SO", { exact: false }).waitFor();
+    const code = await page.getByTestId("tikz-code").inputValue();
+    assert(/\\draw\[dashed[^\]]*\] \(D\)--\(S\);/.test(code), "cạnh DS không được vẽ nét đứt");
+    await page.getByTestId("tikz-compile").click();
+    await page.getByTestId("tikz-preview").waitFor({ timeout: 60_000 });
+    await page.getByTestId("tikz-check-status").getByText("Biên dịch được, chờ duyệt").waitFor();
+    const nat = await page.getByTestId("tikz-preview").evaluate((img: HTMLImageElement) => img.naturalWidth);
+    assert(nat > 100, `ảnh xem trước không hợp lệ (rộng ${nat}px)`);
+    await page.getByTestId("tikz-title").fill("Chóp tứ giác đều e2e");
+    await page.getByTestId("tikz-save").click();
+    await page.getByTestId("tikz-saved-status").getByText("Biên dịch được, chờ duyệt").waitFor({ timeout: 60_000 });
+    await page.getByTestId("tikz-approve").click();
+    await page.getByTestId("tikz-saved-status").getByText("Giáo viên đã duyệt").waitFor({ timeout: 30_000 });
+    await shot(page, "16-tikz-pyramid");
+  });
+
+  await step("TikZ Studio: sửa tay sai nét khuất bị phát hiện, mất duyệt, không duyệt lại được", async () => {
+    const code = await page.getByTestId("tikz-code").inputValue();
+    await page.getByTestId("tikz-code").fill(code.replace(/\\draw\[dashed,line width=\.5pt\] \(D\)--\(S\);/, "\\draw[line width=.7pt] (D)--(S);"));
+    await page.getByTestId("tikz-compile").click();
+    await page.getByTestId("tikz-checks").getByText(/DS phải là nét đứt/).waitFor({ timeout: 60_000 });
+    await page.getByTestId("tikz-save").click();
+    await page.getByTestId("tikz-saved-status").getByText("Cần giáo viên xem lại").waitFor({ timeout: 60_000 });
+    assert(await page.getByTestId("tikz-approve").isDisabled(), "vẫn duyệt được hình sai nét khuất");
+    await page.locator("[data-testid=tikz-versions] summary").click();
+    await page.getByTestId("tikz-versions").getByText("v2").waitFor();
+  });
+
+  await step("TikZ Studio: đồ thị và bảng biến thiên do SymPy tính, biên dịch thật", async () => {
+    await page.getByTestId("tikz-new").click();
+    await page.getByTestId("tikz-mode-graph").click();
+    await page.getByTestId("tikz-expr").fill("(2*x+1)/(x-1)");
+    await page.getByTestId("tikz-build").click();
+    await page.getByTestId("tikz-build-checks").getByText(/tiệm cận đứng x = 1; tiệm cận ngang y = 2/).waitFor({ timeout: 30_000 });
+    await page.getByTestId("tikz-compile").click();
+    await page.getByTestId("tikz-check-status").getByText("Biên dịch được, chờ duyệt").waitFor({ timeout: 60_000 });
+    await shot(page, "17-tikz-graph");
+    await page.getByTestId("tikz-mode-variation").click();
+    await page.getByTestId("tikz-expr").fill("x^3-3*x+2");
+    await page.getByTestId("tikz-build").click();
+    await page.getByTestId("tikz-build-checks").getByText(/Dấu đạo hàm khớp chiều mũi tên/).waitFor({ timeout: 30_000 });
+    await page.getByTestId("tikz-compile").click();
+    await page.getByTestId("tikz-check-status").getByText("Biên dịch được, chờ duyệt").waitFor({ timeout: 60_000 });
+    await shot(page, "18-tikz-variation");
+    await page.getByTestId("tikz-mode-code").click();
+    await page.getByTestId("tikz-code").fill("\\begin{tikzpicture}\\node{\\input{/etc/passwd}};\\end{tikzpicture}");
+    await page.getByTestId("tikz-compile").click();
+    await page.getByTestId("tikz-checks").getByText(/Không cho phép/).waitFor({ timeout: 30_000 });
+  });
+
+  await step("Module chưa triển khai hiển thị trung thực giai đoạn, không có nút giả", async () => {
+    await page.goto(`${BASE}/latex-editor`);
+    await page.getByText("Chưa triển khai · Phase 5").waitFor();
     assert((await page.locator("main button").count()) === 0, "có nút bấm trên trang chưa triển khai");
   });
 

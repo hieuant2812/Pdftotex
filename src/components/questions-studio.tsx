@@ -38,6 +38,7 @@ interface QuestionView {
   difficulty_ai: string | null;
   correct_answer: string | null;
   has_figure: boolean;
+  tikz_validation_status: string;
   issues: Issue[];
   current_version: number;
   extraction_source: string | null;
@@ -546,6 +547,13 @@ function QuestionList({ questions, onChanged, ...tp }: { questions: QuestionView
   );
 }
 
+const TIKZ_BADGE: Record<string, string> = {
+  passed: "Hình đã duyệt",
+  needs_teacher: "Hình chờ duyệt",
+  not_checked: "Hình chờ duyệt",
+  failed: "Hình lỗi biên dịch",
+};
+
 function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () => Promise<void> } & TypeProps) {
   const [editing, setEditing] = useState(false);
   const [coding, setCoding] = useState(false);
@@ -588,7 +596,12 @@ function QuestionCard({ q, onChanged, ...tp }: { q: QuestionView; onChanged: () 
         )}
         {q.code_aliases.length > 0 && <span title={q.code_aliases.join(", ")}>(mã cũ: {q.code_aliases.length})</span>}
         {q.difficulty ? <span className="badge bg-brand-50 text-brand-700">Mức {q.difficulty}</span> : q.difficulty_ai && <span className="badge bg-slate-100 text-slate-600" title="Mức do AI đề xuất, chưa được giáo viên chốt">AI đề xuất {q.difficulty_ai}</span>}
-        {q.has_figure && <span className="badge bg-violet-50 text-violet-700">Có hình</span>}
+        {q.has_figure && (
+          <Link href={`/tikz-studio?questionId=${q.id}`} className="badge bg-violet-50 text-violet-700 hover:bg-violet-100" data-testid="draw-figure"
+            title="Mở TikZ Studio để vẽ hình cho câu này">
+            {TIKZ_BADGE[q.tikz_validation_status] ?? "Có hình · vẽ hình"}
+          </Link>
+        )}
         {q.correct_answer === null ? (
           <span className="badge bg-amber-50 text-amber-800">Chưa có đáp án</span>
         ) : q.answer_source && <span className="badge bg-slate-100 text-slate-700" data-testid="answer-source">{ANSWER_SOURCE[q.answer_source]}</span>}
