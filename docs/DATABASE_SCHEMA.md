@@ -1,0 +1,66 @@
+# Lược đồ database
+
+Nguồn chuẩn: `db/migrations/*.sql` (chạy bằng `npm run db:migrate`, ghi nhận trong `schema_migrations`). Tất cả khóa chính là UUID (`gen_random_uuid()`), trừ bảng log dùng `bigserial`. Mọi bảng chính có `created_at`/`updated_at` (trigger), xóa mềm bằng `deleted_at` khi phù hợp.
+
+## Nhóm bảng
+
+### Người dùng
+| Bảng | Mục đích |
+|---|---|
+| `users` | Giáo viên/quản trị. Email duy nhất (không phân biệt hoa thường), mật khẩu scrypt, `role` admin/teacher. |
+| `sessions` | Phiên đăng nhập; chỉ lưu SHA-256 của token, có hạn và thu hồi. |
+
+### Tài liệu nguồn
+| Bảng | Mục đích |
+|---|---|
+| `exams` | Đề thi: metadata (tên, môn, cấp, lớp, năm học, học kỳ, loại đề, trường, thời gian, người ra đề, ghi chú), `status` theo pipeline, `ai_metadata_suggestion` (Phase 2, chờ giáo viên xác nhận). |
+| `exam_files` | File gốc của đề (một PDF hoặc nhiều ảnh): `storage_key`, `sha256`, kích thước, số trang. |
+| `exam_pages` | Từng trang đã tách thành ảnh: kích thước, DPI, `rotation`, `skew_correction`, `is_selected`, `quality` (JSON: blurScore, contrast, skewAngle...). |
+| `document_regions` | Vùng trên trang (câu hỏi, hình vẽ + loại hình, vùng OCR...). `bbox` chuẩn hóa [0,1] theo ảnh gốc. Phase 2 thêm `raw_text`, `latex_text`, `confidence`, `verification_status`. |
+
+### Câu hỏi (dùng từ Phase 2)
+| Bảng | Mục đích |
+|---|---|
+| `questions` | `public_id` cố định, cấu trúc cha–con (`parent_id`, `sub_label`), nguồn (đề/trang/vùng/bbox), lớp, chủ đề, `question_type`, mức độ (`difficulty` giáo viên chốt, `difficulty_ai` + lý do + độ tin cậy), `level_framework`, `problem_type_id`, nội dung OCR gốc và chuẩn hóa, 4 trạng thái kiểm định + trạng thái duyệt của giáo viên. |
+| `question_options` | Phương án A–D hoặc các ý a–d của câu đúng/sai. |
+| `question_solutions` | Nhiều lời giải theo chế độ (chuẩn, ngắn gọn, chi tiết, tọa độ...), nguồn AI/giáo viên, kết quả kiểm tra công cụ. |
+| `question_metadata`, `question_tags` | Metadata mở rộng, thẻ. |
+| `question_versions` | Ảnh chụp toàn bộ câu ở mỗi lần sửa (OCR, AI chuẩn hóa, giáo viên sửa, khôi phục). Không ghi đè. |
+| `question_collections`, `question_collection_items` | Bộ sưu tập / thư mục lồng nhau. |
+
+### Phân loại (theo tài liệu của tổ chuyên môn, migration 003)
+| Bảng | Mục đích |
+|---|---|
+| `cognitive_levels` | Khung `gdpt2018`: NB, TH, VD (VD gộp VD và VDC cũ). Khung `legacy`: NB, TH, VD, VDC để nhập đề cũ. Ràng buộc `questions_level_in_framework` cấm VDC ở khung hiện hành. |
+| `math_problem_types` | 686 dạng toán lớp 10–12. `key` = `Toán|<lớp>|C<chương>-B<bài>-D<dạng>`. Nạp từ `db/seeds/math_problem_types.csv`; dạng bị bỏ khỏi file được đánh dấu `is_active=false`, không xóa. |
+| `matrix_templates` | Mẫu tỉ lệ mức độ cho Exam Builder. Mẫu hệ thống: NB 40 – TH 30 – VD 30. |
+
+### TikZ, LaTeX, xuất bản
+`tikz_diagrams` (mô hình hình học JSON, mã TikZ, trạng thái kiểm định), `tikz_versions`, `latex_templates` (preamble, cấu hình ánh xạ câu hỏi → macro), `exports`.
+
+### Pipeline, kiểm định, chi phí, nhật ký
+| Bảng | Mục đích |
+|---|---|
+| `ai_jobs` | Hàng đợi job bền vững: trạng thái, ưu tiên, `checkpoint`, tiến độ, số lần thử, khóa worker, yêu cầu hủy. |
+| `ai_job_logs` | Nhật ký từng job. |
+| `validation_reports` | Kết quả kiểm định theo 9 chiều, mức `critical/warning/info`, `checker_kind` phân biệt AI / công cụ / giáo viên. |
+| `ai_provider_configs` | Nhà cung cấp AI; API key mã hóa AES-256-GCM, chỉ lưu thêm 4 ký tự cuối. |
+| `ai_task_routes` | Model cho từng tác vụ, nhiệt độ, token, timeout, retry, đơn giá, chuỗi fallback. |
+| `ai_usage_records` | Token và chi phí từng lần gọi AI. |
+| `audit_logs` | Nhật ký thao tác (chỉ thêm, không sửa/xóa). |
+
+## Row Level Security
+
+- Ứng dụng đặt `app.user_id`, `app.user_role` bằng `set_config(..., true)` ở đầu mỗi transaction.
+- Bảng có `owner_id`: chính sách `app_owns(owner_id)` (chủ sở hữu hoặc `system`).
+- Bảng con (phương án, lời giải, phiên bản...): quyền theo bản ghi cha.
+- `admin` quản lý tài khoản và đọc nhật ký, **không** tự động đọc đề của giáo viên khác.
+- Dữ liệu tham chiếu (`cognitive_levels`, `math_problem_types`, template hệ thống): ai cũng đọc, chỉ `system` sửa.
+- `FORCE ROW LEVEL SECURITY` để cả role sở hữu bảng cũng bị áp chính sách. Role ứng dụng `mathexam_app` phải là `NOSUPERUSER NOBYPASSRLS` (test tích hợp kiểm tra điều này).
+
+## Index chính
+`exams(owner_id, created_at)`, `exam_pages(exam_id, page_number)`, `document_regions(page_id)`, `questions(grade, difficulty, question_type)`, GIN trigram trên `questions.content` và `math_problem_types.name`, `ai_jobs(priority, run_after) WHERE status='queued'`.
+
+## Dự kiến bổ sung
+- Phase 6: `CREATE EXTENSION vector`; cột `questions.embedding vector(…)` + HNSW index cho tìm kiếm ngữ nghĩa và phát hiện trùng.
+- Tên chương/bài cho `math_problem_types` khi giáo viên cung cấp; danh mục THCS 6–9.

@@ -1,0 +1,687 @@
+key,subject,grade,dkey,chapter_no,lesson_no,type_no,name
+Toán|11|C3-B9-D168,Toán,11,C3-B9-D168,3,9,168,Tìm tần số (số liệu) chưa biết khi biết số đặc trưng
+Toán|11|C3-B9-D166,Toán,11,C3-B9-D166,3,9,166,Mốt của mẫu số liệu ghép nhóm
+Toán|11|C3-B8-D161,Toán,11,C3-B8-D161,3,8,161,"Hiệu chỉnh bảng số liệu ghép nhóm (nhóm không liên tục); xác định đầu mút, độ dài nhóm"
+Toán|11|C3-B9-D167,Toán,11,C3-B9-D167,3,9,167,"So sánh hai mẫu số liệu, chọn số đặc trưng phù hợp, ý nghĩa của số đặc trưng"
+Toán|11|C3-B8-D160,Toán,11,C3-B8-D160,3,8,160,"Lập bảng tần số ghép nhóm từ mẫu số liệu (chia nhóm, đếm tần số)"
+Toán|11|C3-B9-D165,Toán,11,C3-B9-D165,3,9,165,"Tứ phân vị Q1, Q2, Q3 của mẫu số liệu ghép nhóm (công thức nội suy)"
+Toán|11|C3-B9-D163,Toán,11,C3-B9-D163,3,9,163,Số trung bình cộng của mẫu số liệu ghép nhóm
+Toán|11|C3-B9-D164,Toán,11,C3-B9-D164,3,9,164,Trung vị của mẫu số liệu ghép nhóm (công thức nội suy)
+Toán|11|C3-B9-D169,Toán,11,C3-B9-D169,3,9,169,"Bài toán thực tế thống kê (giáo dục, y tế, kinh tế, môi trường)"
+Toán|11|C3-B8-D162,Toán,11,C3-B8-D162,3,8,162,"Đọc bảng, biểu đồ cột tần số ghép nhóm (tần số, tần số tương đối)"
+Toán|11|C2-B7-D157,Toán,11,C2-B7-D157,2,7,157,"Cấp số nhân liên quan hình học (góc, cạnh, kích thước)"
+Toán|11|C2-B5-D141,Toán,11,C2-B5-D141,2,5,141,Số hạng thứ mấy của dãy số; kiểm tra một số có là số hạng của dãy
+Toán|11|C2-B7-D155,Toán,11,C2-B7-D155,2,7,155,Tính chất ba số hạng liên tiếp: tìm x để ba số lập thành cấp số nhân
+Toán|11|C2-B7-D152,Toán,11,C2-B7-D152,2,7,152,"Nhận biết cấp số nhân, xác định công bội"
+Toán|11|C2-B6-D149,Toán,11,C2-B6-D149,2,6,149,Tính tổng n số hạng đầu của cấp số cộng
+Toán|11|C2-B5-D140,Toán,11,C2-B5-D140,2,5,140,Tìm các số hạng của dãy số cho bằng công thức truy hồi
+Toán|11|C2-B6-D147,Toán,11,C2-B6-D147,2,6,147,Tìm số hạng đầu và công sai từ hệ điều kiện
+Toán|11|C2-B7-D158,Toán,11,C2-B7-D158,2,7,158,"Bài toán thực tế về cấp số nhân (lãi kép, dân số, vi khuẩn, khấu hao, phân rã)"
+Toán|11|C2-B7-D159,Toán,11,C2-B7-D159,2,7,159,Kết hợp cấp số cộng và cấp số nhân
+Toán|11|C2-B6-D150,Toán,11,C2-B6-D150,2,6,150,"Cấp số cộng trong hình học và phương trình (góc tam giác, nghiệm lập cấp số cộng)"
+Toán|11|C2-B5-D139,Toán,11,C2-B5-D139,2,5,139,Tìm các số hạng của dãy số cho bằng công thức số hạng tổng quát
+Toán|11|C2-B7-D156,Toán,11,C2-B7-D156,2,7,156,Tính tổng n số hạng đầu của cấp số nhân
+Toán|11|C2-B5-D144,Toán,11,C2-B5-D144,2,5,144,"Bài toán thực tế về dãy số (lương, tiền tiết kiệm, xếp hàng, dân số)"
+Toán|11|C2-B6-D148,Toán,11,C2-B6-D148,2,6,148,Tính chất ba số hạng liên tiếp: tìm x để ba số lập thành cấp số cộng
+Toán|11|C2-B5-D142,Toán,11,C2-B5-D142,2,5,142,"Xét tính tăng, giảm của dãy số"
+Toán|11|C2-B7-D153,Toán,11,C2-B7-D153,2,7,153,"Tìm số hạng tổng quát, tính số hạng thứ k của cấp số nhân"
+Toán|11|C2-B5-D143,Toán,11,C2-B5-D143,2,5,143,Xét tính bị chặn của dãy số
+Toán|11|C2-B7-D154,Toán,11,C2-B7-D154,2,7,154,Tìm số hạng đầu và công bội từ hệ điều kiện
+Toán|11|C2-B6-D146,Toán,11,C2-B6-D146,2,6,146,"Tìm số hạng tổng quát, tính số hạng thứ k của cấp số cộng"
+Toán|11|C2-B6-D145,Toán,11,C2-B6-D145,2,6,145,"Nhận biết cấp số cộng, xác định công sai"
+Toán|11|C2-B6-D151,Toán,11,C2-B6-D151,2,6,151,"Bài toán thực tế về cấp số cộng (xếp ghế, bậc thang, lương tăng đều, quãng đường)"
+Toán|11|C1-B2-D114,Toán,11,C1-B2-D114,1,2,114,Rút gọn biểu thức bằng công thức cộng
+Toán|11|C1-B1-D108,Toán,11,C1-B1-D108,1,1,108,"Tính giá trị biểu thức khi biết tan α (biểu thức đẳng cấp sin, cos)"
+Toán|11|C1-B3-D120,Toán,11,C1-B3-D120,1,3,120,"Tìm tập xác định của hàm số chứa tan, cot"
+Toán|11|C1-B3-D121,Toán,11,C1-B3-D121,1,3,121,"Tìm tập xác định của hàm số phân thức, căn thức chứa sin, cos"
+Toán|11|C1-B4-D129,Toán,11,C1-B4-D129,1,4,129,Giải phương trình sin u = m (m đặc biệt hoặc dùng arcsin)
+Toán|11|C1-B4-D133,Toán,11,C1-B4-D133,1,4,133,"Giải phương trình hai vế cùng hàm số lượng giác (sin u = sin v, cos u = cos v, tan u = tan v)"
+Toán|11|C1-B1-D110,Toán,11,C1-B1-D110,1,1,110,Rút gọn biểu thức lượng giác bằng các hệ thức cơ bản
+Toán|11|C1-B3-D123,Toán,11,C1-B3-D123,1,3,123,Tìm chu kì tuần hoàn của hàm số lượng giác
+Toán|11|C1-B2-D116,Toán,11,C1-B2-D116,1,2,116,Công thức hạ bậc: tính giá trị và rút gọn biểu thức
+Toán|11|C1-B4-D136,Toán,11,C1-B4-D136,1,4,136,"Đếm số nghiệm, tính tổng các nghiệm trên khoảng, đoạn cho trước"
+Toán|11|C1-B4-D132,Toán,11,C1-B4-D132,1,4,132,Giải phương trình cot u = m
+Toán|11|C1-B2-D115,Toán,11,C1-B2-D115,1,2,115,"Tính giá trị lượng giác của góc 2a (công thức nhân đôi) khi biết sin a, cos a hoặc tan a"
+Toán|11|C1-B1-D101,Toán,11,C1-B1-D101,1,1,101,"Đổi số đo góc giữa độ và rađian (hai chiều, có phút – giây, làm tròn)"
+Toán|11|C1-B1-D107,Toán,11,C1-B1-D107,1,1,107,Tính các giá trị lượng giác còn lại khi biết một giá trị và miền của góc
+Toán|11|C1-B1-D102,Toán,11,C1-B1-D102,1,1,102,Độ dài cung tròn và số đo cung (l = Rα)
+Toán|11|C1-B3-D124,Toán,11,C1-B3-D124,1,3,124,"Tìm tập giá trị, GTLN – GTNN của hàm số y = a·sin(bx + c) + d (và dạng cos)"
+Toán|11|C1-B4-D134,Toán,11,C1-B4-D134,1,4,134,"Giải phương trình sin u = cos v, sin u = −sin v (đưa về cùng tên hàm)"
+Toán|11|C1-B2-D117,Toán,11,C1-B2-D117,1,2,117,"Biến đổi tích thành tổng: tính giá trị, rút gọn biểu thức"
+Toán|11|C1-B1-D103,Toán,11,C1-B1-D103,1,1,103,Biểu diễn góc (cung) lượng giác trên đường tròn lượng giác; số điểm biểu diễn của họ góc α + k2π/n
+Toán|11|C1-B3-D125,Toán,11,C1-B3-D125,1,3,125,GTLN – GTNN của hàm số bậc hai theo sin x hoặc cos x (đặt ẩn phụ)
+Toán|11|C1-B4-D131,Toán,11,C1-B4-D131,1,4,131,Giải phương trình tan u = m
+Toán|11|C1-B3-D126,Toán,11,C1-B3-D126,1,3,126,"Sự biến thiên của hàm số sin, cos, tan, cot trên khoảng cho trước"
+Toán|11|C1-B3-D122,Toán,11,C1-B3-D122,1,3,122,"Xét tính chẵn, lẻ của hàm số lượng giác"
+Toán|11|C1-B2-D118,Toán,11,C1-B2-D118,1,2,118,"Biến đổi tổng thành tích: tính giá trị, rút gọn, phân tích thành nhân tử"
+Toán|11|C1-B2-D112,Toán,11,C1-B2-D112,1,2,112,"Tính giá trị lượng giác của góc không đặc biệt bằng công thức cộng (15°, 75°, 7π/12…)"
+Toán|11|C1-B4-D138,Toán,11,C1-B4-D138,1,4,138,"Bài toán thực tế phương trình lượng giác (giờ có ánh sáng, vòng quay, dao động, thủy triều)"
+Toán|11|C1-B3-D128,Toán,11,C1-B3-D128,1,3,128,"Bài toán thực tế hàm số lượng giác (nhiệt độ, thủy triều, giờ có ánh sáng, vòng quay, dao động)"
+Toán|11|C1-B3-D127,Toán,11,C1-B3-D127,1,3,127,Nhận dạng đồ thị hàm số lượng giác
+Toán|11|C1-B1-D105,Toán,11,C1-B1-D105,1,1,105,Xác định dấu của các giá trị lượng giác theo vị trí điểm cuối
+Toán|11|C1-B4-D137,Toán,11,C1-B4-D137,1,4,137,Phương trình lượng giác cơ bản chứa tham số m (điều kiện có nghiệm; m cơ bản)
+Toán|11|C1-B2-D119,Toán,11,C1-B2-D119,1,2,119,"Ứng dụng công thức lượng giác trong vật lí (tổng hợp dao động điều hòa, điện xoay chiều, tầm xa ném xiên)"
+Toán|11|C1-B4-D130,Toán,11,C1-B4-D130,1,4,130,Giải phương trình cos u = m
+Toán|11|C1-B2-D113,Toán,11,C1-B2-D113,1,2,113,"Tính sin(a ± b), cos(a ± b), tan(a ± b) khi biết giá trị lượng giác của a và b"
+Toán|11|C1-B1-D106,Toán,11,C1-B1-D106,1,1,106,"Tính giá trị lượng giác của góc đặc biệt (bảng, đường tròn lượng giác, máy tính cầm tay)"
+Toán|11|C1-B1-D104,Toán,11,C1-B1-D104,1,1,104,"Số đo của góc lượng giác (Ou, Ov) và hệ thức Chasles"
+Toán|11|C1-B1-D111,Toán,11,C1-B1-D111,1,1,111,"Bài toán thực tế về góc quay và cung tròn (kim đồng hồ, bánh xe, vòng quay, hải lí)"
+Toán|11|C1-B4-D135,Toán,11,C1-B4-D135,1,4,135,"Tìm nghiệm của phương trình lượng giác trên khoảng, đoạn cho trước"
+Toán|11|C1-B1-D109,Toán,11,C1-B1-D109,1,1,109,"Giá trị lượng giác của các góc có liên quan đặc biệt (đối, bù, phụ, hơn kém π, π/2)"
+Toán|11|C4-B11-D178,Toán,11,C4-B11-D178,4,11,178,Tìm giao điểm của đường thẳng và mặt phẳng nhờ giao tuyến song song
+Toán|11|C4-B10-D170,Toán,11,C4-B10-D170,4,10,170,"Nhận biết điểm, đường, mặt; các tính chất thừa nhận; số mặt phẳng xác định"
+Toán|11|C4-B12-D179,Toán,11,C4-B12-D179,4,12,179,Chứng minh đường thẳng song song với mặt phẳng
+Toán|11|C4-B12-D180,Toán,11,C4-B12-D180,4,12,180,Giao tuyến của hai mặt phẳng khi một đường thẳng song song với mặt phẳng
+Toán|11|C4-B10-D172,Toán,11,C4-B10-D172,4,10,172,Xác định giao điểm của đường thẳng và mặt phẳng
+Toán|11|C4-B10-D171,Toán,11,C4-B10-D171,4,10,171,Xác định giao tuyến của hai mặt phẳng
+Toán|11|C4-B10-D173,Toán,11,C4-B10-D173,4,10,173,"Chứng minh ba điểm thẳng hàng, ba đường thẳng đồng quy"
+Toán|11|C4-B12-D181,Toán,11,C4-B12-D181,4,12,181,"Xác định thiết diện của hình chóp, tứ diện cắt bởi mặt phẳng đi qua ba điểm"
+Toán|11|C4-B12-D183,Toán,11,C4-B12-D183,4,12,183,"Tính độ dài, chu vi, diện tích thiết diện (có yếu tố song song)"
+Toán|11|C4-B11-D176,Toán,11,C4-B11-D176,4,11,176,Chứng minh hai đường thẳng song song
+Toán|11|C4-B12-D182,Toán,11,C4-B12-D182,4,12,182,"Xác định thiết diện đi qua một điểm và song song với đường thẳng, mặt phẳng"
+Toán|11|C4-B10-D174,Toán,11,C4-B10-D174,4,10,174,"Bài toán thực tế về điểm, đường thẳng, mặt phẳng (giá đỡ, tấm ván, khung nhà)"
+Toán|11|C4-B11-D175,Toán,11,C4-B11-D175,4,11,175,Xác định vị trí tương đối của hai đường thẳng trong không gian
+Toán|11|C4-B11-D177,Toán,11,C4-B11-D177,4,11,177,Giao tuyến của hai mặt phẳng chứa hai đường thẳng song song
+Toán|11|C4-B13-D184,Toán,11,C4-B13-D184,4,13,184,Chứng minh hai mặt phẳng song song
+Toán|11|C4-B14-D190,Toán,11,C4-B14-D190,4,14,190,"Tính tỉ số độ dài, tỉ số diện tích qua phép chiếu song song"
+Toán|11|C4-B13-D185,Toán,11,C4-B13-D185,4,13,185,"Giao tuyến của hai mặt phẳng, trong đó có một mặt phẳng song song với mặt phẳng khác"
+Toán|11|C4-B14-D189,Toán,11,C4-B14-D189,4,14,189,"Xác định ảnh của điểm, đoạn thẳng, tam giác qua phép chiếu song song"
+Toán|11|C4-B13-D187,Toán,11,C4-B13-D187,4,13,187,"Hình lăng trụ, hình hộp, hình chóp cụt: quan hệ song song, độ dài, tỉ số"
+Toán|11|C4-B14-D192,Toán,11,C4-B14-D192,4,14,192,"Bài toán thực tế phép chiếu song song (bóng của vật, bản vẽ kĩ thuật)"
+Toán|11|C4-B13-D188,Toán,11,C4-B13-D188,4,13,188,"Bài toán thực tế hai mặt phẳng song song, định lí Thalès (kệ, bậc, mái, cột chống)"
+Toán|11|C4-B14-D191,Toán,11,C4-B14-D191,4,14,191,"Nhận biết, vẽ hình biểu diễn của hình chóp, lăng trụ, hình hộp"
+Toán|11|C4-B13-D186,Toán,11,C4-B13-D186,4,13,186,"Định lí Thalès trong không gian: tính độ dài, tỉ số"
+Toán|11|C5-B17-D214,Toán,11,C5-B17-D214,5,17,214,Chứng minh phương trình có nghiệm trong khoảng (định lí giá trị trung gian)
+Toán|11|C5-B16-D209,Toán,11,C5-B16-D209,5,16,209,"Bài toán thực tế giới hạn hàm số (nồng độ thuốc, chi phí trung bình, vận tốc giới hạn)"
+Toán|11|C5-B16-D204,Toán,11,C5-B16-D204,5,16,204,"Giới hạn một bên của hàm số; tồn tại giới hạn tại một điểm (hàm chia khoảng, trị tuyệt đối)"
+Toán|11|C5-B15-D193,Toán,11,C5-B15-D193,5,15,193,"Giới hạn cơ bản của dãy số (1/nᵏ, qⁿ); dùng định nghĩa để tìm, kiểm tra giới hạn"
+Toán|11|C5-B15-D200,Toán,11,C5-B15-D200,5,15,200,"Bài toán thực tế giới hạn dãy số (quãng đường bóng nảy, hình lồng nhau, chu vi – diện tích)"
+Toán|11|C5-B16-D208,Toán,11,C5-B16-D208,5,16,208,Dự đoán giới hạn hàm số từ bảng giá trị và đồ thị
+Toán|11|C5-B15-D194,Toán,11,C5-B15-D194,5,15,194,Giới hạn của dãy số dạng phân thức (chia cho lũy thừa cao nhất của n)
+Toán|11|C5-B16-D203,Toán,11,C5-B16-D203,5,16,203,Giới hạn hàm số tại một điểm dạng 0/0 chứa căn thức (nhân lượng liên hợp)
+Toán|11|C5-B16-D202,Toán,11,C5-B16-D202,5,16,202,Giới hạn hàm số tại một điểm dạng 0/0 (phân tích nhân tử)
+Toán|11|C5-B17-D213,Toán,11,C5-B17-D213,5,17,213,"Xét tính liên tục của hàm số trên khoảng, đoạn, tập xác định; tìm điểm gián đoạn"
+Toán|11|C5-B16-D206,Toán,11,C5-B16-D206,5,16,206,"Giới hạn hàm số tại vô cực dạng căn thức, hiệu (∞ − ∞)"
+Toán|11|C5-B17-D211,Toán,11,C5-B17-D211,5,17,211,Xét tính liên tục của hàm số chia khoảng tại một điểm
+Toán|11|C5-B15-D195,Toán,11,C5-B15-D195,5,15,195,"Giới hạn của dãy số dạng lũy thừa (aⁿ, bⁿ)"
+Toán|11|C5-B16-D205,Toán,11,C5-B16-D205,5,16,205,Giới hạn hàm số tại vô cực dạng phân thức
+Toán|11|C5-B15-D198,Toán,11,C5-B15-D198,5,15,198,Tổng của cấp số nhân lùi vô hạn; đổi số thập phân vô hạn tuần hoàn ra phân số
+Toán|11|C5-B17-D210,Toán,11,C5-B17-D210,5,17,210,Xét tính liên tục của hàm số tại một điểm (hàm cho bởi một công thức)
+Toán|11|C5-B16-D207,Toán,11,C5-B16-D207,5,16,207,Giới hạn vô cực của hàm số tại một điểm (dạng k/0)
+Toán|11|C5-B15-D197,Toán,11,C5-B15-D197,5,15,197,"Giới hạn của dãy tổng hữu hạn (rút gọn bằng cấp số cộng, cấp số nhân)"
+Toán|11|C5-B15-D199,Toán,11,C5-B15-D199,5,15,199,Giới hạn vô cực của dãy số (lim = ±∞)
+Toán|11|C5-B17-D215,Toán,11,C5-B17-D215,5,17,215,"Bài toán thực tế hàm số liên tục (giá cước bậc thang, thuế, nhiệt độ)"
+Toán|11|C5-B16-D201,Toán,11,C5-B16-D201,5,16,201,"Giới hạn hàm số tại một điểm: thay trực tiếp, tính chất giới hạn"
+Toán|11|C5-B17-D212,Toán,11,C5-B17-D212,5,17,212,Tìm tham số m để hàm số liên tục tại một điểm (m cơ bản)
+Toán|11|C5-B15-D196,Toán,11,C5-B15-D196,5,15,196,Giới hạn của dãy số dạng căn thức (nhân lượng liên hợp)
+Toán|11|C6-B19-D231,Toán,11,C6-B19-D231,6,19,231,"Bài toán thực tế lôgarit trong tài chính: tìm thời gian gửi, lãi suất"
+Toán|11|C6-B21-D239,Toán,11,C6-B21-D239,6,21,239,Giải phương trình mũ cơ bản aˣ = b
+Toán|11|C6-B21-D250,Toán,11,C6-B21-D250,6,21,250,Giải bất phương trình lôgarit cơ bản
+Toán|11|C6-B19-D229,Toán,11,C6-B19-D229,6,19,229,So sánh các lôgarit
+Toán|11|C6-B18-D221,Toán,11,C6-B18-D221,6,18,221,"So sánh các lũy thừa, căn thức"
+Toán|11|C6-B21-D245,Toán,11,C6-B21-D245,6,21,245,Giải phương trình lôgarit bằng cách mũ hóa
+Toán|11|C6-B20-D237,Toán,11,C6-B20-D237,6,20,237,"Đồ thị hàm số mũ, lôgarit: điểm đặc biệt, tiệm cận, tịnh tiến, đối xứng"
+Toán|11|C6-B19-D225,Toán,11,C6-B19-D225,6,19,225,Tính giá trị biểu thức lôgarit bằng các tính chất
+Toán|11|C6-B21-D244,Toán,11,C6-B21-D244,6,21,244,Giải phương trình lôgarit đưa về cùng cơ số
+Toán|11|C6-B21-D240,Toán,11,C6-B21-D240,6,21,240,Giải phương trình mũ đưa về cùng cơ số
+Toán|11|C6-B18-D222,Toán,11,C6-B18-D222,6,18,222,Bài toán lãi kép (tính vốn lẫn lãi sau n kì)
+Toán|11|C6-B21-D247,Toán,11,C6-B21-D247,6,21,247,Giải bất phương trình mũ cơ bản
+Toán|11|C6-B20-D233,Toán,11,C6-B20-D233,6,20,233,"Tính giá trị hàm số mũ, lôgarit; điểm thuộc đồ thị"
+Toán|11|C6-B21-D246,Toán,11,C6-B21-D246,6,21,246,Giải phương trình lôgarit đặt ẩn phụ
+Toán|11|C6-B18-D220,Toán,11,C6-B18-D220,6,18,220,Tính giá trị biểu thức đối xứng aˣ + a⁻ˣ khi biết giá trị cho trước
+Toán|11|C6-B21-D242,Toán,11,C6-B21-D242,6,21,242,Giải phương trình mũ đặt ẩn phụ
+Toán|11|C6-B19-D230,Toán,11,C6-B19-D230,6,19,230,"Bài toán thực tế lôgarit (độ pH, độ lớn động đất, decibel, độ sáng sao)"
+Toán|11|C6-B21-D252,Toán,11,C6-B21-D252,6,21,252,Giải bất phương trình lôgarit đặt ẩn phụ
+Toán|11|C6-B21-D253,Toán,11,C6-B21-D253,6,21,253,"Phương trình, bất phương trình mũ – lôgarit chứa tham số m (m cơ bản)"
+Toán|11|C6-B18-D219,Toán,11,C6-B18-D219,6,18,219,Rút gọn biểu thức chứa lũy thừa
+Toán|11|C6-B19-D224,Toán,11,C6-B19-D224,6,19,224,Tính lôgarit theo định nghĩa
+Toán|11|C6-B21-D254,Toán,11,C6-B21-D254,6,21,254,"Bài toán thực tế phương trình, bất phương trình mũ (thời gian gấp đôi, phân rã)"
+Toán|11|C6-B21-D243,Toán,11,C6-B21-D243,6,21,243,Giải phương trình lôgarit cơ bản logₐx = b
+Toán|11|C6-B18-D223,Toán,11,C6-B18-D223,6,18,223,"Bài toán thực tế lũy thừa (phân rã, tăng trưởng, cường độ âm, kích thước)"
+Toán|11|C6-B21-D249,Toán,11,C6-B21-D249,6,21,249,Giải bất phương trình mũ đặt ẩn phụ
+Toán|11|C6-B21-D248,Toán,11,C6-B21-D248,6,21,248,Giải bất phương trình mũ đưa về cùng cơ số
+Toán|11|C6-B20-D235,Toán,11,C6-B20-D235,6,20,235,"Nhận dạng đồ thị hàm số mũ, lôgarit"
+Toán|11|C6-B20-D238,Toán,11,C6-B20-D238,6,20,238,"Bài toán thực tế hàm số mũ, hàm số lôgarit (tăng trưởng, phân rã, cường độ)"
+Toán|11|C6-B18-D216,Toán,11,C6-B18-D216,6,18,216,"Tính giá trị lũy thừa với số mũ nguyên, hữu tỉ"
+Toán|11|C6-B18-D217,Toán,11,C6-B18-D217,6,18,217,"Căn bậc n: tính giá trị, đưa về lũy thừa với số mũ hữu tỉ"
+Toán|11|C6-B20-D232,Toán,11,C6-B20-D232,6,20,232,"Tìm tập xác định của hàm số mũ, hàm số lôgarit"
+Toán|11|C6-B19-D226,Toán,11,C6-B19-D226,6,19,226,Rút gọn biểu thức lôgarit
+Toán|11|C6-B20-D234,Toán,11,C6-B20-D234,6,20,234,"Sự biến thiên (đồng biến, nghịch biến) của hàm số mũ, lôgarit"
+Toán|11|C6-B19-D227,Toán,11,C6-B19-D227,6,19,227,Biểu diễn lôgarit theo các lôgarit cho trước (đổi cơ số)
+Toán|11|C6-B20-D236,Toán,11,C6-B20-D236,6,20,236,"So sánh cơ số, đọc tính chất từ đồ thị"
+Toán|11|C6-B21-D255,Toán,11,C6-B21-D255,6,21,255,"Bài toán thực tế phương trình, bất phương trình lôgarit (pH, độ lớn, âm thanh)"
+Toán|11|C6-B21-D251,Toán,11,C6-B21-D251,6,21,251,Giải bất phương trình lôgarit đưa về cùng cơ số
+Toán|11|C6-B19-D228,Toán,11,C6-B19-D228,6,19,228,Tính lôgarit bằng máy tính cầm tay (làm tròn)
+Toán|11|C6-B21-D241,Toán,11,C6-B21-D241,6,21,241,Giải phương trình mũ bằng cách lôgarit hóa
+Toán|11|C6-B18-D218,Toán,11,C6-B18-D218,6,18,218,"Tính giá trị biểu thức chứa lũy thừa, căn thức"
+Toán|11|C9-B31-D325,Toán,11,C9-B31-D325,9,31,325,"Ý nghĩa vật lí của đạo hàm: vận tốc tức thời, cường độ dòng điện"
+Toán|11|C9-B33-D340,Toán,11,C9-B33-D340,9,33,340,Tính giá trị đạo hàm cấp hai tại một điểm
+Toán|11|C9-B32-D334,Toán,11,C9-B32-D334,9,32,334,Tính đạo hàm tổng hợp (kết hợp nhiều quy tắc)
+Toán|11|C9-B33-D342,Toán,11,C9-B33-D342,9,33,342,Ý nghĩa cơ học của đạo hàm cấp hai: gia tốc tức thời
+Toán|11|C9-B33-D343,Toán,11,C9-B33-D343,9,33,343,"Kiểm tra hệ thức chứa y, y′, y″"
+Toán|11|C9-B32-D328,Toán,11,C9-B32-D328,9,32,328,"Đạo hàm của tổng, hiệu, tích, thương (hàm hữu tỉ)"
+Toán|11|C9-B32-D333,Toán,11,C9-B32-D333,9,32,333,Đạo hàm của hàm số lôgarit
+Toán|11|C9-B33-D339,Toán,11,C9-B33-D339,9,33,339,Tính đạo hàm cấp hai của hàm số
+Toán|11|C9-B32-D338,Toán,11,C9-B32-D338,9,32,338,"Bài toán thực tế về tốc độ biến thiên (nhiệt độ, nồng độ, vận tốc, chi phí)"
+Toán|11|C9-B32-D332,Toán,11,C9-B32-D332,9,32,332,Đạo hàm của hàm số mũ
+Toán|11|C9-B33-D341,Toán,11,C9-B33-D341,9,33,341,"Giải phương trình, bất phương trình chứa đạo hàm cấp hai"
+Toán|11|C9-B31-D319,Toán,11,C9-B31-D319,9,31,319,Tính đạo hàm của hàm số bằng định nghĩa (tại điểm bất kì)
+Toán|11|C9-B31-D321,Toán,11,C9-B31-D321,9,31,321,Tìm tham số để hàm số có đạo hàm tại một điểm (m cơ bản)
+Toán|11|C9-B31-D324,Toán,11,C9-B31-D324,9,31,324,Phương trình tiếp tuyến đi qua một điểm cho trước
+Toán|11|C9-B32-D331,Toán,11,C9-B32-D331,9,32,331,Đạo hàm của hàm số lượng giác
+Toán|11|C9-B32-D335,Toán,11,C9-B32-D335,9,32,335,Tính giá trị đạo hàm tại một điểm f′(x₀)
+Toán|11|C9-B32-D329,Toán,11,C9-B32-D329,9,32,329,Đạo hàm của hàm số chứa căn thức
+Toán|11|C9-B32-D327,Toán,11,C9-B32-D327,9,32,327,Đạo hàm của hàm số đa thức và lũy thừa
+Toán|11|C9-B31-D318,Toán,11,C9-B31-D318,9,31,318,Tính đạo hàm tại một điểm bằng định nghĩa
+Toán|11|C9-B31-D323,Toán,11,C9-B31-D323,9,31,323,"Phương trình tiếp tuyến biết hệ số góc (song song, vuông góc với đường thẳng)"
+Toán|11|C9-B32-D330,Toán,11,C9-B32-D330,9,32,330,Đạo hàm của hàm số hợp
+Toán|11|C9-B32-D337,Toán,11,C9-B32-D337,9,32,337,Tìm hệ số của hàm số khi biết giá trị đạo hàm (m cơ bản)
+Toán|11|C9-B31-D320,Toán,11,C9-B31-D320,9,31,320,Xét tính liên tục và sự tồn tại đạo hàm tại một điểm (hàm chia khoảng)
+Toán|11|C9-B31-D322,Toán,11,C9-B31-D322,9,31,322,Phương trình tiếp tuyến tại điểm thuộc đồ thị
+Toán|11|C9-B32-D336,Toán,11,C9-B32-D336,9,32,336,"Giải phương trình, bất phương trình chứa đạo hàm (f′(x) = 0, f′(x) > 0)"
+Toán|11|C9-B31-D326,Toán,11,C9-B31-D326,9,31,326,"Ý nghĩa đạo hàm trong kinh tế, sinh học, hóa học (tốc độ thay đổi)"
+Toán|11|C8-B28-D305,Toán,11,C8-B28-D305,8,28,305,"Bài toán thực tế biến cố (sản xuất, y tế, trò chơi, khảo sát)"
+Toán|11|C8-B28-D303,Toán,11,C8-B28-D303,8,28,303,"Đọc sơ đồ Venn, bảng hai chiều để xác định biến cố hợp, giao"
+Toán|11|C8-B29-D310,Toán,11,C8-B29-D310,8,29,310,"Tính xác suất chọn ngẫu nhiên (bi, thẻ, câu hỏi) bằng công thức cộng"
+Toán|11|C8-B30-D316,Toán,11,C8-B30-D316,8,30,316,"Kết hợp công thức cộng và nhân, sơ đồ cây"
+Toán|11|C8-B30-D314,Toán,11,C8-B30-D314,8,30,314,"Xác suất khi nhiều người, nhiều lần thực hiện độc lập (bắn trúng, thi, sản xuất)"
+Toán|11|C8-B29-D311,Toán,11,C8-B29-D311,8,29,311,"Bài toán thực tế công thức cộng xác suất (di truyền, bệnh, khảo sát, kinh doanh)"
+Toán|11|C8-B30-D313,Toán,11,C8-B30-D313,8,30,313,"Tính xác suất của giao hai biến cố độc lập (đồng xu, xúc xắc, thẻ)"
+Toán|11|C8-B28-D302,Toán,11,C8-B28-D302,8,28,302,Nhận biết hai biến cố độc lập
+Toán|11|C8-B28-D301,Toán,11,C8-B28-D301,8,28,301,"Nhận biết hai biến cố xung khắc, đối nhau"
+Toán|11|C8-B30-D312,Toán,11,C8-B30-D312,8,30,312,Kiểm tra hai biến cố độc lập bằng công thức P(AB) = P(A)·P(B)
+Toán|11|C8-B29-D306,Toán,11,C8-B29-D306,8,29,306,Công thức cộng xác suất cho hai biến cố xung khắc
+Toán|11|C8-B29-D309,Toán,11,C8-B29-D309,8,29,309,Tính xác suất bằng sơ đồ Venn và bảng thống kê hai chiều
+Toán|11|C8-B28-D298,Toán,11,C8-B28-D298,8,28,298,"Mô tả biến cố hợp, biến cố giao bằng tập hợp các kết quả"
+Toán|11|C8-B28-D299,Toán,11,C8-B28-D299,8,28,299,Đếm số kết quả thuận lợi cho biến cố hợp A ∪ B
+Toán|11|C8-B30-D317,Toán,11,C8-B30-D317,8,30,317,"Bài toán thực tế công thức nhân xác suất (độ tin cậy hệ thống, bóng đèn, thi cử)"
+Toán|11|C8-B29-D307,Toán,11,C8-B29-D307,8,29,307,Công thức cộng xác suất cho hai biến cố bất kì P(A∪B) = P(A) + P(B) − P(A∩B)
+Toán|11|C8-B28-D300,Toán,11,C8-B28-D300,8,28,300,Đếm số kết quả thuận lợi cho biến cố giao A ∩ B
+Toán|11|C8-B28-D304,Toán,11,C8-B28-D304,8,28,304,"Tính xác suất biến cố hợp, biến cố giao bằng định nghĩa cổ điển"
+Toán|11|C8-B30-D315,Toán,11,C8-B30-D315,8,30,315,"""Xác suất của biến cố """"ít nhất một"""" (dùng biến cố đối và nhân)"""
+Toán|11|C8-B29-D308,Toán,11,C8-B29-D308,8,29,308,Xác suất của biến cố đối P(Ā) = 1 − P(A)
+Toán|11|C7-B27-D290,Toán,11,C7-B27-D290,7,27,290,Thể tích khối chóp có mặt bên vuông góc với đáy
+Toán|11|C7-B25-D280,Toán,11,C7-B25-D280,7,25,280,"Bài toán thực tế hai mặt phẳng vuông góc (mái nhà, tấm pin mặt trời, cánh cửa, đê)"
+Toán|11|C7-B24-D269,Toán,11,C7-B24-D269,7,24,269,"Tính góc giữa đường thẳng và mặt phẳng (cạnh bên – đáy, đường chéo)"
+Toán|11|C7-B27-D289,Toán,11,C7-B27-D289,7,27,289,Thể tích khối chóp có cạnh bên vuông góc với đáy
+Toán|11|C7-B25-D279,Toán,11,C7-B25-D279,7,25,279,Thiết diện vuông góc với mặt phẳng; tính diện tích thiết diện
+Toán|11|C7-B22-D259,Toán,11,C7-B22-D259,7,22,259,"Bài toán thực tế hai đường thẳng vuông góc (khung gỗ, dây cáp, đường ống)"
+Toán|11|C7-B27-D295,Toán,11,C7-B27-D295,7,27,295,"Thể tích khối chóp, lăng trụ khi biết góc giữa cạnh bên, mặt bên và đáy"
+Toán|11|C7-B26-D285,Toán,11,C7-B26-D285,7,26,285,Đường vuông góc chung và khoảng cách giữa hai đường thẳng chéo nhau (cơ bản)
+Toán|11|C7-B22-D256,Toán,11,C7-B22-D256,7,22,256,"Xác định góc giữa hai đường thẳng trong hình hộp, hình lập phương, tứ diện đều"
+Toán|11|C7-B25-D273,Toán,11,C7-B25-D273,7,25,273,Tính góc giữa hai mặt phẳng bằng định nghĩa và giao tuyến
+Toán|11|C7-B27-D288,Toán,11,C7-B27-D288,7,27,288,"Thể tích khối chóp biết đường cao và diện tích đáy (cơ bản, các đáy thường gặp)"
+Toán|11|C7-B27-D296,Toán,11,C7-B27-D296,7,27,296,"Tỉ số thể tích khi chia khối chóp, lăng trụ bởi mặt phẳng"
+Toán|11|C7-B23-D260,Toán,11,C7-B23-D260,7,23,260,Chứng minh đường thẳng vuông góc với mặt phẳng
+Toán|11|C7-B27-D294,Toán,11,C7-B27-D294,7,27,294,Thể tích khối chóp cụt đều
+Toán|11|C7-B26-D284,Toán,11,C7-B26-D284,7,26,284,Khoảng cách giữa đường thẳng và mặt phẳng song song; giữa hai mặt phẳng song song
+Toán|11|C7-B23-D263,Toán,11,C7-B23-D263,7,23,263,Mặt phẳng trung trực của đoạn thẳng; liên hệ song song – vuông góc
+Toán|11|C7-B24-D267,Toán,11,C7-B24-D267,7,24,267,Định lí ba đường vuông góc
+Toán|11|C7-B22-D258,Toán,11,C7-B22-D258,7,22,258,Chứng minh hai đường thẳng vuông góc
+Toán|11|C7-B25-D272,Toán,11,C7-B25-D272,7,25,272,"Xác định góc nhị diện, góc phẳng nhị diện"
+Toán|11|C7-B27-D292,Toán,11,C7-B27-D292,7,27,292,"Thể tích khối lăng trụ đứng, hình hộp chữ nhật, hình lập phương"
+Toán|11|C7-B27-D297,Toán,11,C7-B27-D297,7,27,297,"Bài toán thực tế thể tích (bể chứa, mái nhà, kim tự tháp, đống cát, container)"
+Toán|11|C7-B23-D262,Toán,11,C7-B23-D262,7,23,262,Tính độ dài đoạn thẳng trong hình có cạnh vuông góc với đáy
+Toán|11|C7-B24-D268,Toán,11,C7-B24-D268,7,24,268,Xác định góc giữa đường thẳng và mặt phẳng
+Toán|11|C7-B25-D274,Toán,11,C7-B25-D274,7,25,274,Tính góc giữa hai mặt phẳng bằng diện tích hình chiếu
+Toán|11|C7-B27-D293,Toán,11,C7-B27-D293,7,27,293,"Thể tích khối lăng trụ xiên, hình hộp (biết hình chiếu của đỉnh)"
+Toán|11|C7-B27-D291,Toán,11,C7-B27-D291,7,27,291,"Thể tích khối chóp đều (tam giác đều, tứ giác đều), tứ diện đều"
+Toán|11|C7-B24-D266,Toán,11,C7-B24-D266,7,24,266,"Xác định hình chiếu vuông góc của điểm, đoạn thẳng lên mặt phẳng"
+Toán|11|C7-B26-D282,Toán,11,C7-B26-D282,7,26,282,Khoảng cách từ chân đường cao đến một mặt bên
+Toán|11|C7-B26-D286,Toán,11,C7-B26-D286,7,26,286,"Khoảng cách giữa hai đường thẳng chéo nhau trong hình chóp, lăng trụ"
+Toán|11|C7-B26-D283,Toán,11,C7-B26-D283,7,26,283,Khoảng cách từ một điểm bất kì đến một mặt phẳng
+Toán|11|C7-B25-D276,Toán,11,C7-B25-D276,7,25,276,Tính chất hai mặt phẳng vuông góc: dựng đường cao khi mặt bên vuông góc với đáy
+Toán|11|C7-B23-D261,Toán,11,C7-B23-D261,7,23,261,Chứng minh hai đường thẳng vuông góc nhờ đường thẳng vuông góc với mặt phẳng
+Toán|11|C7-B24-D271,Toán,11,C7-B24-D271,7,24,271,"Bài toán thực tế góc giữa đường thẳng và mặt phẳng (mái dốc, cầu thang, tia sáng)"
+Toán|11|C7-B23-D265,Toán,11,C7-B23-D265,7,23,265,"Bài toán thực tế đường thẳng vuông góc với mặt phẳng (cột, cọc, sào, cột cờ)"
+Toán|11|C7-B26-D287,Toán,11,C7-B26-D287,7,26,287,"Bài toán thực tế khoảng cách (cầu, cột, đường ống, tia laser)"
+Toán|11|C7-B25-D278,Toán,11,C7-B25-D278,7,25,278,"Hình chóp đều, hình chóp cụt đều: cạnh, đường cao, góc, diện tích"
+Toán|11|C7-B26-D281,Toán,11,C7-B26-D281,7,26,281,Khoảng cách từ một điểm đến một đường thẳng
+Toán|11|C7-B25-D275,Toán,11,C7-B25-D275,7,25,275,Chứng minh hai mặt phẳng vuông góc
+Toán|11|C7-B22-D257,Toán,11,C7-B22-D257,7,22,257,"Tính góc giữa hai đường thẳng trong hình chóp, lăng trụ (dựng đường song song)"
+Toán|11|C7-B23-D264,Toán,11,C7-B23-D264,7,23,264,Thiết diện đi qua một điểm và vuông góc với đường thẳng; tính diện tích
+Toán|11|C7-B24-D270,Toán,11,C7-B24-D270,7,24,270,Tính độ dài khi biết góc giữa đường thẳng và mặt phẳng
+Toán|11|C7-B25-D277,Toán,11,C7-B25-D277,7,25,277,"Hình lăng trụ đứng, hình hộp chữ nhật, hình lập phương: đường chéo, góc, diện tích"
+Toán|12|C3-B9-D166,Toán,12,C3-B9-D166,3,9,166,Khoảng biến thiên của mẫu số liệu ghép nhóm
+Toán|12|C3-B10-D173,Toán,12,C3-B10-D173,3,10,173,Độ lệch chuẩn
+Toán|12|C3-B10-D175,Toán,12,C3-B10-D175,3,10,175,Tìm tần số chưa biết; gộp hai mẫu số liệu
+Toán|12|C3-B10-D177,Toán,12,C3-B10-D177,3,10,177,Thực tế liên môn: phân tích báo cáo số liệu
+Toán|12|C3-B9-D169,Toán,12,C3-B9-D169,3,9,169,Giá trị ngoại lệ
+Toán|12|C3-B9-D168,Toán,12,C3-B9-D168,3,9,168,Khoảng tứ phân vị
+Toán|12|C3-B9-D165,Toán,12,C3-B9-D165,3,9,165,"Lập bảng tần số ghép nhóm; đọc bảng, biểu đồ"
+Toán|12|C3-B10-D260,Toán,12,C3-B10-D260,3,10,260,Chọn số đặc trưng phù hợp; nhận xét đúng – sai về ý nghĩa thống kê
+Toán|12|C3-B10-D172,Toán,12,C3-B10-D172,3,10,172,Phương sai
+Toán|12|C3-B10-D259,Toán,12,C3-B10-D259,3,10,259,"Tổng hợp các số đặc trưng trên cùng một bảng (khoảng biến thiên, khoảng tứ phân vị, trung bình, độ lệch chuẩn)"
+Toán|12|C3-B10-D171,Toán,12,C3-B10-D171,3,10,171,Số trung bình của mẫu số liệu ghép nhóm
+Toán|12|C3-B10-D176,Toán,12,C3-B10-D176,3,10,176,"Thực tế: đo rủi ro đầu tư, độ ổn định"
+Toán|12|C3-B9-D258,Toán,12,C3-B9-D258,3,9,258,"Đọc biểu đồ tần số ghép nhóm (biểu đồ cột liền, đa giác tần số) rồi tính số đặc trưng"
+Toán|12|C3-B9-D167,Toán,12,C3-B9-D167,3,9,167,"Tứ phân vị Q₁, Q₂, Q₃"
+Toán|12|C3-B9-D170,Toán,12,C3-B9-D170,3,9,170,Thực tế: so sánh độ phân tán của hai mẫu số liệu
+Toán|12|C3-B10-D174,Toán,12,C3-B10-D174,3,10,174,"Biến đổi số liệu (cộng, nhân một hằng số)"
+Toán|12|C2-B8-D164,Toán,12,C2-B8-D164,2,8,164,"Thực tế: khoảng cách, góc trong định vị (drone, cáp treo, camera giám sát)"
+Toán|12|C2-B8-D256,Toán,12,C2-B8-D256,2,8,256,"Tìm điểm trên trục, mặt phẳng toạ độ thoả điều kiện (cách đều, thẳng hàng, vuông góc)"
+Toán|12|C2-B6-D148,Toán,12,C2-B6-D148,2,6,148,"Khái niệm vectơ trong không gian; vectơ cùng phương, cùng hướng, bằng nhau"
+Toán|12|C2-B6-D254,Toán,12,C2-B6-D254,2,6,254,"Tính độ dài, chứng minh vuông góc bằng tích vô hướng (bình phương vô hướng)"
+Toán|12|C2-B7-D255,Toán,12,C2-B7-D255,2,7,255,Đọc toạ độ điểm từ hình vẽ hệ trục Oxyz (hình hộp gióng)
+Toán|12|C2-B8-D163,Toán,12,C2-B8-D163,2,8,163,"Vật lí: hợp lực, công, lực căng trong hệ toạ độ"
+Toán|12|C2-B7-D153,Toán,12,C2-B7-D153,2,7,153,"Toạ độ điểm: hình chiếu lên trục, mặt phẳng toạ độ; điểm đối xứng"
+Toán|12|C2-B8-D157,Toán,12,C2-B8-D157,2,8,157,"Toạ độ tổng, hiệu, tích một số với vectơ"
+Toán|12|C2-B7-D155,Toán,12,C2-B7-D155,2,7,155,"Gắn hệ trục toạ độ vào hình hộp chữ nhật, hình lập phương, hình chóp"
+Toán|12|C2-B8-D159,Toán,12,C2-B8-D159,2,8,159,"Độ dài vectơ, khoảng cách giữa hai điểm"
+Toán|12|C2-B6-D150,Toán,12,C2-B6-D150,2,6,150,"Tích của một số với vectơ; trung điểm, trọng tâm, phân tích vectơ"
+Toán|12|C2-B6-D253,Toán,12,C2-B6-D253,2,6,253,Góc giữa hai đường thẳng trong hình không gian bằng tích vô hướng
+Toán|12|C2-B8-D161,Toán,12,C2-B8-D161,2,8,161,"Tích vô hướng, góc, hai vectơ vuông góc"
+Toán|12|C2-B7-D154,Toán,12,C2-B7-D154,2,7,154,Toạ độ của vectơ
+Toán|12|C2-B8-D160,Toán,12,C2-B8-D160,2,8,160,"Hai vectơ cùng phương, ba điểm thẳng hàng"
+Toán|12|C2-B6-D152,Toán,12,C2-B6-D152,2,6,152,"Vật lí: hợp lực, lực căng dây treo, công của lực"
+Toán|12|C2-B7-D156,Toán,12,C2-B7-D156,2,7,156,"Thực tế: xác định vị trí trong không gian (căn phòng, drone, máy bay, ra-đa)"
+Toán|12|C2-B8-D257,Toán,12,C2-B8-D257,2,8,257,"Tam giác, tứ giác bằng toạ độ: chu vi, diện tích, tam giác vuông – cân, hình bình hành, chân đường cao"
+Toán|12|C2-B8-D158,Toán,12,C2-B8-D158,2,8,158,"Toạ độ điểm thoả điều kiện (trung điểm, trọng tâm, hình bình hành)"
+Toán|12|C2-B8-D162,Toán,12,C2-B8-D162,2,8,162,Tâm tỉ cự; GTNN của biểu thức vectơ
+Toán|12|C2-B6-D151,Toán,12,C2-B6-D151,2,6,151,"Tích vô hướng, góc giữa hai vectơ (hình lập phương, tứ diện đều)"
+Toán|12|C2-B6-D149,Toán,12,C2-B6-D149,2,6,149,"Tổng, hiệu hai vectơ; quy tắc ba điểm, hình bình hành, hình hộp"
+Toán|12|C5-B17-D232,Toán,12,C5-B17-D232,5,17,232,"Vị trí tương đối của điểm, mặt phẳng với mặt cầu"
+Toán|12|C5-B15-D215,Toán,12,C5-B15-D215,5,15,215,"Đường thẳng qua một điểm, vuông góc với mặt phẳng hoặc song song với đường thẳng"
+Toán|12|C5-B15-D212,Toán,12,C5-B15-D212,5,15,212,"Vectơ chỉ phương, điểm thuộc đường thẳng"
+Toán|12|C5-B17-D233,Toán,12,C5-B17-D233,5,17,233,"Thực tế: vùng phủ sóng, ra-đa, trạm phát, vật thể hình cầu"
+Toán|12|C5-B17-D230,Toán,12,C5-B17-D230,5,17,230,Mặt cầu tiếp xúc với mặt phẳng
+Toán|12|C5-B14-D268,Toán,12,C5-B14-D268,5,14,268,"Mặt phẳng qua một điểm, vuông góc với hai mặt phẳng; vuông góc với một đường thẳng"
+Toán|12|C5-B15-D217,Toán,12,C5-B15-D217,5,15,217,Vị trí tương đối của hai đường thẳng
+Toán|12|C5-B14-D201,Toán,12,C5-B14-D201,5,14,201,"Vectơ pháp tuyến, cặp vectơ chỉ phương, tích có hướng"
+Toán|12|C5-B17-D274,Toán,12,C5-B17-D274,5,17,274,"Định vị bằng giao các mặt cầu (vệ tinh GPS, trạm thu phát, cảm biến)"
+Toán|12|C5-B14-D203,Toán,12,C5-B14-D203,5,14,203,"Phương trình mặt phẳng qua một điểm, biết vectơ pháp tuyến"
+Toán|12|C5-B16-D222,Toán,12,C5-B16-D222,5,16,222,Góc giữa đường thẳng và mặt phẳng
+Toán|12|C5-B17-D229,Toán,12,C5-B17-D229,5,17,229,"Mặt cầu có tâm thuộc đường thẳng, mặt phẳng"
+Toán|12|C5-B14-D206,Toán,12,C5-B14-D206,5,14,206,Mặt phẳng trung trực của đoạn thẳng
+Toán|12|C5-B15-D216,Toán,12,C5-B15-D216,5,15,216,Giao tuyến của hai mặt phẳng
+Toán|12|C5-B14-D207,Toán,12,C5-B14-D207,5,14,207,"Mặt phẳng qua một điểm, song song với mặt phẳng khác"
+Toán|12|C5-B15-D219,Toán,12,C5-B15-D219,5,15,219,"Hình chiếu, điểm đối xứng"
+Toán|12|C5-B14-D209,Toán,12,C5-B14-D209,5,14,209,Điểm thuộc mặt phẳng; vị trí tương đối của hai mặt phẳng
+Toán|12|C5-B15-D213,Toán,12,C5-B15-D213,5,15,213,"Phương trình đường thẳng qua một điểm, biết vectơ chỉ phương"
+Toán|12|C5-B17-D231,Toán,12,C5-B17-D231,5,17,231,Mặt cầu cắt mặt phẳng: đường tròn giao tuyến
+Toán|12|C5-B15-D270,Toán,12,C5-B15-D270,5,15,270,Chuyển đổi phương trình tham số và chính tắc; nhận dạng phương trình đường thẳng
+Toán|12|C5-B15-D214,Toán,12,C5-B15-D214,5,15,214,Phương trình đường thẳng qua hai điểm
+Toán|12|C5-B16-D272,Toán,12,C5-B16-D272,5,16,272,"Góc trong hình không gian (lập phương, hộp, chóp) bằng phương pháp toạ độ"
+Toán|12|C5-B16-D223,Toán,12,C5-B16-D223,5,16,223,Góc giữa hai mặt phẳng
+Toán|12|C5-B17-D228,Toán,12,C5-B17-D228,5,17,228,"Mặt cầu đi qua bốn điểm; qua ba điểm, tâm thuộc mặt phẳng"
+Toán|12|C5-B17-D226,Toán,12,C5-B17-D226,5,17,226,Mặt cầu có tâm và đi qua một điểm
+Toán|12|C5-B17-D227,Toán,12,C5-B17-D227,5,17,227,Mặt cầu có đường kính AB
+Toán|12|C5-B14-D205,Toán,12,C5-B14-D205,5,14,205,Phương trình mặt phẳng qua ba điểm; phương trình đoạn chắn
+Toán|12|C5-B14-D208,Toán,12,C5-B14-D208,5,14,208,"Mặt phẳng chứa hai điểm, vuông góc với mặt phẳng khác"
+Toán|12|C5-B14-D267,Toán,12,C5-B14-D267,5,14,267,"Phương trình các mặt phẳng đặc biệt (mặt phẳng toạ độ, song song hoặc chứa trục, qua gốc)"
+Toán|12|C5-B14-D202,Toán,12,C5-B14-D202,5,14,202,"Ứng dụng tích có hướng: diện tích, thể tích, đồng phẳng"
+Toán|12|C5-B16-D221,Toán,12,C5-B16-D221,5,16,221,Góc giữa hai đường thẳng
+Toán|12|C5-B16-D273,Toán,12,C5-B16-D273,5,16,273,"Tìm điểm, toạ độ thoả điều kiện về góc (cos cho trước, vuông góc)"
+Toán|12|C5-B15-D220,Toán,12,C5-B15-D220,5,15,220,"Thực tế: đường bay, tia laser, đường ống, cáp treo"
+Toán|12|C5-B15-D271,Toán,12,C5-B15-D271,5,15,271,"Đường thẳng qua một điểm, vuông góc và cắt một đường thẳng cho trước"
+Toán|12|C5-B17-D225,Toán,12,C5-B17-D225,5,17,225,"Tâm, bán kính; nhận dạng phương trình mặt cầu"
+Toán|12|C5-B14-D269,Toán,12,C5-B14-D269,5,14,269,Mặt phẳng song song và cách mặt phẳng cho trước một khoảng
+Toán|12|C5-B16-D224,Toán,12,C5-B16-D224,5,16,224,"Thực tế: góc mái nhà, độ dốc, cánh cửa, góc cất cánh, tấm pin"
+Toán|12|C5-B14-D210,Toán,12,C5-B14-D210,5,14,210,"Khoảng cách từ điểm đến mặt phẳng, giữa hai mặt phẳng song song"
+Toán|12|C5-B15-D218,Toán,12,C5-B15-D218,5,15,218,Vị trí tương đối của đường thẳng và mặt phẳng; giao điểm
+Toán|12|C5-B14-D204,Toán,12,C5-B14-D204,5,14,204,"Phương trình mặt phẳng qua một điểm, biết cặp vectơ chỉ phương"
+Toán|12|C5-B14-D211,Toán,12,C5-B14-D211,5,14,211,"Thực tế: mái nhà, tấm pin mặt trời, sàn dốc, mặt đất"
+Toán|12|C4-B12-D192,Toán,12,C4-B12-D192,4,12,192,Tích phân hàm cho bởi nhiều công thức
+Toán|12|C4-B12-D190,Toán,12,C4-B12-D190,4,12,190,"Tích phân hàm mũ, lượng giác"
+Toán|12|C4-B11-D183,Toán,12,C4-B11-D183,4,11,183,Nguyên hàm thoả mãn điều kiện cho trước
+Toán|12|C4-B12-D188,Toán,12,C4-B12-D188,4,12,188,Tính chất của tích phân
+Toán|12|C4-B11-D182,Toán,12,C4-B11-D182,4,11,182,Nguyên hàm hàm số mũ
+Toán|12|C4-B12-D194,Toán,12,C4-B12-D194,4,12,194,"Thực tế liên môn (lượng nước, điện năng, lượng thuốc hấp thu, sản lượng)"
+Toán|12|C4-B12-D264,Toán,12,C4-B12-D264,4,12,264,"Đọc đồ thị vận tốc v(t) nhiều giai đoạn (ô tô, thang máy, tàu điện): quãng đường, độ dịch chuyển"
+Toán|12|C4-B12-D193,Toán,12,C4-B12-D193,4,12,193,"Ý nghĩa của tích phân: quãng đường, độ dịch chuyển, lượng thay đổi"
+Toán|12|C4-B13-D195,Toán,12,C4-B13-D195,4,13,195,Diện tích hình phẳng giới hạn bởi một đồ thị và trục hoành
+Toán|12|C4-B13-D199,Toán,12,C4-B13-D199,4,13,199,"Thực tế: diện tích (cổng parabol, logo, mảnh vườn, chi phí sơn, lát gạch)"
+Toán|12|C4-B11-D184,Toán,12,C4-B11-D184,4,11,184,"Thực tế: chuyển động (gia tốc, vận tốc, quãng đường)"
+Toán|12|C4-B13-D197,Toán,12,C4-B13-D197,4,13,197,Thể tích vật thể biết diện tích thiết diện
+Toán|12|C4-B12-D262,Toán,12,C4-B12-D262,4,12,262,"Tích phân của f′ dựa vào đồ thị, bảng giá trị: ∫f′(x)dx = f(b) − f(a)"
+Toán|12|C4-B13-D265,Toán,12,C4-B13-D265,4,13,265,"Diện tích hình phẳng từ hình vẽ cho sẵn (chọn công thức, xét dấu, chia miền)"
+Toán|12|C4-B13-D200,Toán,12,C4-B13-D200,4,13,200,"Thực tế: thể tích (bồn, chum, bình, chi tiết máy, lượng nước trong bể)"
+Toán|12|C4-B12-D263,Toán,12,C4-B12-D263,4,12,263,"Tích phân dựa vào diện tích hình học trên đồ thị (đường gấp khúc, nửa đường tròn)"
+Toán|12|C4-B13-D198,Toán,12,C4-B13-D198,4,13,198,Thể tích khối tròn xoay
+Toán|12|C4-B11-D261,Toán,12,C4-B11-D261,4,11,261,"Nguyên hàm sau khi biến đổi: rút gọn tích, thương; hạ bậc lượng giác"
+Toán|12|C4-B12-D189,Toán,12,C4-B12-D189,4,12,189,"Tích phân hàm đa thức, phân thức tách được"
+Toán|12|C4-B11-D185,Toán,12,C4-B11-D185,4,11,185,"Thực tế: tăng trưởng sinh học (chiều cao cây, vi khuẩn, virus, dân số)"
+Toán|12|C4-B11-D178,Toán,12,C4-B11-D178,4,11,178,"Khái niệm, kiểm tra nguyên hàm"
+Toán|12|C4-B11-D180,Toán,12,C4-B11-D180,4,11,180,Nguyên hàm phân thức tách được
+Toán|12|C4-B11-D179,Toán,12,C4-B11-D179,4,11,179,"Nguyên hàm hàm luỹ thừa, đa thức, căn thức"
+Toán|12|C4-B11-D186,Toán,12,C4-B11-D186,4,11,186,"Thực tế: lưu lượng (bơm nước, xả lũ, lượng khách, ngày công)"
+Toán|12|C4-B13-D266,Toán,12,C4-B13-D266,4,13,266,Thể tích khối tròn xoay tạo bởi hình phẳng giới hạn bởi hai đồ thị
+Toán|12|C4-B13-D196,Toán,12,C4-B13-D196,4,13,196,Diện tích hình phẳng giới hạn bởi hai đồ thị
+Toán|12|C4-B11-D187,Toán,12,C4-B11-D187,4,11,187,"Thực tế: kinh tế (chi phí biên, doanh thu biên đến tổng chi phí, lợi nhuận)"
+Toán|12|C4-B12-D191,Toán,12,C4-B12-D191,4,12,191,Tích phân hàm chứa trị tuyệt đối
+Toán|12|C4-B11-D181,Toán,12,C4-B11-D181,4,11,181,Nguyên hàm hàm lượng giác
+Toán|12|C1-B1-D247,Toán,12,C1-B1-D247,1,1,247,"Phân biệt điểm cực trị, giá trị cực trị, điểm cực trị của đồ thị (khái niệm, câu bẫy)"
+Toán|12|C1-B4-D131,Toán,12,C1-B4-D131,1,4,131,Dấu các hệ số của hàm số bậc ba
+Toán|12|C1-B5-D146,Toán,12,C1-B5-D146,1,5,146,"Tối ưu quãng đường, thời gian (giao thông, đường ống, cứu hộ)"
+Toán|12|C1-B4-D130,Toán,12,C1-B4-D130,1,4,130,"Khảo sát, nhận dạng đồ thị và bảng biến thiên của hàm số bậc ba"
+Toán|12|C1-B4-D133,Toán,12,C1-B4-D133,1,4,133,Dấu các hệ số của hàm phân thức bậc nhất trên bậc nhất
+Toán|12|C1-B5-D252,Toán,12,C1-B5-D252,1,5,252,"Thể thao: quỹ đạo ném, bật nhảy, độ cao lớn nhất, thời điểm chạm đất"
+Toán|12|C1-B2-D248,Toán,12,C1-B2-D248,1,2,248,"GTLN, GTNN trên đoạn khi biết f′(x) hoặc đồ thị của f′(x)"
+Toán|12|C1-B2-D117,Toán,12,C1-B2-D117,1,2,117,"GTLN, GTNN của đa thức trên đoạn"
+Toán|12|C1-B1-D104,Toán,12,C1-B1-D104,1,1,104,Tính đơn điệu của hàm số phân thức
+Toán|12|C1-B1-D106,Toán,12,C1-B1-D106,1,1,106,Tính đơn điệu từ đồ thị hoặc bảng xét dấu của f′(x)
+Toán|12|C1-B3-D125,Toán,12,C1-B3-D125,1,3,125,"Đếm số đường tiệm cận (phân thức bậc hai, hàm chứa căn)"
+Toán|12|C1-B1-D113,Toán,12,C1-B1-D113,1,1,113,"Đơn điệu, cực trị của hàm hợp y = f(u(x)) ở mức cơ bản"
+Toán|12|C1-B4-D136,Toán,12,C1-B4-D136,1,4,136,"Số nghiệm của phương trình f(x) = k dựa vào đồ thị, bảng biến thiên"
+Toán|12|C1-B5-D141,Toán,12,C1-B5-D141,1,5,141,"Vật lí: điện, nhiệt, quang"
+Toán|12|C1-B4-D249,Toán,12,C1-B4-D249,1,4,249,"Từ đồ thị, bảng biến thiên xác định công thức hàm số (tìm các hệ số)"
+Toán|12|C1-B4-D138,Toán,12,C1-B4-D138,1,4,138,"Thực tế, liên môn: đọc và phân tích đồ thị mô tả một quá trình"
+Toán|12|C1-B5-D143,Toán,12,C1-B5-D143,1,5,143,"Sinh học, y tế: tăng trưởng quần thể, nồng độ thuốc, dịch bệnh"
+Toán|12|C1-B3-D123,Toán,12,C1-B3-D123,1,3,123,"Tiệm cận từ bảng biến thiên, đồ thị, giới hạn"
+Toán|12|C1-B4-D135,Toán,12,C1-B4-D135,1,4,135,"Tâm đối xứng, trục đối xứng của đồ thị"
+Toán|12|C1-B5-D147,Toán,12,C1-B5-D147,1,5,147,"Mô hình hoá tổng hợp liên môn: lập hàm từ dữ kiện, khảo sát, kết luận"
+Toán|12|C1-B3-D126,Toán,12,C1-B3-D126,1,3,126,Tiệm cận xiên
+Toán|12|C1-B1-D115,Toán,12,C1-B1-D115,1,1,115,"Thực tế: khoảng tăng, giảm và thời điểm cực trị của một đại lượng"
+Toán|12|C1-B3-D124,Toán,12,C1-B3-D124,1,3,124,"Tiệm cận đứng, ngang của hàm phân thức bậc nhất trên bậc nhất"
+Toán|12|C1-B5-D144,Toán,12,C1-B5-D144,1,5,144,"Hoá học, môi trường: tốc độ phản ứng, nồng độ, ô nhiễm"
+Toán|12|C1-B1-D109,Toán,12,C1-B1-D109,1,1,109,Cực trị của hàm số phân thức
+Toán|12|C1-B2-D121,Toán,12,C1-B2-D121,1,2,121,"GTLN, GTNN bằng cách đặt ẩn phụ"
+Toán|12|C1-B1-D103,Toán,12,C1-B1-D103,1,1,103,Tính đơn điệu của hàm số trùng phương
+Toán|12|C1-B2-D116,Toán,12,C1-B2-D116,1,2,116,"GTLN, GTNN từ bảng biến thiên, đồ thị"
+Toán|12|C1-B4-D250,Toán,12,C1-B4-D250,1,4,250,"Số nghiệm của phương trình dạng f(u(x)) = k, |f(x)| = k ở mức cơ bản"
+Toán|12|C1-B2-D120,Toán,12,C1-B2-D120,1,2,120,"GTLN, GTNN trên khoảng, nửa khoảng"
+Toán|12|C1-B3-D127,Toán,12,C1-B3-D127,1,3,127,"Bài toán về tiệm cận (giao điểm hai tiệm cận, khoảng cách, diện tích)"
+Toán|12|C1-B1-D107,Toán,12,C1-B1-D107,1,1,107,"Cực trị từ bảng biến thiên, đồ thị"
+Toán|12|C1-B4-D134,Toán,12,C1-B4-D134,1,4,134,"Khảo sát, nhận dạng đồ thị hàm phân thức bậc hai trên bậc nhất"
+Toán|12|C1-B2-D118,Toán,12,C1-B2-D118,1,2,118,"GTLN, GTNN của hàm phân thức, hàm chứa căn trên đoạn"
+Toán|12|C1-B1-D246,Toán,12,C1-B1-D246,1,1,246,"Đọc đồ thị y = f′(x): so sánh các giá trị f(a), f(b), f(c)"
+Toán|12|C1-B1-D114,Toán,12,C1-B1-D114,1,1,114,"Tham số m cơ bản: đơn điệu, cực trị"
+Toán|12|C1-B1-D111,Toán,12,C1-B1-D111,1,1,111,Cực trị từ đồ thị hoặc bảng xét dấu của f′(x)
+Toán|12|C1-B1-D110,Toán,12,C1-B1-D110,1,1,110,"Cực trị của hàm số chứa căn, mũ, lôgarit, lượng giác"
+Toán|12|C1-B2-D122,Toán,12,C1-B2-D122,1,2,122,"Thực tế: tối ưu hình học (hộp, bể, lon, máng, cửa sổ)"
+Toán|12|C1-B4-D132,Toán,12,C1-B4-D132,1,4,132,"Khảo sát, nhận dạng đồ thị hàm phân thức bậc nhất trên bậc nhất"
+Toán|12|C1-B5-D139,Toán,12,C1-B5-D139,1,5,139,Đạo hàm là tốc độ thay đổi của một đại lượng
+Toán|12|C1-B1-D101,Toán,12,C1-B1-D101,1,1,101,"Tính đơn điệu từ bảng biến thiên, đồ thị"
+Toán|12|C1-B1-D108,Toán,12,C1-B1-D108,1,1,108,"Cực trị của hàm số bậc ba, trùng phương"
+Toán|12|C1-B3-D128,Toán,12,C1-B3-D128,1,3,128,Tham số m cơ bản: tiệm cận
+Toán|12|C1-B1-D105,Toán,12,C1-B1-D105,1,1,105,"Tính đơn điệu của hàm số chứa căn, mũ, lôgarit"
+Toán|12|C1-B1-D102,Toán,12,C1-B1-D102,1,1,102,Tính đơn điệu của hàm số bậc ba
+Toán|12|C1-B3-D129,Toán,12,C1-B3-D129,1,3,129,Thực tế: ý nghĩa của tiệm cận
+Toán|12|C1-B5-D251,Toán,12,C1-B5-D251,1,5,251,"Nông nghiệp, sinh thái: mật độ gieo trồng, sản lượng, khai thác bền vững"
+Toán|12|C1-B2-D119,Toán,12,C1-B2-D119,1,2,119,"GTLN, GTNN của hàm mũ, lôgarit, lượng giác trên đoạn"
+Toán|12|C1-B5-D140,Toán,12,C1-B5-D140,1,5,140,"Vật lí: chuyển động, vận tốc, gia tốc"
+Toán|12|C1-B4-D137,Toán,12,C1-B4-D137,1,4,137,Tương giao của đường thẳng và đồ thị
+Toán|12|C1-B5-D142,Toán,12,C1-B5-D142,1,5,142,"Kinh tế: chi phí biên, doanh thu, lợi nhuận lớn nhất"
+Toán|12|C1-B5-D145,Toán,12,C1-B5-D145,1,5,145,"Kỹ thuật, xây dựng: dây cáp, góc nhìn, chiếu sáng, khối nội tiếp"
+Toán|12|C1-B1-D245,Toán,12,C1-B1-D245,1,1,245,"Đơn điệu, cực trị khi biết biểu thức của f′(x) (dạng tích, nghiệm bội chẵn – lẻ)"
+Toán|12|C1-B1-D112,Toán,12,C1-B1-D112,1,1,112,"Bài toán về điểm cực trị (khoảng cách, đường thẳng qua hai điểm cực trị, diện tích)"
+Toán|12|C6-B19-D240,Toán,12,C6-B19-D240,6,19,240,Công thức xác suất toàn phần
+Toán|12|C6-B18-D234,Toán,12,C6-B18-D234,6,18,234,Xác suất có điều kiện không dùng công thức (thu gọn không gian mẫu)
+Toán|12|C6-B18-D275,Toán,12,C6-B18-D275,6,18,275,"Xác suất có điều kiện kết hợp tổ hợp (chọn người, rút thẻ, rút bi)"
+Toán|12|C6-B19-D243,Toán,12,C6-B19-D243,6,19,243,"Thực tế dùng công thức Bayes (xét nghiệm y khoa, lọc thư rác, truy nguồn lỗi)"
+Toán|12|C6-B18-D239,Toán,12,C6-B18-D239,6,18,239,"Thực tế: y tế, thể thao, chất lượng sản phẩm, khảo sát"
+Toán|12|C6-B19-D242,Toán,12,C6-B19-D242,6,19,242,"Thực tế dùng xác suất toàn phần (nhiều máy sản xuất, thời tiết, giao thông)"
+Toán|12|C6-B18-D235,Toán,12,C6-B18-D235,6,18,235,Xác suất có điều kiện dùng công thức
+Toán|12|C6-B18-D238,Toán,12,C6-B18-D238,6,18,238,"Công thức nhân xác suất, sơ đồ hình cây"
+Toán|12|C6-B18-D276,Toán,12,C6-B18-D276,6,18,276,Rút liên tiếp không hoàn lại: công thức nhân nhiều bước
+Toán|12|C6-B19-D241,Toán,12,C6-B19-D241,6,19,241,Công thức Bayes
+Toán|12|C6-B18-D277,Toán,12,C6-B18-D277,6,18,277,Kiểm tra hai biến cố độc lập bằng xác suất có điều kiện (từ bảng 2×2)
+Toán|12|C6-B18-D236,Toán,12,C6-B18-D236,6,18,236,Bảng số liệu 2×2
+Toán|12|C6-B19-D244,Toán,12,C6-B19-D244,6,19,244,Thực tế tổng hợp nhiều giai đoạn
+Toán|12|C6-B19-D279,Toán,12,C6-B19-D279,6,19,279,"Thực tế: đoán mò trắc nghiệm, chọn hộp, trò chơi; nghịch lí tỉ lệ nền"
+Toán|12|C6-B18-D237,Toán,12,C6-B18-D237,6,18,237,Hai biến cố độc lập
+Toán|12|C6-B19-D278,Toán,12,C6-B19-D278,6,19,278,"Sơ đồ hình cây hai giai đoạn: điền xác suất, tính toàn phần và Bayes trên cùng một cây"
+Toán|10|C1-B1-D101,Toán,10,C1-B1-D101,1,1,101,"Nhận biết câu có phải là mệnh đề; mệnh đề đúng, sai"
+Toán|10|C1-B1-D102,Toán,10,C1-B1-D102,1,1,102,Mệnh đề chứa biến: tìm giá trị của biến để được mệnh đề đúng/sai
+Toán|10|C1-B1-D103,Toán,10,C1-B1-D103,1,1,103,"Xét tính đúng sai của mệnh đề (số học, hình học)"
+Toán|10|C1-B1-D104,Toán,10,C1-B1-D104,1,1,104,Phủ định của mệnh đề thông thường
+Toán|10|C1-B1-D105,Toán,10,C1-B1-D105,1,1,105,"Phủ định của mệnh đề chứa kí hiệu ∀, ∃"
+Toán|10|C1-B1-D106,Toán,10,C1-B1-D106,1,1,106,Mệnh đề kéo theo P ⇒ Q: xét tính đúng sai
+Toán|10|C1-B1-D107,Toán,10,C1-B1-D107,1,1,107,Mệnh đề đảo; xét tính đúng sai của mệnh đề đảo
+Toán|10|C1-B1-D108,Toán,10,C1-B1-D108,1,1,108,Mệnh đề tương đương P ⇔ Q
+Toán|10|C1-B1-D109,Toán,10,C1-B1-D109,1,1,109,"Điều kiện cần, điều kiện đủ, điều kiện cần và đủ"
+Toán|10|C1-B1-D110,Toán,10,C1-B1-D110,1,1,110,"Mệnh đề chứa ∀, ∃: xét tính đúng sai"
+Toán|10|C1-B1-D111,Toán,10,C1-B1-D111,1,1,111,"Mệnh đề chứa ∀, ∃ có tham số"
+Toán|10|C1-B1-D112,Toán,10,C1-B1-D112,1,1,112,"Lập mệnh đề bằng kí hiệu ∀, ∃ từ phát biểu thông thường"
+Toán|10|C1-B2-D113,Toán,10,C1-B2-D113,1,2,113,Cách cho tập hợp: liệt kê ↔ nêu tính chất đặc trưng
+Toán|10|C1-B2-D114,Toán,10,C1-B2-D114,1,2,114,Đếm số phần tử của tập hợp xác định bởi điều kiện
+Toán|10|C1-B2-D115,Toán,10,C1-B2-D115,1,2,115,"Quan hệ ∈, ⊂ giữa phần tử và tập hợp, giữa các tập hợp"
+Toán|10|C1-B2-D116,Toán,10,C1-B2-D116,1,2,116,Số tập con của một tập hợp hữu hạn
+Toán|10|C1-B2-D117,Toán,10,C1-B2-D117,1,2,117,Tập con thoả điều kiện
+Toán|10|C1-B2-D118,Toán,10,C1-B2-D118,1,2,118,Hai tập hợp bằng nhau
+Toán|10|C1-B2-D119,Toán,10,C1-B2-D119,1,2,119,Giao của hai tập hợp hữu hạn
+Toán|10|C1-B2-D120,Toán,10,C1-B2-D120,1,2,120,Hợp của hai tập hợp hữu hạn
+Toán|10|C1-B2-D121,Toán,10,C1-B2-D121,1,2,121,Hiệu và phần bù của tập hợp hữu hạn
+Toán|10|C1-B2-D122,Toán,10,C1-B2-D122,1,2,122,Đếm số phần tử n(A∪B) bằng công thức
+Toán|10|C1-B2-D123,Toán,10,C1-B2-D123,1,2,123,"Khoảng, đoạn, nửa khoảng: kí hiệu và biểu diễn"
+Toán|10|C1-B2-D124,Toán,10,C1-B2-D124,1,2,124,"Giao của các khoảng, đoạn, nửa khoảng"
+Toán|10|C1-B2-D125,Toán,10,C1-B2-D125,1,2,125,"Hợp của các khoảng, đoạn, nửa khoảng"
+Toán|10|C1-B2-D126,Toán,10,C1-B2-D126,1,2,126,Hiệu và phần bù của tập con của R
+Toán|10|C1-B2-D127,Toán,10,C1-B2-D127,1,2,127,Đếm số nguyên thuộc một tập con của R
+Toán|10|C1-B2-D128,Toán,10,C1-B2-D128,1,2,128,Biểu đồ Ven: hai tập hợp
+Toán|10|C1-B2-D129,Toán,10,C1-B2-D129,1,2,129,Biểu đồ Ven: ba tập hợp
+Toán|10|C1-B2-D130,Toán,10,C1-B2-D130,1,2,130,Tìm tham số để A ∩ B = ∅
+Toán|10|C1-B2-D131,Toán,10,C1-B2-D131,1,2,131,Tìm tham số để A ⊂ B
+Toán|10|C1-B2-D132,Toán,10,C1-B2-D132,1,2,132,"Tìm tham số để A ∪ B, A ∩ B thoả điều kiện"
+Toán|10|C1-B2-D133,Toán,10,C1-B2-D133,1,2,133,Tập hợp hữu hạn chứa tham số
+Toán|10|C2-B3-D134,Toán,10,C2-B3-D134,2,3,134,Nhận biết bất phương trình bậc nhất hai ẩn; kiểm tra cặp (x; y) là nghiệm
+Toán|10|C2-B3-D135,Toán,10,C2-B3-D135,2,3,135,Lập bất phương trình bậc nhất hai ẩn từ bài toán thực tế
+Toán|10|C2-B3-D136,Toán,10,C2-B3-D136,2,3,136,Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn
+Toán|10|C2-B3-D137,Toán,10,C2-B3-D137,2,3,137,Xác định bất phương trình từ miền nghiệm
+Toán|10|C2-B4-D138,Toán,10,C2-B4-D138,2,4,138,Kiểm tra điểm thuộc miền nghiệm của hệ bất phương trình
+Toán|10|C2-B4-D139,Toán,10,C2-B4-D139,2,4,139,Miền nghiệm của hệ bất phương trình bậc nhất hai ẩn (dạng đa giác)
+Toán|10|C2-B4-D140,Toán,10,C2-B4-D140,2,4,140,Xác định hệ bất phương trình từ miền nghiệm
+Toán|10|C2-B4-D141,Toán,10,C2-B4-D141,2,4,141,Diện tích miền nghiệm của hệ bất phương trình
+Toán|10|C2-B4-D142,Toán,10,C2-B4-D142,2,4,142,Toạ độ các đỉnh của miền nghiệm
+Toán|10|C2-B4-D143,Toán,10,C2-B4-D143,2,4,143,"Giá trị lớn nhất, nhỏ nhất của F = ax + by trên miền nghiệm"
+Toán|10|C2-B4-D144,Toán,10,C2-B4-D144,2,4,144,Lập hệ bất phương trình từ bài toán thực tế
+Toán|10|C2-B4-D145,Toán,10,C2-B4-D145,2,4,145,"Bài toán tối ưu thực tế: sản xuất, lợi nhuận lớn nhất"
+Toán|10|C2-B4-D146,Toán,10,C2-B4-D146,2,4,146,"Bài toán tối ưu thực tế: dinh dưỡng, chi phí nhỏ nhất"
+Toán|10|C2-B4-D147,Toán,10,C2-B4-D147,2,4,147,"Bài toán tối ưu thực tế: vận chuyển, đầu tư"
+Toán|10|C2-B4-D148,Toán,10,C2-B4-D148,2,4,148,Hệ bất phương trình bậc nhất hai ẩn chứa tham số
+Toán|10|C3-B5-D149,Toán,10,C3-B5-D149,3,5,149,Giá trị lượng giác của các góc đặc biệt
+Toán|10|C3-B5-D150,Toán,10,C3-B5-D150,3,5,150,"Góc phụ nhau, góc bù nhau"
+Toán|10|C3-B5-D151,Toán,10,C3-B5-D151,3,5,151,Hệ thức cơ bản; dấu của giá trị lượng giác
+Toán|10|C3-B5-D152,Toán,10,C3-B5-D152,3,5,152,Tính các giá trị lượng giác còn lại khi biết một giá trị
+Toán|10|C3-B5-D153,Toán,10,C3-B5-D153,3,5,153,"Tính giá trị biểu thức lượng giác (góc phụ, bù)"
+Toán|10|C3-B5-D154,Toán,10,C3-B5-D154,3,5,154,Rút gọn biểu thức lượng giác
+Toán|10|C3-B5-D155,Toán,10,C3-B5-D155,3,5,155,Biểu thức thuần nhất theo tanα
+Toán|10|C3-B5-D156,Toán,10,C3-B5-D156,3,5,156,"Biểu thức đối xứng sinα ± cosα, sinα·cosα"
+Toán|10|C3-B5-D157,Toán,10,C3-B5-D157,3,5,157,Chứng minh đẳng thức lượng giác
+Toán|10|C3-B5-D158,Toán,10,C3-B5-D158,3,5,158,"Tính GTLG, tính góc bằng máy tính cầm tay"
+Toán|10|C3-B6-D159,Toán,10,C3-B6-D159,3,6,159,Định lí côsin: tính độ dài cạnh
+Toán|10|C3-B6-D160,Toán,10,C3-B6-D160,3,6,160,Định lí côsin: tính số đo góc
+Toán|10|C3-B6-D161,Toán,10,C3-B6-D161,3,6,161,"Định lí sin: tính cạnh, tính góc"
+Toán|10|C3-B6-D162,Toán,10,C3-B6-D162,3,6,162,Bán kính đường tròn ngoại tiếp tam giác
+Toán|10|C3-B6-D163,Toán,10,C3-B6-D163,3,6,163,Diện tích tam giác S = ½bc·sinA
+Toán|10|C3-B6-D164,Toán,10,C3-B6-D164,3,6,164,Diện tích tam giác theo công thức Heron
+Toán|10|C3-B6-D165,Toán,10,C3-B6-D165,3,6,165,Bán kính đường tròn nội tiếp r; S = pr; S = abc/4R
+Toán|10|C3-B6-D166,Toán,10,C3-B6-D166,3,6,166,Độ dài đường trung tuyến của tam giác
+Toán|10|C3-B6-D167,Toán,10,C3-B6-D167,3,6,167,Độ dài đường cao của tam giác
+Toán|10|C3-B6-D168,Toán,10,C3-B6-D168,3,6,168,"Xác định loại tam giác (nhọn, vuông, tù)"
+Toán|10|C3-B6-D169,Toán,10,C3-B6-D169,3,6,169,"Nhận dạng tam giác từ hệ thức về cạnh, góc"
+Toán|10|C3-B6-D170,Toán,10,C3-B6-D170,3,6,170,Chứng minh hệ thức trong tam giác
+Toán|10|C3-B6-D171,Toán,10,C3-B6-D171,3,6,171,Giải tam giác biết ba cạnh
+Toán|10|C3-B6-D172,Toán,10,C3-B6-D172,3,6,172,Giải tam giác biết hai cạnh và góc xen giữa
+Toán|10|C3-B6-D173,Toán,10,C3-B6-D173,3,6,173,Giải tam giác biết một cạnh và hai góc
+Toán|10|C3-B6-D174,Toán,10,C3-B6-D174,3,6,174,"Ứng dụng đo đạc: chiều cao, khoảng cách"
+Toán|10|C3-B6-D175,Toán,10,C3-B6-D175,3,6,175,"Ứng dụng: hành trình tàu, máy bay"
+Toán|10|C3-B6-D176,Toán,10,C3-B6-D176,3,6,176,"Tứ giác, đa giác: diện tích, bán kính ngoại tiếp, đường chéo"
+Toán|10|C4-B7-D177,Toán,10,C4-B7-D177,4,7,177,"Xác định vectơ, vectơ-không; số vectơ từ các điểm"
+Toán|10|C4-B7-D178,Toán,10,C4-B7-D178,4,7,178,"Phương, hướng của vectơ"
+Toán|10|C4-B7-D179,Toán,10,C4-B7-D179,4,7,179,Độ dài vectơ trong các hình đặc biệt
+Toán|10|C4-B7-D180,Toán,10,C4-B7-D180,4,7,180,"Hai vectơ bằng nhau, hai vectơ đối nhau"
+Toán|10|C4-B8-D181,Toán,10,C4-B8-D181,4,8,181,Quy tắc ba điểm (tổng hai vectơ)
+Toán|10|C4-B8-D182,Toán,10,C4-B8-D182,4,8,182,Quy tắc hình bình hành
+Toán|10|C4-B8-D183,Toán,10,C4-B8-D183,4,8,183,"Hiệu hai vectơ, vectơ đối, quy tắc hiệu"
+Toán|10|C4-B8-D184,Toán,10,C4-B8-D184,4,8,184,"Rút gọn tổng, hiệu nhiều vectơ"
+Toán|10|C4-B8-D185,Toán,10,C4-B8-D185,4,8,185,"Chứng minh đẳng thức vectơ (tổng, hiệu)"
+Toán|10|C4-B8-D186,Toán,10,C4-B8-D186,4,8,186,"Độ dài của vectơ tổng, vectơ hiệu"
+Toán|10|C4-B8-D187,Toán,10,C4-B8-D187,4,8,187,"Hợp lực của hai lực, cân bằng lực"
+Toán|10|C4-B9-D188,Toán,10,C4-B9-D188,4,9,188,"Tích của vectơ với một số: tính chất, tìm hệ số k"
+Toán|10|C4-B9-D189,Toán,10,C4-B9-D189,4,9,189,Hệ thức trung điểm
+Toán|10|C4-B9-D190,Toán,10,C4-B9-D190,4,9,190,Hệ thức trọng tâm
+Toán|10|C4-B9-D191,Toán,10,C4-B9-D191,4,9,191,Xác định vị trí điểm thoả đẳng thức vectơ
+Toán|10|C4-B9-D192,Toán,10,C4-B9-D192,4,9,192,Điểm trên trục thoả đẳng thức vectơ (dựng điểm)
+Toán|10|C4-B9-D193,Toán,10,C4-B9-D193,4,9,193,Hai vectơ cùng phương: tìm k
+Toán|10|C4-B9-D194,Toán,10,C4-B9-D194,4,9,194,"Ba điểm thẳng hàng (chứng minh, tìm tham số)"
+Toán|10|C4-B9-D195,Toán,10,C4-B9-D195,4,9,195,Phân tích vectơ theo hai vectơ không cùng phương
+Toán|10|C4-B9-D196,Toán,10,C4-B9-D196,4,9,196,Tập hợp điểm thoả đẳng thức vectơ
+Toán|10|C4-B9-D197,Toán,10,C4-B9-D197,4,9,197,Cực trị của biểu thức vectơ
+Toán|10|C4-B10-D198,Toán,10,C4-B10-D198,4,10,198,"Toạ độ trên trục: độ dài đại số, hệ thức Chasles"
+Toán|10|C4-B10-D199,Toán,10,C4-B10-D199,4,10,199,"Toạ độ của vectơ, của điểm; biểu thức toạ độ các phép toán"
+Toán|10|C4-B10-D200,Toán,10,C4-B10-D200,4,10,200,"Độ dài vectơ, khoảng cách giữa hai điểm"
+Toán|10|C4-B10-D201,Toán,10,C4-B10-D201,4,10,201,"Toạ độ trung điểm, trọng tâm"
+Toán|10|C4-B10-D202,Toán,10,C4-B10-D202,4,10,202,Tìm đỉnh còn lại của hình bình hành
+Toán|10|C4-B10-D203,Toán,10,C4-B10-D203,4,10,203,"Cùng phương, thẳng hàng (toạ độ)"
+Toán|10|C4-B10-D204,Toán,10,C4-B10-D204,4,10,204,Phân tích vectơ theo hai vectơ (toạ độ)
+Toán|10|C4-B10-D205,Toán,10,C4-B10-D205,4,10,205,"Nhận dạng tam giác bằng toạ độ (cân, vuông, đều)"
+Toán|10|C4-B10-D206,Toán,10,C4-B10-D206,4,10,206,Nhận dạng tứ giác bằng toạ độ
+Toán|10|C4-B10-D207,Toán,10,C4-B10-D207,4,10,207,Điểm trên trục toạ độ cách đều hai điểm cho trước
+Toán|10|C4-B10-D208,Toán,10,C4-B10-D208,4,10,208,"Điểm trên trục toạ độ: thẳng hàng, vuông góc"
+Toán|10|C4-B10-D209,Toán,10,C4-B10-D209,4,10,209,Điểm trên trục toạ độ: tổng khoảng cách nhỏ nhất
+Toán|10|C4-B10-D210,Toán,10,C4-B10-D210,4,10,210,Toạ độ chân đường phân giác trong
+Toán|10|C4-B10-D211,Toán,10,C4-B10-D211,4,10,211,Toạ độ tâm đường tròn ngoại tiếp tam giác
+Toán|10|C4-B10-D212,Toán,10,C4-B10-D212,4,10,212,Toạ độ tâm đường tròn nội tiếp tam giác
+Toán|10|C4-B10-D213,Toán,10,C4-B10-D213,4,10,213,"Diện tích tam giác, tứ giác bằng toạ độ"
+Toán|10|C4-B11-D214,Toán,10,C4-B11-D214,4,11,214,Góc giữa hai vectơ (hình học)
+Toán|10|C4-B11-D215,Toán,10,C4-B11-D215,4,11,215,Tích vô hướng theo định nghĩa (hình học)
+Toán|10|C4-B11-D216,Toán,10,C4-B11-D216,4,11,216,Tích vô hướng trong các hình đặc biệt
+Toán|10|C4-B11-D217,Toán,10,C4-B11-D217,4,11,217,Tích vô hướng theo toạ độ
+Toán|10|C4-B11-D218,Toán,10,C4-B11-D218,4,11,218,Góc giữa hai vectơ theo toạ độ
+Toán|10|C4-B11-D219,Toán,10,C4-B11-D219,4,11,219,Hai vectơ vuông góc: tìm tham số
+Toán|10|C4-B11-D220,Toán,10,C4-B11-D220,4,11,220,"Toạ độ chân đường cao, trực tâm"
+Toán|10|C4-B11-D221,Toán,10,C4-B11-D221,4,11,221,Tập hợp điểm trong mặt phẳng toạ độ
+Toán|10|C4-B11-D222,Toán,10,C4-B11-D222,4,11,222,Chứng minh đẳng thức liên quan tích vô hướng
+Toán|10|C4-B11-D223,Toán,10,C4-B11-D223,4,11,223,Chứng minh hai đường thẳng vuông góc bằng tích vô hướng
+Toán|10|C4-B11-D224,Toán,10,C4-B11-D224,4,11,224,Tính độ dài bằng tích vô hướng
+Toán|10|C4-B11-D225,Toán,10,C4-B11-D225,4,11,225,Công của lực
+Toán|10|C5-B12-D226,Toán,10,C5-B12-D226,5,12,226,"Số gần đúng, sai số tuyệt đối"
+Toán|10|C5-B12-D227,Toán,10,C5-B12-D227,5,12,227,"Độ chính xác, sai số tương đối"
+Toán|10|C5-B12-D228,Toán,10,C5-B12-D228,5,12,228,Quy tròn số theo độ chính xác cho trước
+Toán|10|C5-B12-D229,Toán,10,C5-B12-D229,5,12,229,Sai số khi tính toán với số gần đúng
+Toán|10|C5-B13-D230,Toán,10,C5-B13-D230,5,13,230,"Bảng tần số, tần suất: đọc và nhận xét số liệu"
+Toán|10|C5-B13-D231,Toán,10,C5-B13-D231,5,13,231,Số trung bình của mẫu số liệu
+Toán|10|C5-B13-D232,Toán,10,C5-B13-D232,5,13,232,Trung vị của mẫu số liệu
+Toán|10|C5-B13-D233,Toán,10,C5-B13-D233,5,13,233,Tứ phân vị của mẫu số liệu
+Toán|10|C5-B13-D234,Toán,10,C5-B13-D234,5,13,234,Mốt của mẫu số liệu
+Toán|10|C5-B13-D235,Toán,10,C5-B13-D235,5,13,235,Tìm số liệu chưa biết từ các số đặc trưng
+Toán|10|C5-B13-D236,Toán,10,C5-B13-D236,5,13,236,Ảnh hưởng của phép biến đổi lên các số đặc trưng
+Toán|10|C5-B14-D237,Toán,10,C5-B14-D237,5,14,237,Khoảng biến thiên
+Toán|10|C5-B14-D238,Toán,10,C5-B14-D238,5,14,238,Khoảng tứ phân vị
+Toán|10|C5-B14-D239,Toán,10,C5-B14-D239,5,14,239,Giá trị bất thường
+Toán|10|C5-B14-D240,Toán,10,C5-B14-D240,5,14,240,Phương sai
+Toán|10|C5-B14-D241,Toán,10,C5-B14-D241,5,14,241,Độ lệch chuẩn
+Toán|10|C5-B14-D242,Toán,10,C5-B14-D242,5,14,242,So sánh độ phân tán của hai mẫu số liệu
+Toán|10|C5-B14-D243,Toán,10,C5-B14-D243,5,14,243,Ước tính số cá thể trong quần thể
+Toán|10|C6-B15-D244,Toán,10,C6-B15-D244,6,15,244,"Tập xác định: hàm đa thức, phân thức"
+Toán|10|C6-B15-D245,Toán,10,C6-B15-D245,6,15,245,Tập xác định: hàm chứa căn thức
+Toán|10|C6-B15-D246,Toán,10,C6-B15-D246,6,15,246,Tập xác định của hàm số chứa tham số
+Toán|10|C6-B15-D247,Toán,10,C6-B15-D247,6,15,247,Tập giá trị của hàm số
+Toán|10|C6-B15-D248,Toán,10,C6-B15-D248,6,15,248,"Tính giá trị hàm số, điểm thuộc đồ thị"
+Toán|10|C6-B15-D249,Toán,10,C6-B15-D249,6,15,249,Hàm số cho bởi nhiều công thức
+Toán|10|C6-B15-D250,Toán,10,C6-B15-D250,6,15,250,"Xét tính đồng biến, nghịch biến theo định nghĩa"
+Toán|10|C6-B15-D251,Toán,10,C6-B15-D251,6,15,251,"Khoảng đồng biến, nghịch biến từ đồ thị, bảng biến thiên"
+Toán|10|C6-B15-D252,Toán,10,C6-B15-D252,6,15,252,Tính đơn điệu của hàm số bậc nhất chứa tham số
+Toán|10|C6-B15-D253,Toán,10,C6-B15-D253,6,15,253,"Đọc đồ thị: tập xác định, tập giá trị, giao điểm, GTLN"
+Toán|10|C6-B16-D254,Toán,10,C6-B16-D254,6,16,254,"Đỉnh, trục đối xứng của parabol"
+Toán|10|C6-B16-D255,Toán,10,C6-B16-D255,6,16,255,"Bảng biến thiên, khoảng đơn điệu của hàm số bậc hai"
+Toán|10|C6-B16-D256,Toán,10,C6-B16-D256,6,16,256,"Giá trị lớn nhất, nhỏ nhất của hàm bậc hai trên R"
+Toán|10|C6-B16-D257,Toán,10,C6-B16-D257,6,16,257,"Giá trị lớn nhất, nhỏ nhất của hàm bậc hai trên đoạn"
+Toán|10|C6-B16-D258,Toán,10,C6-B16-D258,6,16,258,Tham số để hàm bậc hai đơn điệu trên khoảng
+Toán|10|C6-B16-D259,Toán,10,C6-B16-D259,6,16,259,Xác định parabol biết các điểm đi qua
+Toán|10|C6-B16-D260,Toán,10,C6-B16-D260,6,16,260,Xác định parabol biết đỉnh hoặc trục đối xứng
+Toán|10|C6-B16-D261,Toán,10,C6-B16-D261,6,16,261,"Xác định dấu các hệ số a, b, c từ đồ thị"
+Toán|10|C6-B16-D262,Toán,10,C6-B16-D262,6,16,262,Giao điểm của parabol với các trục toạ độ
+Toán|10|C6-B16-D263,Toán,10,C6-B16-D263,6,16,263,Giao điểm của parabol và đường thẳng
+Toán|10|C6-B16-D264,Toán,10,C6-B16-D264,6,16,264,Sự tương giao của parabol và đường thẳng chứa tham số
+Toán|10|C6-B16-D265,Toán,10,C6-B16-D265,6,16,265,Biện luận số nghiệm phương trình bằng đồ thị parabol
+Toán|10|C6-B16-D266,Toán,10,C6-B16-D266,6,16,266,"Tham số để GTLN, GTNN của hàm bậc hai thoả điều kiện"
+Toán|10|C6-B16-D267,Toán,10,C6-B16-D267,6,16,267,"Thực tế: chuyển động ném, quỹ đạo parabol"
+Toán|10|C6-B16-D268,Toán,10,C6-B16-D268,6,16,268,"Thực tế: cổng, cầu, vòm parabol"
+Toán|10|C6-B16-D269,Toán,10,C6-B16-D269,6,16,269,"Thực tế: doanh thu, lợi nhuận lớn nhất"
+Toán|10|C6-B16-D270,Toán,10,C6-B16-D270,6,16,270,"Thực tế: diện tích lớn nhất, kích thước tối ưu"
+Toán|10|C6-B17-D271,Toán,10,C6-B17-D271,6,17,271,Nghiệm và biệt thức của tam thức bậc hai
+Toán|10|C6-B17-D272,Toán,10,C6-B17-D272,6,17,272,Xét dấu tam thức bậc hai
+Toán|10|C6-B17-D273,Toán,10,C6-B17-D273,6,17,273,"Xét dấu tích, thương các nhị thức, tam thức"
+Toán|10|C6-B17-D274,Toán,10,C6-B17-D274,6,17,274,Giải bất phương trình bậc hai
+Toán|10|C6-B17-D275,Toán,10,C6-B17-D275,6,17,275,Giải hệ bất phương trình bậc hai
+Toán|10|C6-B17-D276,Toán,10,C6-B17-D276,6,17,276,"Bất phương trình tích, bất phương trình chứa ẩn ở mẫu"
+Toán|10|C6-B17-D277,Toán,10,C6-B17-D277,6,17,277,Tập xác định của hàm số chứa căn bậc hai của tam thức
+Toán|10|C6-B17-D278,Toán,10,C6-B17-D278,6,17,278,"Tam thức bậc hai luôn dương, luôn âm (tham số)"
+Toán|10|C6-B17-D279,Toán,10,C6-B17-D279,6,17,279,"Phương trình bậc hai chứa tham số: có nghiệm, Vi-ét, nghiệm trái dấu/cùng dấu"
+Toán|10|C6-B17-D280,Toán,10,C6-B17-D280,6,17,280,"Bất phương trình bậc hai chứa tham số có nghiệm, vô nghiệm"
+Toán|10|C6-B17-D281,Toán,10,C6-B17-D281,6,17,281,Bất phương trình bậc hai trong bài toán thực tế
+Toán|10|C6-B18-D282,Toán,10,C6-B18-D282,6,18,282,Phương trình dạng căn f(x) = căn g(x)
+Toán|10|C6-B18-D283,Toán,10,C6-B18-D283,6,18,283,Phương trình dạng căn f(x) = g(x)
+Toán|10|C6-B18-D284,Toán,10,C6-B18-D284,6,18,284,Phương trình chứa căn giải bằng đặt ẩn phụ
+Toán|10|C6-B18-D285,Toán,10,C6-B18-D285,6,18,285,Phương trình chứa căn chứa tham số
+Toán|10|C6-B18-D286,Toán,10,C6-B18-D286,6,18,286,Phương trình chứa căn trong bài toán thực tế
+Toán|10|C7-B19-D287,Toán,10,C7-B19-D287,7,19,287,"Vectơ pháp tuyến, vectơ chỉ phương, hệ số góc của đường thẳng"
+Toán|10|C7-B19-D288,Toán,10,C7-B19-D288,7,19,288,Viết phương trình tham số của đường thẳng
+Toán|10|C7-B19-D289,Toán,10,C7-B19-D289,7,19,289,Viết phương trình tổng quát: qua điểm và biết VTPT
+Toán|10|C7-B19-D290,Toán,10,C7-B19-D290,7,19,290,Viết phương trình đường thẳng qua hai điểm
+Toán|10|C7-B19-D291,Toán,10,C7-B19-D291,7,19,291,"Phương trình đường thẳng qua điểm, song song hoặc vuông góc với đường thẳng cho trước"
+Toán|10|C7-B19-D292,Toán,10,C7-B19-D292,7,19,292,"Phương trình theo hệ số góc, theo đoạn chắn"
+Toán|10|C7-B19-D293,Toán,10,C7-B19-D293,7,19,293,Chuyển đổi phương trình tham số và tổng quát
+Toán|10|C7-B19-D294,Toán,10,C7-B19-D294,7,19,294,"Phương trình đường cao, trung tuyến, trung trực của tam giác"
+Toán|10|C7-B19-D295,Toán,10,C7-B19-D295,7,19,295,Phương trình đường thẳng trong bài toán thực tế
+Toán|10|C7-B20-D296,Toán,10,C7-B20-D296,7,20,296,Vị trí tương đối của hai đường thẳng
+Toán|10|C7-B20-D297,Toán,10,C7-B20-D297,7,20,297,Vị trí tương đối của hai đường thẳng chứa tham số
+Toán|10|C7-B20-D298,Toán,10,C7-B20-D298,7,20,298,Toạ độ giao điểm của hai đường thẳng
+Toán|10|C7-B20-D299,Toán,10,C7-B20-D299,7,20,299,Góc giữa hai đường thẳng
+Toán|10|C7-B20-D300,Toán,10,C7-B20-D300,7,20,300,Khoảng cách từ một điểm đến một đường thẳng
+Toán|10|C7-B20-D301,Toán,10,C7-B20-D301,7,20,301,Khoảng cách giữa hai đường thẳng song song
+Toán|10|C7-B20-D302,Toán,10,C7-B20-D302,7,20,302,Phương trình đường phân giác của góc tạo bởi hai đường thẳng
+Toán|10|C7-B20-D303,Toán,10,C7-B20-D303,7,20,303,"Hình chiếu vuông góc, điểm đối xứng qua đường thẳng"
+Toán|10|C7-B20-D304,Toán,10,C7-B20-D304,7,20,304,Đường thẳng đi qua điểm cố định (họ đường thẳng)
+Toán|10|C7-B20-D305,Toán,10,C7-B20-D305,7,20,305,Diện tích tam giác trong mặt phẳng toạ độ (đường thẳng)
+Toán|10|C7-B20-D306,Toán,10,C7-B20-D306,7,20,306,Cực trị khoảng cách: MA + MB nhỏ nhất
+Toán|10|C7-B20-D307,Toán,10,C7-B20-D307,7,20,307,Ứng dụng thực tế của khoảng cách và góc
+Toán|10|C7-B21-D308,Toán,10,C7-B21-D308,7,21,308,"Nhận dạng phương trình đường tròn; tâm, bán kính"
+Toán|10|C7-B21-D309,Toán,10,C7-B21-D309,7,21,309,Điều kiện của m để phương trình là đường tròn
+Toán|10|C7-B21-D310,Toán,10,C7-B21-D310,7,21,310,"Viết phương trình đường tròn biết tâm và bán kính, biết đường kính"
+Toán|10|C7-B21-D311,Toán,10,C7-B21-D311,7,21,311,Viết phương trình đường tròn đi qua ba điểm
+Toán|10|C7-B21-D312,Toán,10,C7-B21-D312,7,21,312,Viết phương trình đường tròn biết tâm và tiếp xúc đường thẳng
+Toán|10|C7-B21-D313,Toán,10,C7-B21-D313,7,21,313,"Đường tròn tiếp xúc hai trục, nội tiếp tam giác"
+Toán|10|C7-B21-D314,Toán,10,C7-B21-D314,7,21,314,Vị trí tương đối của đường thẳng và đường tròn
+Toán|10|C7-B21-D315,Toán,10,C7-B21-D315,7,21,315,Tiếp tuyến của đường tròn tại một điểm thuộc đường tròn
+Toán|10|C7-B21-D316,Toán,10,C7-B21-D316,7,21,316,"Tiếp tuyến kẻ từ điểm ngoài; song song, vuông góc đường thẳng cho trước"
+Toán|10|C7-B21-D317,Toán,10,C7-B21-D317,7,21,317,"Dây cung: độ dài, khoảng cách từ tâm"
+Toán|10|C7-B21-D318,Toán,10,C7-B21-D318,7,21,318,Vị trí tương đối của hai đường tròn
+Toán|10|C7-B21-D319,Toán,10,C7-B21-D319,7,21,319,Quỹ tích tâm của họ đường tròn chứa tham số
+Toán|10|C7-B21-D320,Toán,10,C7-B21-D320,7,21,320,Đường tròn trong bài toán thực tế
+Toán|10|C7-B22-D321,Toán,10,C7-B22-D321,7,22,321,"Elip: tìm a, b, c, tiêu điểm, tiêu cự, tâm sai từ phương trình"
+Toán|10|C7-B22-D322,Toán,10,C7-B22-D322,7,22,322,Elip: viết phương trình chính tắc
+Toán|10|C7-B22-D323,Toán,10,C7-B22-D323,7,22,323,"Elip: điểm thuộc elip, bán kính qua tiêu"
+Toán|10|C7-B22-D324,Toán,10,C7-B22-D324,7,22,324,"Hypebol: tìm a, b, c, tiêu điểm, tiệm cận từ phương trình"
+Toán|10|C7-B22-D325,Toán,10,C7-B22-D325,7,22,325,Hypebol: viết phương trình chính tắc
+Toán|10|C7-B22-D326,Toán,10,C7-B22-D326,7,22,326,"Hypebol: điểm thuộc hypebol, bán kính qua tiêu"
+Toán|10|C7-B22-D327,Toán,10,C7-B22-D327,7,22,327,"Parabol: tiêu điểm, đường chuẩn, tham số tiêu p"
+Toán|10|C7-B22-D328,Toán,10,C7-B22-D328,7,22,328,Parabol: viết phương trình chính tắc
+Toán|10|C7-B22-D329,Toán,10,C7-B22-D329,7,22,329,"Parabol: điểm thuộc parabol, khoảng cách đến tiêu điểm"
+Toán|10|C7-B22-D330,Toán,10,C7-B22-D330,7,22,330,Nhận dạng ba đường conic từ phương trình
+Toán|10|C7-B22-D331,Toán,10,C7-B22-D331,7,22,331,Ứng dụng thực tế của ba đường conic
+Toán|10|C8-B23-D332,Toán,10,C8-B23-D332,8,23,332,Quy tắc cộng
+Toán|10|C8-B23-D333,Toán,10,C8-B23-D333,8,23,333,Quy tắc nhân
+Toán|10|C8-B23-D334,Toán,10,C8-B23-D334,8,23,334,Phối hợp quy tắc cộng và quy tắc nhân
+Toán|10|C8-B23-D335,Toán,10,C8-B23-D335,8,23,335,Sơ đồ hình cây
+Toán|10|C8-B23-D336,Toán,10,C8-B23-D336,8,23,336,Lập số tự nhiên
+Toán|10|C8-B23-D337,Toán,10,C8-B23-D337,8,23,337,Lập số tự nhiên có điều kiện
+Toán|10|C8-B23-D338,Toán,10,C8-B23-D338,8,23,338,Đếm bằng phương pháp gián tiếp (phần bù)
+Toán|10|C8-B24-D339,Toán,10,C8-B24-D339,8,24,339,"Hoán vị: công thức, tính giá trị"
+Toán|10|C8-B24-D340,Toán,10,C8-B24-D340,8,24,340,"Chỉnh hợp: công thức, tính giá trị"
+Toán|10|C8-B24-D341,Toán,10,C8-B24-D341,8,24,341,"Tổ hợp: công thức, tính giá trị, tính chất"
+Toán|10|C8-B24-D342,Toán,10,C8-B24-D342,8,24,342,"Giải phương trình chứa Aⁿₖ, Cⁿₖ, Pₙ"
+Toán|10|C8-B24-D343,Toán,10,C8-B24-D343,8,24,343,"Giải bất phương trình chứa Aⁿₖ, Cⁿₖ"
+Toán|10|C8-B24-D344,Toán,10,C8-B24-D344,8,24,344,"Xếp chỗ: hàng ngang, hai người kề nhau"
+Toán|10|C8-B24-D345,Toán,10,C8-B24-D345,8,24,345,"Xếp chỗ: không kề nhau, xếp xen kẽ"
+Toán|10|C8-B24-D346,Toán,10,C8-B24-D346,8,24,346,"Chọn người, lập nhóm"
+Toán|10|C8-B24-D347,Toán,10,C8-B24-D347,8,24,347,"Chọn có điều kiện: ít nhất, nhiều nhất"
+Toán|10|C8-B24-D348,Toán,10,C8-B24-D348,8,24,348,Chọn đồ vật
+Toán|10|C8-B24-D349,Toán,10,C8-B24-D349,8,24,349,"Đếm hình: tam giác, đường chéo, đường thẳng"
+Toán|10|C8-B24-D350,Toán,10,C8-B24-D350,8,24,350,Bài toán đếm thực tế
+Toán|10|C8-B25-D351,Toán,10,C8-B25-D351,8,25,351,Khai triển nhị thức Newton (n nhỏ)
+Toán|10|C8-B25-D352,Toán,10,C8-B25-D352,8,25,352,"Số hạng tổng quát, hệ số của x^k"
+Toán|10|C8-B25-D353,Toán,10,C8-B25-D353,8,25,353,Số hạng không chứa x
+Toán|10|C8-B25-D354,Toán,10,C8-B25-D354,8,25,354,Tìm n khi biết điều kiện của khai triển
+Toán|10|C8-B25-D355,Toán,10,C8-B25-D355,8,25,355,"Tính tổng, chứng minh đẳng thức tổ hợp"
+Toán|10|C8-B25-D356,Toán,10,C8-B25-D356,8,25,356,"Ứng dụng nhị thức Newton: tính gần đúng, chia hết"
+Toán|10|C9-B26-D357,Toán,10,C9-B26-D357,9,26,357,Mô tả không gian mẫu
+Toán|10|C9-B26-D358,Toán,10,C9-B26-D358,9,26,358,Số phần tử của không gian mẫu
+Toán|10|C9-B26-D359,Toán,10,C9-B26-D359,9,26,359,Xác định biến cố (kết quả thuận lợi)
+Toán|10|C9-B26-D360,Toán,10,C9-B26-D360,9,26,360,"Biến cố hợp, biến cố giao"
+Toán|10|C9-B26-D361,Toán,10,C9-B26-D361,9,26,361,Biến cố xung khắc
+Toán|10|C9-B26-D362,Toán,10,C9-B26-D362,9,26,362,Biến cố đối
+Toán|10|C9-B26-D363,Toán,10,C9-B26-D363,9,26,363,Xác suất: gieo đồng xu
+Toán|10|C9-B26-D364,Toán,10,C9-B26-D364,9,26,364,Xác suất: gieo xúc xắc

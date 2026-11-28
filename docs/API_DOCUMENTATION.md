@@ -1,0 +1,61 @@
+# REST API (Phase 1)
+
+- Định dạng JSON; lỗi trả về `{ "error": "<thông báo tiếng Việt>", "code": "<mã>" }`, lỗi dữ liệu thêm `issues`.
+- Xác thực: cookie `mx_session` (httpOnly, SameSite=Lax). Thiếu hoặc hết hạn → `401`.
+- Request thay đổi dữ liệu phải có `Origin`/`Referer` cùng host (chống CSRF) → nếu sai `403`.
+- Dữ liệu của người khác trả về `404` (không tiết lộ là có tồn tại).
+- API tích hợp hệ thống ngoài bằng token (Phase 8) sẽ dùng cùng các endpoint với header `Authorization: Bearer`.
+
+## Xác thực
+| Method | Đường dẫn | Mô tả |
+|---|---|---|
+| POST | `/api/auth/register` | `{ email, password, fullName, school? }` → 201, đặt cookie. Người đầu tiên là admin. Giới hạn 5 lần/giờ/IP. |
+| POST | `/api/auth/login` | `{ email, password }` → đặt cookie. Giới hạn 20 lần/15 phút/IP và 8 lần/15 phút/email. |
+| POST | `/api/auth/logout` | Thu hồi phiên. |
+
+## Đề thi
+| Method | Đường dẫn | Mô tả |
+|---|---|---|
+| GET | `/api/exams?q=&grade=&status=&limit=&offset=` | Danh sách đề của tôi `{ items, total }`. |
+| POST | `/api/exams` | multipart: `files` (1–20 file), `mode` = `single` \| `batch`, `metadata` (JSON). → 201 `{ exams: [{examId, jobId}], duplicates }`. |
+| GET | `/api/exams/:id` | `{ exam, pages, files, regions, jobs, warnings }`. |
+| PATCH | `/api/exams/:id` | Cập nhật metadata (cùng schema lúc tạo). |
+| DELETE | `/api/exams/:id` | Xóa mềm đề, hủy job, xóa file trong storage. |
+| POST | `/api/exams/:id/reprocess` | Xếp lại job tách trang (chỉ xử lý trang còn thiếu). 409 nếu đang xử lý. |
+| POST | `/api/exams/:id/pages` | `{ selectAll: boolean }` chọn/bỏ chọn tất cả trang. |
+| PATCH | `/api/exams/:id/pages/:pageId` | `{ rotation?: 0\|90\|180\|270, skewCorrection?: -15..15, isSelected?: boolean }`. |
+| GET | `/api/exams/:id/pages/:pageId/image?variant=` | `thumb` (WebP), `original` (PNG), `oriented` (đã xoay, mặc định), `enhanced` (xoay + tăng tương phản). Cache phía server theo góc xoay. |
+| GET | `/api/exams/:id/regions` | Danh sách vùng. |
+| POST | `/api/exams/:id/regions` | `{ pageId, regionType: question\|figure\|ocr_area, figureKind?, label?, bbox: {x,y,w,h} }` (bbox [0,1] theo ảnh gốc). |
+| DELETE | `/api/exams/:id/regions/:regionId` | Xóa mềm vùng. |
+
+Metadata đề:
+```json
+{ "title": "Đề cuối kỳ I Toán 12", "subject": "Toán", "schoolLevel": "THPT", "grade": 12,
+  "academicYear": "2025-2026", "semester": "HK1", "examType": "Cuối kỳ", "schoolName": "...",
+  "durationMinutes": 90, "authorName": null, "notes": null }
+```
+
+## Tác vụ nền
+| Method | Đường dẫn | Mô tả |
+|---|---|---|
+| GET | `/api/jobs?examId=` | Danh sách job. |
+| GET | `/api/jobs/:id` | Chi tiết + 200 dòng log gần nhất. |
+| POST | `/api/jobs/:id/retry` | Chạy lại job thất bại/đã hủy (giữ checkpoint). |
+| POST | `/api/jobs/:id/cancel` | Hủy job đang chờ/đang chạy (worker dừng sau trang hiện tại). |
+
+## Thống kê, nhật ký, sức khỏe
+| GET | `/api/stats` | Số liệu Dashboard. |
+|---|---|---|
+| GET | `/api/audit?limit=&offset=` | Nhật ký hoạt động. |
+| GET | `/api/health` | `{ ok, db }` – dùng cho load balancer. |
+
+## Cấu hình AI
+| Method | Đường dẫn | Mô tả |
+|---|---|---|
+| GET | `/api/settings/ai-providers` | Danh sách (không bao giờ có API key). |
+| POST | `/api/settings/ai-providers` | `{ name, provider: anthropic\|openai\|google\|openai_compatible, apiKey, baseUrl? }`. |
+| DELETE | `/api/settings/ai-providers/:id` | Xóa (kèm các route dùng nó). |
+| POST | `/api/settings/ai-providers/:id/test` | Gọi thật tới nhà cung cấp để liệt kê model. |
+| GET / PUT | `/api/settings/ai-routes` | Đọc / lưu model cho tác vụ: `{ task, priority (0 = chính), providerConfigId, model, temperature, maxTokens, timeoutSeconds, maxRetries, inputCostPerMTok, outputCostPerMTok }`. |
+| DELETE | `/api/settings/ai-routes/:id` | Xóa route. |

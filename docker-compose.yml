@@ -1,0 +1,31 @@
+# Chưa kiểm thử trong môi trường phát triển hiện tại (không có Docker daemon).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mathexam_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:-change-me}
+      POSTGRES_DB: mathexam
+    volumes: [pgdata:/var/lib/postgresql/data, ./scripts/docker-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro]
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://mathexam_app:${DB_APP_PASSWORD:-change-me}@db:5432/mathexam
+      DATABASE_ADMIN_URL: postgres://mathexam_owner:${DB_OWNER_PASSWORD:-change-me}@db:5432/mathexam
+      STORAGE_LOCAL_DIR: /data/storage
+    volumes: [storage:/data/storage]
+    ports: ["3000:3000"]
+    depends_on: [db]
+  worker:
+    build: .
+    command: ["npm", "run", "worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://mathexam_app:${DB_APP_PASSWORD:-change-me}@db:5432/mathexam
+      STORAGE_LOCAL_DIR: /data/storage
+    volumes: [storage:/data/storage]
+    depends_on: [db]
+volumes:
+  pgdata:
+  storage:
