@@ -65,7 +65,28 @@ export async function runMathChecks(items: { id: string; spec: string }[], opts:
 
 export type AnalysisRequest =
   | { task: "function"; expr: string; xmin?: string; xmax?: string }
-  | { task: "sign"; expr: string; factors?: boolean };
+  | { task: "sign"; expr: string; factors?: boolean }
+  | ({ task: "toolkit" } & ToolkitRequest);
+
+export interface ToolkitRequest {
+  op: "solve" | "diff" | "integrate" | "limit" | "simplify" | "evaluate";
+  expr: string;
+  var?: string;
+  order?: number;
+  a?: string;
+  b?: string;
+  at?: string;
+  side?: "+" | "-" | "+-";
+  mode?: "simplify" | "factor" | "expand" | "together" | "apart" | "trig";
+}
+
+export interface ToolkitResult {
+  op: ToolkitRequest["op"];
+  input: string;
+  result: string;
+  approx: string | null;
+  domain?: string | null;
+}
 
 /** Phân tích hàm số bằng SymPy cho bảng biến thiên / bảng xét dấu / đồ thị. */
 export async function runAnalysis<T>(req: AnalysisRequest, opts: { python?: string } = {}): Promise<{ ok: true; result: T } | { ok: false; message: string }> {

@@ -29,6 +29,8 @@ FUNCS = {
     "log": lambda b, x=None: sp.log(b, 10) if x is None else sp.log(x, b),  # log(x) = log10; log(cơ số, x)
     "exp": sp.exp, "sin": sp.sin, "cos": sp.cos, "tan": sp.tan, "cot": sp.cot, "abs": sp.Abs,
     "C": lambda s: sp.Complement(sp.S.Reals, s),
+    # tổ hợp – chỉnh hợp – giai thừa (Math Toolkit)
+    "binom": lambda n, k: sp.binomial(n, k), "perm": lambda n, k: sp.ff(n, k), "fact": lambda n: sp.factorial(n),
 }
 
 
@@ -591,13 +593,140 @@ def analyze_sign(a):
     return {"expr": sp.latex(g), "cols": [{"x": tex(p), "xn": num(p)} for p in xs], "rows": rows}
 
 
+# ------------------------------------------------------------------ Math Toolkit
+REL_RE = re.compile(r"(<=|>=|<|>|=)")
+
+
+def fmt_set(s):
+    """Tập nghiệm theo cách viết ở trường phổ thông Việt Nam: (a;b), [a;+\\infty), \\{1;2\\}, \\varnothing."""
+    if s.is_empty:
+        return r"\varnothing"
+    if s == sp.S.Reals:
+        return r"\mathbb{R}"
+    if isinstance(s, sp.FiniteSet):
+        pts = sorted(s, key=lambda v: num(v) if v.is_real else 0)
+        return r"\left\{" + "; ".join(sp.latex(p) for p in pts) + r"\right\}"
+    if isinstance(s, sp.Interval):
+        lo = "-\\infty" if s.start == -sp.oo else sp.latex(s.start)
+        hi = "+\\infty" if s.end == sp.oo else sp.latex(s.end)
+        return ("(" if s.left_open else "[") + f"{lo}; {hi}" + (")" if s.right_open else "]")
+    if isinstance(s, sp.Union):
+        return r" \cup ".join(fmt_set(a) for a in s.args)
+    if isinstance(s, sp.Complement) and s.args[0] == sp.S.Reals and isinstance(s.args[1], sp.FiniteSet):
+        return r"\mathbb{R}\setminus " + fmt_set(s.args[1])
+    return sp.latex(s)
+
+
+def approx(v):
+    try:
+        if v.is_number and v.is_finite:
+            f = sp.N(v, 12)
+            if f.is_real:
+                r = float(f)
+                return f"{r:.10g}"
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
+def toolkit(a):
+    op = a.get("op")
+    var = a.get("var") or "x"
+    if not (len(var) == 1 and var in LETTERS):
+        raise SpecError("biến phải là một chữ cái")
+    x = sp.Symbol(var, real=True)
+    text = a.get("expr", "")
+    if not text.strip():
+        raise SpecError("chưa nhập biểu thức")
+    if op == "solve":
+        parts = REL_RE.split(text)
+        if len(parts) != 3:
+            raise SpecError("nhập đúng một dấu =, <, >, <= hoặc >=")
+        lhs, rel, rhs = num_expr(parts[0]), parts[1], num_expr(parts[2])
+        extra = (lhs.free_symbols | rhs.free_symbols) - {x}
+        if extra:
+            raise SpecError(f"biểu thức còn biến khác: {', '.join(sorted(map(str, extra)))}")
+        dom = sp.calculus.util.continuous_domain(lhs - rhs, x, sp.S.Reals)
+        if rel == "=":
+            sol = sp.solveset(sp.Eq(lhs, rhs), x, sp.S.Reals)
+            if isinstance(sol, sp.ConditionSet):
+                raise SpecError("SymPy không giải được chính xác phương trình này")
+            sol = sol.intersect(dom) if isinstance(sol, sp.FiniteSet) else sol
+        else:
+            rels = {"<": sp.Lt, ">": sp.Gt, "<=": sp.Le, ">=": sp.Ge}
+            sol = sp.solve_univariate_inequality(rels[rel](lhs, rhs), x, relational=False, domain=sp.S.Reals)
+        approxs = [approx(p) for p in sol] if isinstance(sol, sp.FiniteSet) else []
+        rel_tex = {"=": "=", "<": "<", ">": ">", "<=": r"\le", ">=": r"\ge"}[rel]
+        return {"op": op, "input": f"{sp.latex(lhs)} {rel_tex} {sp.latex(rhs)}",
+                "result": f"S = {fmt_set(sol)}", "approx": ", ".join(a for a in approxs if a) or None,
+                "domain": fmt_set(dom) if dom != sp.S.Reals else None}
+    f = num_expr(text)
+    others = f.free_symbols - {x}
+    if op == "diff":
+        n = int(a.get("order") or 1)
+        if not 1 <= n <= 5:
+            raise SpecError("cấp đạo hàm từ 1 đến 5")
+        d = sp.diff(f, x, n)
+        simp = sp.simplify(d)
+        fac = sp.factor(simp)
+        res = fac if len(str(fac)) < len(str(simp)) else simp
+        mark = "'" * n if n <= 3 else f"^{{({n})}}"
+        return {"op": op, "input": sp.latex(f), "result": f"y{mark} = {sp.latex(res)}", "approx": None}
+    if op == "integrate":
+        lo, hi = a.get("a"), a.get("b")
+        if lo not in (None, "") and hi not in (None, ""):
+            la, lb = num_expr(lo), num_expr(hi)
+            v = sp.integrate(f, (x, la, lb))
+            if v.has(sp.Integral):
+                raise SpecError("SymPy không tính được chính xác tích phân này")
+            v = sp.simplify(v)
+            return {"op": op, "input": rf"\int_{{{sp.latex(la)}}}^{{{sp.latex(lb)}}} {sp.latex(f)}\,d{var}", "result": sp.latex(v), "approx": approx(v)}
+        F = sp.integrate(f, x)
+        if F.has(sp.Integral):
+            raise SpecError("SymPy không tìm được nguyên hàm sơ cấp")
+        return {"op": op, "input": rf"\int {sp.latex(f)}\,d{var}", "result": f"{sp.latex(sp.simplify(F))} + C", "approx": None}
+    if op == "limit":
+        at = a.get("at", "")
+        if at in ("", None):
+            raise SpecError("chưa nhập điểm giới hạn")
+        p = sp.oo if at in ("oo", "+oo") else -sp.oo if at == "-oo" else num_expr(at)
+        side = a.get("side") or "+-"
+        if side not in ("+", "-", "+-"):
+            raise SpecError("phía giới hạn không hợp lệ")
+        if p in (sp.oo, -sp.oo):
+            side = "+" if p == -sp.oo else "-"
+        v = sp.limit(f, x, p, dir=side)
+        pt = "+\\infty" if p == sp.oo else "-\\infty" if p == -sp.oo else sp.latex(p) + ("^+" if side == "+" else "^-" if side == "-" else "")
+        res = "+\\infty" if v == sp.oo else "-\\infty" if v == -sp.oo else sp.latex(v)
+        if isinstance(v, sp.AccumBounds):
+            raise SpecError("giới hạn không tồn tại (dao động)")
+        return {"op": op, "input": rf"\lim_{{{var} \to {pt}}} {sp.latex(f)}", "result": res, "approx": approx(v)}
+    if op == "simplify":
+        mode = a.get("mode") or "simplify"
+        fn = {"simplify": sp.simplify, "factor": sp.factor, "expand": sp.expand, "together": sp.together, "apart": lambda e: sp.apart(e, x), "trig": sp.trigsimp}.get(mode)
+        if fn is None:
+            raise SpecError("kiểu biến đổi không hợp lệ")
+        if mode == "apart" and others:
+            raise SpecError("tách phân thức chỉ hỗ trợ một biến")
+        v = fn(f)
+        return {"op": op, "input": sp.latex(f), "result": sp.latex(v), "approx": approx(v)}
+    if op == "evaluate":
+        if others or f.free_symbols:
+            raise SpecError("biểu thức tính giá trị không được chứa biến")
+        v = sp.nsimplify(sp.simplify(f)) if f.is_number else f
+        return {"op": op, "input": sp.latex(f), "result": sp.latex(sp.simplify(f)), "approx": approx(v)}
+    raise SpecError("phép toán không hợp lệ")
+
+
 def analyze(a):
     t = a.get("task")
     if t == "function":
         return analyze_function(a)
     if t == "sign":
         return analyze_sign(a)
-    raise SpecError("task phải là function hoặc sign")
+    if t == "toolkit":
+        return toolkit(a)
+    raise SpecError("task phải là function, sign hoặc toolkit")
 
 
 class Timeout(Exception):
@@ -608,7 +737,17 @@ def _alarm(*_):
     raise Timeout()
 
 
+def limit_memory(mb=1024):
+    """Chặn biểu thức làm nổ bộ nhớ (ví dụ 10^10^10): vượt giới hạn thì MemoryError, câu đó trả lỗi."""
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (mb * 1024 * 1024, mb * 1024 * 1024))
+    except (ImportError, ValueError, OSError):
+        pass
+
+
 def main():
+    limit_memory()
     items = json.load(sys.stdin)
     signal.signal(signal.SIGALRM, _alarm)
     out = []
